@@ -1,3 +1,13 @@
 /.quarto/
 **/*.quarto_ipynb
 .Rproj.user
+.Rhistory
+.RData
+datos/Base_de_datos_CP_2022_v2/
+datos/salida_cp2022/cp2022_textos_abiertos.csv
+datos/salida_cp2022/cp2022_base_limpia.csv
+datos/salida_cp2022/cp2022_base_limpia.rds
+salida_cp2022/cp2022_textos_abiertos.csv
+salida_cp2022/cp2022_base_limpia.csv
+salida_cp2022/cp2022_base_limpia.rds
+setup-agentes.ps1

@@ -88,22 +88,28 @@ g_sexo <- function(micro29) {
 # ---- Figura: motivos de discriminación o maltrato reportados --------------------
 # Las etiquetas siguen su mapeo del cuestionario (verifique contra el diccionario del INEC).
 etiquetas_motivos <- c(
-  "F1_S6P02__1"  = "Etnia / Raza",
-  "F1_S6P02__2"  = "Edad",
-  "F1_S6P02__3"  = "Orientación sexual / Identidad de género",
-  "F1_S6P02__4"  = "Nacionalidad / Origen",
-  "F1_S6P02__5"  = "Religión / Creencias",
-  "F1_S6P02__6"  = "Discapacidad / Salud",
-  "F1_S6P02__7"  = "Delito imputado / Condena",
-  "F1_S6P02__8"  = "Condición socioeconómica",
-  "F1_S6P02__9"  = "Pertenencia a banda / Grupo",
-  "F1_S6P02__10" = "Aspecto físico / Tatuajes"
+  "F1_S5P4901" = "Edad",
+  "F1_S5P4902" = "Color de piel",
+  "F1_S5P4903" = "Otros rasgos físicos",
+  "F1_S5P4904" = "Alguna enfermedad",
+  "F1_S5P4905" = "Discapacidad",
+  "F1_S5P4906" = "Lengua o idioma",
+  "F1_S5P4907" = "Indígena, negro/a o afrodescendiente",
+  "F1_S5P4908" = "Orientación sexual",
+  "F1_S5P4909" = "Sexo o identidad de género",
+  "F1_S5P4910" = "Religión",
+  "F1_S5P4911" = "Situación económica",
+  "F1_S5P4912" = "Tipo de delito",
+  "F1_S5P4913" = "Otro"
 )
 g_motivos <- function(micro29) {
   cols <- intersect(names(etiquetas_motivos), names(micro29)); n <- nrow(micro29)
-  dm <- micro29 |> summarise(across(all_of(cols), ~ sum(.x == 1, na.rm = TRUE))) |>
+  dm <- micro29 |>
+    summarise(across(all_of(cols), ~ sum(.x == 1, na.rm = TRUE))) |>
     pivot_longer(everything(), names_to = "cod", values_to = "casos") |>
-    mutate(motivo = coalesce(etiquetas_motivos[cod], cod), prop = casos / n,
+    mutate(validos = map_dbl(cod, ~ sum(!is.na(micro29[[.x]]))),
+           motivo = coalesce(etiquetas_motivos[cod], cod),
+           prop = casos / validos,
            motivo = reorder(motivo, prop))
   ggplot(dm, aes(prop, motivo)) +
     geom_col(fill = col_mot, width = 0.65) +

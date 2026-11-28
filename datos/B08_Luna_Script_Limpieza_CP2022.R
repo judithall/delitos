@@ -20,9 +20,10 @@ suppressPackageStartupMessages({
 # ---- 0. PARÁMETROS -----------------------------------------------------------
 # Ruta de la base: puede ser la carpeta que contiene el .sav o el propio archivo .sav.
 # En R se escriben las rutas con barras normales "/" (no "\").
-ruta_sav        <- Sys.getenv("CP2022_SAV", unset =
-  "C:/Users/Usuario/OneDrive/Documents/CICLO/CICLO 6/Club CEA/Base_de_datos_CP_2022_v2")
-dir_salida      <- "salida_cp2022"
+ruta_sav <- Sys.getenv("CP2022_SAV", unset =
+  file.path("datos", "Base_de_datos_CP_2022_v2"))
+dir_salida <- Sys.getenv("CP2022_SALIDA", unset =
+  file.path("datos", "salida_cp2022"))
 solo_completas  <- TRUE     # conservar solo entrevistas con resultado "Completa"
 pob_prov_csv    <- "poblacion_provincial_2022.csv"  # OPCIONAL: columnas prov_cod, poblacion
                                                     # (Censo 2022) para tasas por 100 000 hab.
@@ -125,7 +126,10 @@ for (v in intersect(names(etq_val), names(datos))) {
 datos <- datos |>
   mutate(
     F1_S2_P03 = replace(F1_S2_P03, F1_S2_P03 >= 998, NA),   # edad: 998/999
-    F1_S1_I04 = na_if(F1_S1_I04, 999)                       # zona: 999 = sin dato
+    F1_S1_I04 = na_if(F1_S1_I04, 999),                      # zona: 999 = sin dato
+    across(all_of(paste0("F1_S5P49", sprintf("%02d", 1:13))),
+           ~ replace(.x, .x %in% c(3, 9), NA_real_),
+           .names = "{.col}")
   )
 vars_anio <- c("F1_S2_P0403", "F1_S2_P0803A", "F1_S2_P3503",
                "F1_S4P0903", "F1_S4P1103", "F1_S4P1402")

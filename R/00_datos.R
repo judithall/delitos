@@ -15,8 +15,17 @@ if (!file.exists(ruta_base)) {
 }
 micro <- readRDS(ruta_base)
 
+# Version canonica:
+# - cp2022_base_limpia.rds es la entrada analitica reproducible.
+# - cp2022_base_limpia.csv es una exportacion compatible, no una fuente distinta.
+# - cp2022_textos_abiertos.csv contiene texto libre e identificadores; no debe
+#   publicarse ni usarse para recuperar identificadores individuales.
+
 # --- Verificación de columnas requeridas ------------------------------------
-col_motivos <- setdiff(grep("^F1_S6P02__", names(micro), value = TRUE), "F1_S6P02__99")
+# F1_S5P4901 a F1_S5P4913 preguntan por problemas de trato diferente.
+# F1_S6P02 corresponde a antecedentes de sentencias anteriores y no mide discriminacion.
+col_motivos <- paste0("F1_S5P49", sprintf("%02d", 1:13))
+col_motivos <- col_motivos[col_motivos %in% names(micro)]
 col_discap  <- paste0("F1_S2_P070", 1:6)
 col_sexual  <- c("F1_S4P16__11", "F1_S4P16__12")
 requeridas  <- c("cpl_cod", "cpl_nombre", "ind_inseguro_cpl", "ind_recibe_visitas",
@@ -24,14 +33,17 @@ requeridas  <- c("cpl_cod", "cpl_nombre", "ind_inseguro_cpl", "ind_recibe_visita
                  col_discap, col_sexual)
 faltan <- setdiff(requeridas, names(micro))
 if (length(faltan) > 0 || length(col_motivos) == 0) {
-  stop("Faltan columnas en la base: ", paste(c(faltan, if (!length(col_motivos)) "F1_S6P02__*"),
+  stop("Faltan columnas en la base: ", paste(c(faltan, if (!length(col_motivos)) "F1_S5P49*"),
                                             collapse = ", "), call. = FALSE)
 }
 
 # --- Variables a nivel individual -------------------------------------------
 micro <- micro |>
   mutate(
-    n_motivos = rowSums(pick(all_of(col_motivos)), na.rm = TRUE),
+    across(all_of(col_motivos), ~ replace(.x, .x %in% c(3, 9), NA_real_)),
+    n_respuestas_motivos = rowSums(!is.na(pick(all_of(col_motivos)))),
+    n_motivos = if_else(n_respuestas_motivos == 0, NA_real_,
+                        rowSums(pick(all_of(col_motivos)) == 1, na.rm = TRUE)),
     minoria   = if_else(is.na(F1_S2_P11), NA_real_, as.numeric(F1_S2_P11 %in% 1:5)),
     sexual    = if_else(is.na(F1_S4P16__11) & is.na(F1_S4P16__12), NA_real_,
                         as.numeric(coalesce(F1_S4P16__11, 0) == 1 | coalesce(F1_S4P16__12, 0) == 1)),
@@ -42,6 +54,10 @@ micro <- micro |>
   )
 
 # --- Base por centro ---------------------------------------------------------
+# Criterio de inclusion: >=50 personas entrevistadas. Este corte se usa para
+# estabilizar las proporciones por centro y evitar denominadores muy pequenos.
+# Es una decision analitica, no una regla oficial ni un criterio de muestreo
+# del INEC. Produce 29 centros en esta version.
 base <- micro |>
   group_by(cpl_cod, cpl = cpl_nombre) |>
   summarise(
@@ -51,7 +67,8 @@ base <- micro |>
     p_inseguro          = mean(ind_inseguro_cpl, na.rm = TRUE),
     sin_visitas         = 1 - mean(ind_recibe_visitas, na.rm = TRUE),
     procesados          = mean(ind_sin_sentencia, na.rm = TRUE),
-    motivos_por_persona = sum(n_motivos) / n(),
+    motivos_por_persona = sum(n_motivos, na.rm = TRUE) /
+      sum(n_respuestas_motivos > 0, na.rm = TRUE),
     talleres            = mean(ind_actividad_ocup, na.rm = TRUE),
     minoria_etnica      = mean(minoria, na.rm = TRUE),
     p_delito_sexual     = mean(sexual, na.rm = TRUE),

@@ -240,7 +240,8 @@ window.Quarto = {
 
 <section id="datos-y-unidad-de-análisis" class="level2">
 <h2 class="anchored" data-anchor-id="datos-y-unidad-de-análisis">Datos y unidad de análisis</h2>
-<p>El análisis es de corte transversal y usa como unidad de análisis el centro de privación de libertad (CPL). La fuente es el Censo Penitenciario 2022 del Instituto Nacional de Estadística y Censos <span class="citation" data-cites="inec2022">(<a href="references.html#ref-inec2022" role="doc-biblioref">Instituto Nacional de Estadística y Censos, 2022</a>)</span>, en su versión depurada de microdatos por persona, que se resume por centro. Se incluyen los centros con 50 o más personas entrevistadas, lo que deja 29 centros. Como cada observación es un centro, los coeficientes describen asociaciones entre establecimientos y no relaciones entre individuos <span class="citation" data-cites="robinson1950">(<a href="references.html#ref-robinson1950" role="doc-biblioref">Robinson, 1950</a>)</span>.</p>
+<p>El análisis es de corte transversal y usa como unidad de análisis el centro de privación de libertad (CPL). La fuente es el Censo Penitenciario 2022 del Instituto Nacional de Estadística y Censos <span class="citation" data-cites="inec2022">(<a href="references.html#ref-inec2022" role="doc-biblioref">Instituto Nacional de Estadística y Censos, 2022</a>)</span>, levantado entre el 22 de agosto y el 10 de diciembre de 2022; la versión analítica procede de microdatos depurados por persona y se resume por centro. La base canónica procesada es <code>datos/salida_cp2022/cp2022_base_limpia.rds</code>; el CSV homónimo es una exportación compatible y <code>cp2022_textos_abiertos.csv</code> contiene información libre separada, no se incluye en el análisis ni se publica. El SAV original y las bases procesadas se conservan sin alterar los archivos fuente.</p>
+<p>Se incluyen los centros con al menos 50 personas entrevistadas. El criterio resulta de una decisión analítica previa: estabilizar las proporciones descriptivas y evitar denominadores muy pequeños en una unidad de observación agregada. No constituye una regla de muestreo o divulgación del INEC, ni corrige el diseño del censo. Con este corte quedan 29 centros. Como cada observación es un centro, los coeficientes describen asociaciones entre establecimientos y no relaciones entre individuos <span class="citation" data-cites="robinson1950">(<a href="references.html#ref-robinson1950" role="doc-biblioref">Robinson, 1950</a>)</span>.</p>
 </section>
 <section id="variables" class="level2">
 <h2 class="anchored" data-anchor-id="variables">Variables</h2>
@@ -299,8 +300,8 @@ Tabla&nbsp;4.1: Variables del análisis, fuente en el censo y signo esperado
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Discriminación</td>
-<td style="text-align: left;">Motivos de discriminación o maltrato reportados, divididos entre la población</td>
-<td style="text-align: left;">F1_S6P02 (motivos marcados)</td>
+<td style="text-align: left;">Promedio de motivos marcados de trato diferente entre personas con al menos una respuesta válida</td>
+<td style="text-align: left;">F1_S5P4901 a F1_S5P4913; códigos 3 y 9 como NA</td>
 <td style="text-align: left;">Economía del crimen y de la prisión (demanda de protección)</td>
 <td style="text-align: center;">+</td>
 </tr>
@@ -471,7 +472,7 @@ Figura&nbsp;4.4: Motivos de discriminación o maltrato reportados por las person
 </div>
 </div>
 </div>
-<p>El motivo más reportado es etnia o raza (14,9 % de las personas), seguido de edad (9,2 %) y discapacidad o salud (3,9 %). Los demás motivos quedan por debajo de 3,9 %. En total, el 27,9 % de las personas marca al menos un motivo. Las proporciones se calculan sobre todas las personas entrevistadas en los centros analizados, incluidas las que no marcaron ningún motivo. Esta variable alimenta la medida de discriminación del análisis de correlación.</p>
+<p>El motivo más reportado es alguna enfermedad (6,4 % de las personas), seguido de situación económica (5,5 %) y edad (5,2 %). Los demás motivos quedan por debajo de 5,2 %. En total, el 15,4 % de las personas marca al menos un motivo. Las proporciones se calculan sobre todas las personas entrevistadas en los centros analizados, incluidas las que no marcaron ningún motivo. Esta variable alimenta la medida de discriminación del análisis de correlación.</p>
 </section>
 <section id="sec-met-correlacion" class="level2">
 <h2 class="anchored" data-anchor-id="sec-met-correlacion">Correlación</h2>
@@ -511,12 +512,12 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 <col style="width: 11%">
 <col style="width: 11%">
 <col style="width: 18%">
-<col style="width: 4%">
+<col style="width: 6%">
 <col style="width: 7%">
 <col style="width: 11%">
 <col style="width: 9%">
 <col style="width: 12%">
-<col style="width: 13%">
+<col style="width: 11%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -537,7 +538,7 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 <td style="text-align: left;">+</td>
 <td style="text-align: center;">,36 [,00; ,64]</td>
 <td style="text-align: center;">,052</td>
-<td style="text-align: center;">,416</td>
+<td style="text-align: center;">,364</td>
 <td style="text-align: center;">,33</td>
 <td style="text-align: center;">,40</td>
 <td style="text-align: center;">,26 a ,42</td>
@@ -548,7 +549,7 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 <td style="text-align: left;">+</td>
 <td style="text-align: center;">,28 [−,10; ,59]</td>
 <td style="text-align: center;">,141</td>
-<td style="text-align: center;">,988</td>
+<td style="text-align: center;">,847</td>
 <td style="text-align: center;">,37*</td>
 <td style="text-align: center;">,29</td>
 <td style="text-align: center;">,21 a ,44</td>
@@ -568,13 +569,13 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 <tr class="even">
 <td style="text-align: left;">Discriminación</td>
 <td style="text-align: left;">+</td>
-<td style="text-align: center;">−,14 [−,48; ,24]</td>
-<td style="text-align: center;">,476</td>
-<td style="text-align: center;">1.000</td>
-<td style="text-align: center;">,03</td>
-<td style="text-align: center;">−,17</td>
-<td style="text-align: center;">−,20 a −,03</td>
-<td style="text-align: center;">No se rechaza H0</td>
+<td style="text-align: center;">,60 [,31; ,79]</td>
+<td style="text-align: center;">&lt; ,001</td>
+<td style="text-align: center;">,004</td>
+<td style="text-align: center;">,45*</td>
+<td style="text-align: center;">,54</td>
+<td style="text-align: center;">,53 a ,66</td>
+<td style="text-align: center;">Se rechaza H0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Talleres</td>
@@ -628,7 +629,7 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 </div>
 </div>
 <p><em>Nota.</em> Holm aplicado a las ocho pruebas de Pearson. * <em>p</em> &lt; ,05; ** <em>p</em> &lt; ,01; *** <em>p</em> &lt; ,001 para Spearman, sin ajuste. Rango jackknife: valores mínimo y máximo de <em>r</em> al excluir cada centro de uno en uno. Fuente: INEC, Censo Penitenciario 2022.</p>
-<p>Ninguna de las 8 correlaciones con la inseguridad es significativa después del ajuste de Holm (el menor <em>p</em> ajustado es ,416, en Sin visitas). La asociación más fuerte es la de Sin visitas (r = ,36, moderada y positiva). Con 29 centros, un coeficiente necesita un valor absoluto de al menos 0,37 para ser significativo al 5 % sin ajuste. Con signo contrario al esperado aparece Discriminación (r = −,14). Al excluir el CPL Loja N.° 1, el coeficiente cambia como máximo 0,16 (Discapacidad: de ,22 a ,05). El rango jackknife cruza el cero en Procesados, Talleres y Minoría étnica: en esas variables el signo depende de qué centro se excluya. Pearson y Spearman coinciden en el signo en 5 de 8 variables; difieren en ,15 o más en Discriminación, lo que sugiere una relación no lineal o un centro extremo. Para la Hipótesis 3 (Discriminación), la tabla indica: «No se rechaza H0».</p>
+<p>Después del ajuste de Holm, Discriminación (r = ,60) es la única correlación significativa al 5 %. Sin el ajuste serían 1 de 8; el ajuste evita presentar como hallazgo lo que puede salir por azar al hacer varias pruebas. La asociación más fuerte es la de Discriminación (r = ,60, fuerte y positiva). Con 29 centros, un coeficiente necesita un valor absoluto de al menos 0,37 para ser significativo al 5 % sin ajuste. Ninguna variable con signo esperado y |r| ≥ ,10 muestra el signo contrario al esperado. Al excluir el CPL Loja N.° 1, el coeficiente cambia como máximo 0,16 (Discapacidad: de ,22 a ,05). El rango jackknife cruza el cero en Procesados, Talleres y Minoría étnica: en esas variables el signo depende de qué centro se excluya. Pearson y Spearman coinciden en el signo en 6 de 8 variables y sus valores son parecidos. Para la Hipótesis 3 (Discriminación), la tabla indica: «Se rechaza H0».</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-forest" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfica de coeficientes: para cada variable, el coeficiente de Pearson con su intervalo de confianza del 95 %, una barra gris con el rango al excluir cada centro y un rombo con el valor sin Loja.">
@@ -643,7 +644,7 @@ Figura&nbsp;4.5: Correlación de Pearson de cada variable con la inseguridad per
 </div>
 </div>
 </div>
-<p>Cada punto es el coeficiente de Pearson de una variable con la inseguridad, y la línea es su intervalo de confianza del 95 %. Todos los intervalos incluyen el cero: con 29 centros, los datos no permiten afirmar que alguna de estas asociaciones sea distinta de cero. Los intervalos miden entre 0,65 y 0,73 unidades de r: con 29 centros, los coeficientes se estiman con poca precisión. La barra gris muestra el rango del coeficiente al excluir cada centro de uno en uno: en Procesados, Talleres y Minoría étnica el rango cruza el cero; la variable más sensible es Minoría étnica, cuyo coeficiente va de −,16 a ,16. El rombo rojo, que excluye el CPL Loja N.° 1, se separa más del punto azul en Discapacidad (de ,22 a ,05); en las demás variables la diferencia es menor.</p>
+<p>Cada punto es el coeficiente de Pearson de una variable con la inseguridad, y la línea es su intervalo de confianza del 95 %. El intervalo no toca el cero en 1 de 8 variables (Discriminación); en las otras 7 el intervalo incluye el cero, y ahí los datos no permiten afirmar si la asociación es positiva o negativa. Los intervalos miden entre 0,49 y 0,73 unidades de r: con 29 centros, los coeficientes se estiman con poca precisión. La barra gris muestra el rango del coeficiente al excluir cada centro de uno en uno: en Procesados, Talleres y Minoría étnica el rango cruza el cero; la variable más sensible es Minoría étnica, cuyo coeficiente va de −,16 a ,16. El rombo rojo, que excluye el CPL Loja N.° 1, se separa más del punto azul en Discapacidad (de ,22 a ,05); en las demás variables la diferencia es menor.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-dispersion" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Ocho diagramas de dispersión, uno por variable explicativa, con la proporción de personas inseguras en el eje vertical, una recta de ajuste y el CPL Loja N.° 1 resaltado en rojo.">
@@ -658,7 +659,7 @@ Figura&nbsp;4.6: Inseguridad percibida frente a cada variable explicativa
 </div>
 </div>
 </div>
-<p>Cada punto es un centro y la línea discontinua es la tendencia lineal. La relación más marcada es la de Sin visitas (r = ,36, ρ = ,33): los centros con valores más altos de «Sin visitas» tienden a tener más inseguridad. En Procesados, Talleres y Minoría étnica (|r| &lt; ,10) la nube de puntos no muestra una tendencia clara. El CPL Loja N.° 1 (en rojo) se separa del resto en Inseguridad (2,0 desviaciones estándar sobre la media) y Discapacidad (2,3 desviaciones estándar sobre la media). Con solo 29 puntos, un centro extremo puede mover la recta; por eso el rango jackknife de la <a href="#tbl-correl-dep" class="quarto-xref">Tabla&nbsp;<span>4.3</span></a> sirve de comprobación.</p>
+<p>Cada punto es un centro y la línea discontinua es la tendencia lineal. La relación más marcada es la de Discriminación (r = ,60, ρ = ,45): los centros con valores más altos de «Discriminación» tienden a tener más inseguridad. En Procesados, Talleres y Minoría étnica (|r| &lt; ,10) la nube de puntos no muestra una tendencia clara. El CPL Loja N.° 1 (en rojo) se separa del resto en Inseguridad (2,0 desviaciones estándar sobre la media) y Discapacidad (2,3 desviaciones estándar sobre la media). Con solo 29 puntos, un centro extremo puede mover la recta; por eso el rango jackknife de la <a href="#tbl-correl-dep" class="quarto-xref">Tabla&nbsp;<span>4.3</span></a> sirve de comprobación.</p>
 <div class="cell">
 <div id="tbl-matriz" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -672,11 +673,11 @@ Tabla&nbsp;4.4: Matriz de correlaciones entre los centros de privación de liber
 <col style="width: 18%">
 <col style="width: 5%">
 <col style="width: 5%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
 <col style="width: 6%">
-<col style="width: 8%">
-<col style="width: 8%">
-<col style="width: 8%">
-<col style="width: 8%">
 <col style="width: 8%">
 <col style="width: 7%">
 <col style="width: 9%">
@@ -707,7 +708,7 @@ Tabla&nbsp;4.4: Matriz de correlaciones entre los centros de privación de liber
 <td style="text-align: center;">,33</td>
 <td style="text-align: center;">,37*</td>
 <td style="text-align: center;">−,02</td>
-<td style="text-align: center;">,03</td>
+<td style="text-align: center;">,45*</td>
 <td style="text-align: center;">−,06</td>
 <td style="text-align: center;">−,03</td>
 <td style="text-align: center;">−,16</td>
@@ -721,7 +722,7 @@ Tabla&nbsp;4.4: Matriz de correlaciones entre los centros de privación de liber
 <td style="text-align: center;">—</td>
 <td style="text-align: center;">,67***</td>
 <td style="text-align: center;">,04</td>
-<td style="text-align: center;">,35</td>
+<td style="text-align: center;">−,01</td>
 <td style="text-align: center;">−,41*</td>
 <td style="text-align: center;">,27</td>
 <td style="text-align: center;">−,27</td>
@@ -735,7 +736,7 @@ Tabla&nbsp;4.4: Matriz de correlaciones entre los centros de privación de liber
 <td style="text-align: center;">,66***</td>
 <td style="text-align: center;">—</td>
 <td style="text-align: center;">−,22</td>
-<td style="text-align: center;">,25</td>
+<td style="text-align: center;">−,05</td>
 <td style="text-align: center;">−,52**</td>
 <td style="text-align: center;">,03</td>
 <td style="text-align: center;">−,10</td>
@@ -749,7 +750,7 @@ Tabla&nbsp;4.4: Matriz de correlaciones entre los centros de privación de liber
 <td style="text-align: center;">,01</td>
 <td style="text-align: center;">−,28</td>
 <td style="text-align: center;">—</td>
-<td style="text-align: center;">,35</td>
+<td style="text-align: center;">,05</td>
 <td style="text-align: center;">−,30</td>
 <td style="text-align: center;">,34</td>
 <td style="text-align: center;">−,60***</td>
@@ -757,17 +758,17 @@ Tabla&nbsp;4.4: Matriz de correlaciones entre los centros de privación de liber
 </tr>
 <tr class="odd">
 <td style="text-align: left;">5. Discriminación</td>
-<td style="text-align: right;">0,33</td>
-<td style="text-align: right;">0,09</td>
-<td style="text-align: center;">−,14</td>
-<td style="text-align: center;">,35</td>
-<td style="text-align: center;">,31</td>
-<td style="text-align: center;">,31</td>
+<td style="text-align: right;">0,38</td>
+<td style="text-align: right;">0,19</td>
+<td style="text-align: center;">,60***</td>
+<td style="text-align: center;">−,06</td>
+<td style="text-align: center;">−,26</td>
+<td style="text-align: center;">,16</td>
 <td style="text-align: center;">—</td>
-<td style="text-align: center;">−,52**</td>
-<td style="text-align: center;">,21</td>
-<td style="text-align: center;">−,15</td>
-<td style="text-align: center;">−,36</td>
+<td style="text-align: center;">,23</td>
+<td style="text-align: center;">−,21</td>
+<td style="text-align: center;">−,10</td>
+<td style="text-align: center;">,36</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">6. Talleres</td>
@@ -777,7 +778,7 @@ Tabla&nbsp;4.4: Matriz de correlaciones entre los centros de privación de liber
 <td style="text-align: center;">−,41*</td>
 <td style="text-align: center;">−,48**</td>
 <td style="text-align: center;">−,27</td>
-<td style="text-align: center;">−,53**</td>
+<td style="text-align: center;">,31</td>
 <td style="text-align: center;">—</td>
 <td style="text-align: center;">−,41*</td>
 <td style="text-align: center;">,34</td>
@@ -791,7 +792,7 @@ Tabla&nbsp;4.4: Matriz de correlaciones entre los centros de privación de liber
 <td style="text-align: center;">,22</td>
 <td style="text-align: center;">−,06</td>
 <td style="text-align: center;">,29</td>
-<td style="text-align: center;">,06</td>
+<td style="text-align: center;">,05</td>
 <td style="text-align: center;">−,21</td>
 <td style="text-align: center;">—</td>
 <td style="text-align: center;">−,20</td>
@@ -805,7 +806,7 @@ Tabla&nbsp;4.4: Matriz de correlaciones entre los centros de privación de liber
 <td style="text-align: center;">−,28</td>
 <td style="text-align: center;">−,13</td>
 <td style="text-align: center;">−,50**</td>
-<td style="text-align: center;">−,20</td>
+<td style="text-align: center;">−,11</td>
 <td style="text-align: center;">,42*</td>
 <td style="text-align: center;">−,23</td>
 <td style="text-align: center;">—</td>
@@ -819,7 +820,7 @@ Tabla&nbsp;4.4: Matriz de correlaciones entre los centros de privación de liber
 <td style="text-align: center;">−,11</td>
 <td style="text-align: center;">−,16</td>
 <td style="text-align: center;">−,34</td>
-<td style="text-align: center;">−,28</td>
+<td style="text-align: center;">,32</td>
 <td style="text-align: center;">,23</td>
 <td style="text-align: center;">−,27</td>
 <td style="text-align: center;">,49**</td>
@@ -833,7 +834,7 @@ Tabla&nbsp;4.4: Matriz de correlaciones entre los centros de privación de liber
 </div>
 </div>
 <p><em>Nota.</em> Pearson bajo la diagonal y Spearman sobre la diagonal. * <em>p</em> &lt; ,05; ** <em>p</em> &lt; ,01; *** <em>p</em> &lt; ,001, sin ajuste por comparaciones múltiples. Fuente: INEC, Censo Penitenciario 2022.</p>
-<p>La tabla muestra todas las correlaciones; las de la inseguridad (primera fila y primera columna) se analizaron en la tabla anterior. Entre las 28 combinaciones de variables explicativas, 7 tienen <em>p</em> &lt; ,05 sin ajuste. Como son 28 pruebas, por azar se esperarían unas 1,4 significativas, por eso estas correlaciones se leen como exploratorias. Las más altas son Sin visitas con ln(Tamaño) (r = ,66), Discriminación con Talleres (r = −,53) y Procesados con Delito sexual (r = −,50). Hay pares con relación moderada o alta (|r| ≥ ,50): si se incluyen en un mismo modelo, parte de la información que aportan se solapará. Las columnas <em>M</em> y <em>DE</em> resumen cada variable: ln(Tamaño) está en logaritmos, por eso su media no es una proporción.</p>
+<p>La tabla muestra todas las correlaciones; las de la inseguridad (primera fila y primera columna) se analizaron en la tabla anterior. Entre las 28 combinaciones de variables explicativas, 6 tienen <em>p</em> &lt; ,05 sin ajuste. Como son 28 pruebas, por azar se esperarían unas 1,4 significativas, por eso estas correlaciones se leen como exploratorias. Las más altas son Sin visitas con ln(Tamaño) (r = ,66), Procesados con Delito sexual (r = −,50) y Delito sexual con Discapacidad (r = ,49). Hay pares con relación moderada o alta (|r| ≥ ,50): si se incluyen en un mismo modelo, parte de la información que aportan se solapará. Las columnas <em>M</em> y <em>DE</em> resumen cada variable: ln(Tamaño) está en logaritmos, por eso su media no es una proporción.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-matriz" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Mapa de calor con las correlaciones de Pearson, bajo la diagonal, y de Spearman, sobre la diagonal, entre las nueve variables de los centros de privación de libertad.">
@@ -848,7 +849,7 @@ Figura&nbsp;4.7: Matriz de correlaciones: Pearson bajo la diagonal y Spearman so
 </div>
 </div>
 </div>
-<p>La figura muestra la misma información de la tabla en colores: azul indica asociación positiva, rojo negativa, y cuanto más intenso el color, más fuerte la relación. La pareja con la relación más intensa es ln(Tamaño) con Sin visitas (r = ,66). En 33 de los 36 pares, Pearson y Spearman difieren en menos de ,15; la mayor diferencia está en Minoría étnica con Talleres (r = −,21, ρ = −,41), señal de posible no linealidad o de sensibilidad a un centro extremo.</p>
+<p>La figura muestra la misma información de la tabla en colores: azul indica asociación positiva, rojo negativa, y cuanto más intenso el color, más fuerte la relación. La pareja con la relación más intensa es ln(Tamaño) con Sin visitas (r = ,66). En 33 de los 36 pares, Pearson y Spearman difieren en menos de ,15; la mayor diferencia está en Minoría étnica con Discriminación (r = ,05, ρ = −,21), señal de posible no linealidad o de sensibilidad a un centro extremo.</p>
 </section>
 </section>
 <section id="sec-logit-fraccional" class="level2">

@@ -42,7 +42,9 @@ t_fuerza <- function(r) as.character(cut(abs(r), c(-Inf, 0.10, 0.30, 0.50, Inf),
 
 ## Datos y unidad de análisis
 
-El análisis es de corte transversal y usa como unidad de análisis el centro de privación de libertad (CPL). La fuente es el Censo Penitenciario 2022 del Instituto Nacional de Estadística y Censos [@inec2022], en su versión depurada de microdatos por persona, que se resume por centro. Se incluyen los centros con 50 o más personas entrevistadas, lo que deja `r n_centros` centros. Como cada observación es un centro, los coeficientes describen asociaciones entre establecimientos y no relaciones entre individuos [@robinson1950].
+El análisis es de corte transversal y usa como unidad de análisis el centro de privación de libertad (CPL). La fuente es el Censo Penitenciario 2022 del Instituto Nacional de Estadística y Censos [@inec2022], levantado entre el 22 de agosto y el 10 de diciembre de 2022; la versión analítica procede de microdatos depurados por persona y se resume por centro. La base canónica procesada es `datos/salida_cp2022/cp2022_base_limpia.rds`; el CSV homónimo es una exportación compatible y `cp2022_textos_abiertos.csv` contiene información libre separada, no se incluye en el análisis ni se publica. El SAV original y las bases procesadas se conservan sin alterar los archivos fuente.
+
+Se incluyen los centros con al menos 50 personas entrevistadas. El criterio resulta de una decisión analítica previa: estabilizar las proporciones descriptivas y evitar denominadores muy pequeños en una unidad de observación agregada. No constituye una regla de muestreo o divulgación del INEC, ni corrige el diseño del censo. Con este corte quedan `r n_centros` centros. Como cada observación es un centro, los coeficientes describen asociaciones entre establecimientos y no relaciones entre individuos [@robinson1950].
 
 ## Variables
 
@@ -54,7 +56,7 @@ La variable dependiente es la proporción de personas que declaran sentirse inse
 | Sin visitas | Proporción que no ha recibido visitas de familiares o amigos | F1_S5P42 (ind_recibe_visitas) | Lazos sociales y visitas | + |
 | ln(Tamaño) | Logaritmo natural de la población del centro | Personas entrevistadas por centro (cpl_cod) | Gobernanza criminal y protección privada (tamaño) | + |
 | Procesados | Proporción de personas sin sentencia (medida de rotación) | F1_S4P12 (ind_sin_sentencia) | Gobernanza criminal y protección privada (rotación) | + |
-| Discriminación | Motivos de discriminación o maltrato reportados, divididos entre la población | F1_S6P02 (motivos marcados) | Economía del crimen y de la prisión (demanda de protección) | + |
+| Discriminación | Promedio de motivos marcados de trato diferente entre personas con al menos una respuesta válida | F1_S5P4901 a F1_S5P4913; códigos 3 y 9 como NA | Economía del crimen y de la prisión (demanda de protección) | + |
 | Talleres | Proporción inscrita en talleres o actividades productivas | F1_S5P1501 a F1_S5P1504 (ind_actividad_ocup) | Control (capacidad estatal: oferta de talleres) | − |
 | Minoría étnica | Proporción que se identifica como indígena, afroecuatoriana, negra, mulata o montubia | F1_S2_P11 (categorías 1 a 5) | Privación, importación y entorno (composición) | Sin signo |
 | Delito sexual | Proporción de sentenciados por abuso o violación sexual | F1_S4P16 (categorías 11 y 12) | Privación, importación y entorno (composición) | Sin signo |
@@ -236,19 +238,24 @@ g_motivos(micro29)
 #| label: an-motivos
 #| include: false
 txt_motivos <- tryCatch({
-  etq <- c("F1_S6P02__1"  = "etnia o raza",
-           "F1_S6P02__2"  = "edad",
-           "F1_S6P02__3"  = "orientación sexual o identidad de género",
-           "F1_S6P02__4"  = "nacionalidad u origen",
-           "F1_S6P02__5"  = "religión o creencias",
-           "F1_S6P02__6"  = "discapacidad o salud",
-           "F1_S6P02__7"  = "delito imputado o condena",
-           "F1_S6P02__8"  = "condición socioeconómica",
-           "F1_S6P02__9"  = "pertenencia a banda o grupo",
-           "F1_S6P02__10" = "aspecto físico o tatuajes")
+  etq <- c("F1_S5P4901" = "edad",
+           "F1_S5P4902" = "color de piel",
+           "F1_S5P4903" = "otros rasgos físicos",
+           "F1_S5P4904" = "alguna enfermedad",
+           "F1_S5P4905" = "discapacidad",
+           "F1_S5P4906" = "lengua o idioma",
+           "F1_S5P4907" = "indígena, negro/a o afrodescendiente",
+           "F1_S5P4908" = "orientación sexual",
+           "F1_S5P4909" = "sexo o identidad de género",
+           "F1_S5P4910" = "religión",
+           "F1_S5P4911" = "situación económica",
+           "F1_S5P4912" = "tipo de delito",
+           "F1_S5P4913" = "otro")
   cols <- intersect(names(etq), names(micro29))
-  tot  <- nrow(micro29)
-  prop <- sapply(cols, function(cc) sum(micro29[[cc]] == 1, na.rm = TRUE) / tot)
+  prop <- sapply(cols, function(cc) {
+    validos <- !is.na(micro29[[cc]])
+    sum(micro29[[cc]][validos] == 1, na.rm = TRUE) / sum(validos)
+  })
   o    <- order(prop, decreasing = TRUE)
   alguno <- mean(rowSums(micro29[cols] == 1, na.rm = TRUE) > 0)
   paste0(
