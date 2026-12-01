@@ -18,7 +18,7 @@ options(knitr.kable.NA = "")
 
 source(here("R", "00_datos.R"))      # micro, micro29, base, d, etiquetas, vars, esperado
 source(here("R", "01_funciones.R"))  # fmt_r, wilson, cor_par, calcular_correlaciones, ...
-source(here("R", "02_graficas.R"))   # g_ranking(), g_densidad(), g_sexo(), g_motivos(), ...
+source(here("R", "02_graficas.R"))   # g_ranking(), g_motivos(), g_forest(), g_dispersion(), ...
 source(here("R", "03_modelos.R"))   # logit fraccional, HC3 y sensibilidad leave-one-out
 
 cor_res <- calcular_correlaciones(d, vars, etiquetas, esperado)
@@ -48,29 +48,29 @@ Se incluyen los centros con al menos 50 personas entrevistadas. El criterio resu
 
 ## Variables
 
-La variable dependiente es la proporción de personas que declaran sentirse inseguras en su centro. Las variables explicativas se derivan de la revisión de literatura y se agrupan según el eje que las sustenta: la debilidad de los vínculos externos (visitas), la capacidad del Estado para ordenar la vida del centro (tamaño, rotación y oferta de talleres) y la discriminación o el maltrato que reportan los propios internos. El signo esperado se fijó antes de calcular los coeficientes. La rotación se aproxima con la proporción de procesados [signo esperado positivo, @skarbek2011] y la capacidad estatal con la proporción inscrita en talleres (signo esperado negativo). Las variables de composición no tienen signo esperado porque representan la explicación rival por importación [@irwin1962; @steinerwooldredge2009b; @wooldredge2015]. La @tbl-variables resume la definición, la fuente en el censo y el signo esperado de cada variable.
+La variable dependiente es la proporción de personas que declaran sentirse inseguras en su centro. Las variables explicativas se derivan de la revisión de literatura y se agrupan según el eje que las sustenta: la debilidad de los vínculos externos (visitas), la capacidad del Estado para ordenar la vida del centro (tamaño, rotación y oferta de talleres) y la discriminación o el maltrato que reportan los propios internos. El signo esperado se fijó antes de calcular los coeficientes. La rotación se aproxima con la proporción de procesados [signo esperado positivo, @skarbek2011] y la capacidad estatal con la proporción inscrita en talleres (signo esperado negativo). Las variables de composición no tienen signo esperado porque representan la explicación rival por importación [@irwin1962; @steinerwooldredge2009b; @wooldredge2015]. La @tbl-variables resume la definición, la fuente en el censo, el respaldo literario y el signo esperado de cada variable.
 
-| Variable | Definición | Variable del censo | Eje de la revisión | Signo esperado |
-|:-----------|:-----------------------|:-------------------|:-------------------|:---------:|
-| Inseguridad | Proporción de presos que se sienten inseguros en el centro, entre quienes responden | F1_S5P48 (ind_inseguro_cpl) | Victimización y percepción de seguridad | Dependiente |
-| Sin visitas | Proporción que no ha recibido visitas de familiares o amigos | F1_S5P42 (ind_recibe_visitas) | Lazos sociales y visitas | + |
-| ln(Tamaño) | Logaritmo natural de la población del centro | Personas entrevistadas por centro (cpl_cod) | Gobernanza criminal y protección privada (tamaño) | + |
-| Procesados | Proporción de personas sin sentencia (medida de rotación) | F1_S4P12 (ind_sin_sentencia) | Gobernanza criminal y protección privada (rotación) | + |
-| Discriminación | Promedio de motivos marcados de trato diferente entre personas con al menos una respuesta válida | F1_S5P4901 a F1_S5P4913; códigos 3 y 9 como NA | Economía del crimen y de la prisión (demanda de protección) | + |
-| Talleres | Proporción inscrita en talleres o actividades productivas | F1_S5P1501 a F1_S5P1504 (ind_actividad_ocup) | Control (capacidad estatal: oferta de talleres) | − |
-| Minoría étnica | Proporción que se identifica como indígena, afroecuatoriana, negra, mulata o montubia | F1_S2_P11 (categorías 1 a 5) | Privación, importación y entorno (composición) | Sin signo |
-| Delito sexual | Proporción de sentenciados por abuso o violación sexual | F1_S4P16 (categorías 11 y 12) | Privación, importación y entorno (composición) | Sin signo |
-| Discapacidad | Promedio, en seis dominios, de la proporción con alguna dificultad | F1_S2_P0701 a F1_S2_P0706 | Privación, importación y entorno (composición) | Sin signo |
+| Variable | Definición | Variable del censo | Eje de la revisión | Respaldos literarios | Signo esperado |
+|:-----------|:-----------------------|:-------------------|:-------------------|:----------------------|:---------:|
+| Inseguridad | Proporción de presos que se sienten inseguros en el centro, entre quienes responden | F1_S5P48 (ind_inseguro_cpl) | Victimización y percepción de seguridad | Wooldredge, Steiner, Ellison y McNeeley examinan factores individuales y del centro relacionados con la victimización y la exposición al riesgo [@wooldredge2012; @wooldredge2014; @ellison2018; @steiner2017; @mcneeley2022]. | Dependiente |
+| Sin visitas | Proporción que no ha recibido visitas de familiares o amigos | F1_S5P42 (ind_recibe_visitas) | Lazos sociales y visitas | Cochran y Mears vinculan el apoyo externo y la visita con el ajuste y la conducta; Bales, Mears, Duwe y Cochran evalúan sus efectos sobre la reincidencia y la mala conducta [@cochranmears2013; @cochran2012; @bales2008; @mears2012; @duwe2013; @cochran2014]. | + |
+| ln(Tamaño) | Logaritmo natural de la población del centro | Personas entrevistadas por centro (cpl_cod) | Gobernanza criminal y protección privada (tamaño) | Skarbek sostiene que el crecimiento de la población favorece instituciones informales de gobierno y protección [@skarbek2011; @skarbek2014]; Lessing y Darke describen el peso de los actores internos en centros grandes o con capacidad estatal limitada [@lessing2019; @darke2013]. | + |
+| Procesados | Proporción de personas sin sentencia (medida de rotación) | F1_S4P12 (ind_sin_sentencia) | Gobernanza criminal y protección privada (rotación) | Skarbek plantea que una población cambiante puede debilitar los mecanismos informales de cooperación y reforzar el orden interno [@skarbek2011; @skarbek2016]. | + |
+| Discriminación | Promedio de motivos marcados de trato diferente entre personas con al menos una respuesta válida | F1_S5P4901 a F1_S5P4913; códigos 3 y 9 como NA | Economía del crimen y de la prisión (demanda de protección) | Skarbek vincula la pertenencia racial o étnica con la organización de la protección; Wooldredge y Steiner destacan la composición de la población y las diferencias raciales o étnicas en la victimización [@skarbek2014; @wooldredge2012; @steinerwooldredge2009b]. | + |
+| Talleres | Proporción inscrita en talleres o actividades productivas | F1_S5P1501 a F1_S5P1504 (ind_actividad_ocup) | Control (capacidad estatal: oferta de talleres) | Darke, King y Lessing describen cómo la capacidad estatal y la coproducción del orden varían entre establecimientos [@darke2013; @king2014; @lessing2019]. Esta literatura no estima directamente el efecto de talleres sobre la inseguridad. | − |
+| Minoría étnica | Proporción que se identifica como indígena, afroecuatoriana, negra, mulata o montubia | F1_S2_P11 (categorías 1 a 5) | Privación, importación y entorno (composición) | Steiner y Wooldredge distinguen los rasgos individuales de la composición del centro, y Wooldredge estudia las diferencias de victimización entre grupos raciales [@steinerwooldredge2009b; @wooldredge2012; @wooldredge2015]. | Sin signo |
+| Delito sexual | Proporción de sentenciados por abuso o violación sexual | F1_S4P16 (categorías 11 y 12) | Privación, importación y entorno (composición) | La explicación por composición sostiene que las características importadas por los internos pueden diferir entre centros; Bayer muestra, además, que la composición por pares puede afectar conductas posteriores [@irwin1962; @jiang2002; @bayer2009]. | Sin signo |
+| Discapacidad | Promedio, en seis dominios, de la proporción con alguna dificultad | F1_S2_P0701 a F1_S2_P0706 | Privación, importación y entorno (composición) | Steiner y Wooldredge incorporan la heterogeneidad de la población como explicación rival del entorno; la revisión no identifica una evidencia específica sobre discapacidad en prisión [@steinerwooldredge2008; @wooldredge2015]. | Sin signo |
 
-: Variables del análisis, fuente en el censo y signo esperado {#tbl-variables}
+: Variables del análisis, fuente en el censo, respaldo literario y signo esperado {#tbl-variables}
 
-*Nota.* Elaboración propia a partir de la revisión de literatura y del Censo Penitenciario 2022 [@inec2022].
+*Nota.* Elaboración propia a partir de la revisión de literatura y del Censo Penitenciario 2022 [@inec2022]. Para talleres y discapacidad se identifica una justificación analítica general, pero no una relación directa reportada por las fuentes revisadas.
 
 La tabla reúne las nueve variables del estudio. La inseguridad es la única variable dependiente. Cuatro variables tienen signo esperado positivo (sin visitas, tamaño, procesados y discriminación): se plantea que valores agregados mayores podrían asociarse con mayor inseguridad. Los talleres son la única variable con signo esperado negativo, porque aproximan la oferta institucional dentro del centro. Minoría étnica, delito sexual y discapacidad no tienen signo esperado: se incluyen como controles de composición agregada, sin atribuir a las personas efectos observados entre centros.
 
 ## Distribución de la inseguridad percibida (objetivo específico 1)
 
-El primer objetivo es descriptivo. Para cada centro se calcula la proporción de personas que se sienten inseguras entre quienes responden la pregunta, junto con su intervalo de confianza del 95 % de Wilson, que refleja que los centros pequeños estiman su proporción con menos precisión. La distribución entre centros se resume con la media, la desviación estándar, la mediana, el rango intercuartílico y los valores extremos, y se ubica al CPL Loja N.° 1 por su posición en el orden de mayor a menor inseguridad. La @tbl-descriptivos presenta el resumen; las figuras muestran el ordenamiento de los centros (@fig-ranking), la forma de la distribución (@fig-densidad), la diferencia por sexo (@fig-sexo) y los motivos de discriminación o maltrato reportados (@fig-motivos).
+El primer objetivo es descriptivo. Para cada centro se calcula la proporción de personas que se sienten inseguras entre quienes responden la pregunta, junto con su intervalo de confianza del 95 % de Wilson, que refleja que los centros pequeños estiman su proporción con menos precisión. La distribución entre centros se resume con la media, la desviación estándar, la mediana, el rango intercuartílico y los valores extremos, y se ubica al CPL Loja N.° 1 por su posición en el orden de mayor a menor inseguridad. La @tbl-descriptivos presenta el resumen y la @fig-ranking permite comparar directamente todos los centros. También se conserva una breve descripción individual por sexo.
 
 ```{r}
 #| label: tbl-descriptivos
@@ -119,6 +119,8 @@ a_txt_glob <- if (abs(a_dif) < 0.005) {
 
 Entre los `r a_n` centros, en promedio el `r t_pct(a_media)` de las personas se siente insegura (mediana: `r t_pct(a_med)`). La desviación estándar es de `r t_pts(a_sd)` puntos porcentuales, y el `r t_pct(a_dentro, 0)` de los centros queda a menos de una desviación estándar del promedio. La inseguridad va de `r t_pct(a_p[a_imin])` en `r d$cpl_corto[a_imin]` a `r t_pct(a_p[a_imax])` en `r d$cpl_corto[a_imax]`, una diferencia de `r t_pts(a_p[a_imax] - a_p[a_imin])` puntos porcentuales entre el centro menos y el más inseguro. La proporción global (`r t_pct(a_glob)`) es `r a_txt_glob`. El CPL Loja N.° 1 ocupa el puesto `r a_pos` de `r a_n`, con `r t_pct(a_p[d$es_loja])`.
 
+La media (`r t_pct(a_media)`) y la mediana (`r t_pct(a_med)`) se leen directamente en el ordenamiento de la @fig-ranking, que muestra dónde queda cada centro respecto del promedio de `r a_n` establecimientos.
+
 ```{r}
 #| label: fig-ranking
 #| fig-cap: "Inseguridad percibida por centro de privación de libertad, con intervalo de confianza del 95 %"
@@ -152,78 +154,17 @@ a_iw     <- which.max(a_ic[, "hi"] - a_ic[, "lo"])
 La gráfica ordena los centros de mayor a menor inseguridad. Los más inseguros son `r t_unir(a_top)`; los menos inseguros, `r t_unir(a_bot)`. Hay `r a_sobre` centros por encima del promedio (línea discontinua), de un total de `r a_n`. Cada punto tiene su intervalo del 95 %: en `r a_arriba` centros el intervalo queda por completo sobre el promedio, en `r a_abajo` queda por completo bajo el promedio y en los otros `r a_incl` lo incluye; en estos últimos, la diferencia con el promedio no se distingue del azar de la muestra. El intervalo más ancho es el de `r d$cpl_corto[a_iw]` (`r format(d$n_resp[a_iw], big.mark = ".", decimal.mark = ",")` respuestas), porque los centros con pocas personas estiman su proporción con menos precisión.
 
 ```{r}
-#| label: fig-densidad
-#| fig-cap: "Distribución de la inseguridad percibida entre los centros"
-#| fig-alt: "Histograma con curva de densidad de la proporción de personas que se sienten inseguras en cada centro, con líneas verticales para la media y la mediana."
-#| fig-width: 7.5
-#| fig-height: 4.8
-g_densidad(d)
-```
-
-```{r}
-#| label: an-densidad
-#| include: false
-a_asim <- a_media - a_med
-a_q    <- quantile(a_p, c(0.25, 0.75))
-a_cv   <- a_sd / a_media
-a_forma <- if (abs(a_asim) < 0.005) {
-  "es casi simétrica: la media y la mediana casi coinciden"
-} else if (a_asim > 0) {
-  paste0("tiene una cola hacia valores altos: la media (", t_pct(a_media), ") supera a la mediana (", t_pct(a_med),
-         ") porque unos pocos centros con inseguridad alta la empujan hacia arriba")
-} else {
-  paste0("tiene una cola hacia valores bajos: la media (", t_pct(a_media), ") queda por debajo de la mediana (", t_pct(a_med),
-         ") porque unos pocos centros con inseguridad baja la empujan hacia abajo")
-}
-a_disp <- if (a_cv < 0.15) {
-  "baja: los centros se parecen bastante entre sí en su nivel de inseguridad"
-} else if (a_cv < 0.30) {
-  "moderada: hay diferencias apreciables entre centros"
-} else {
-  "alta: hay diferencias grandes entre centros"
-}
-```
-
-La distribución `r a_forma`. La mitad central de los centros tiene entre `r t_pct(a_q[1])` y `r t_pct(a_q[2])` de personas inseguras, un rango de `r t_pts(a_q[2] - a_q[1])` puntos porcentuales; el rango total es de `r t_pts(max(a_p) - min(a_p))` puntos. La dispersión relativa es `r a_disp` (coeficiente de variación de `r t_num(a_cv)`).
-
-```{r}
-#| label: fig-sexo
-#| fig-cap: "Inseguridad percibida según sexo"
-#| fig-alt: "Gráfica de barras con la proporción de hombres y de mujeres que se sienten inseguros, con intervalos de confianza del 95 %."
-#| fig-width: 6
-#| fig-height: 5
-g_sexo(micro29)
-```
-
-```{r}
 #| label: an-sexo
 #| include: false
-txt_sexo <- tryCatch({
-  x <- micro29 |>
-    filter(!is.na(F1_S2_P02), !is.na(ind_inseguro_cpl)) |>
-    mutate(sexo = case_when(F1_S2_P02 %in% c(1, "1", "Hombre") ~ "Hombre",
-                            F1_S2_P02 %in% c(2, "2", "Mujer")  ~ "Mujer")) |>
-    filter(!is.na(sexo)) |>
-    group_by(sexo) |>
-    summarise(n = n(), x = sum(ind_inseguro_cpl == 1), p = mean(ind_inseguro_cpl == 1), .groups = "drop")
-  h <- x[x$sexo == "Hombre", ]; m <- x[x$sexo == "Mujer", ]
-  pt  <- prop.test(c(h$x, m$x), c(h$n, m$n))
-  dif <- m$p - h$p
-  menor <- if (m$n < h$n) "mujeres" else "hombres"
-  paste0(
-    "Entre los hombres, el ", t_pct(h$p), " se siente inseguro (", format(h$n, big.mark = ".", decimal.mark = ","),
-    " personas); entre las mujeres, el ", t_pct(m$p), " (", format(m$n, big.mark = ".", decimal.mark = ","),
-    " personas). Las mujeres reportan ", if (dif > 0) "más" else "menos", " inseguridad que los hombres: la diferencia es de ", t_pts(abs(dif)), " puntos porcentuales y ",
-    if (pt$p.value < 0.05) "es estadísticamente significativa" else "no es estadísticamente significativa",
-    " al 5 % (prueba de dos proporciones, ", t_p(pt$p.value), "). El grupo de ", menor,
-    " es más pequeño, por eso su intervalo de confianza es más ancho."
-  )
-}, error = function(e) {
-  "No se pudo calcular este análisis automáticamente; revise que `micro29` tenga las columnas `F1_S2_P02` e `ind_inseguro_cpl`."
-})
+sexo_desc <- micro29 |>
+  dplyr::filter(!is.na(sexo), !is.na(ind_inseguro_cpl)) |>
+  dplyr::group_by(sexo) |>
+  dplyr::summarise(p = mean(ind_inseguro_cpl == 1), .groups = "drop")
+sexo_h <- sexo_desc$p[sexo_desc$sexo == "Hombre"]
+sexo_m <- sexo_desc$p[sexo_desc$sexo == "Mujer"]
 ```
 
-`r txt_sexo` Esta comparación es entre personas y no entre centros, y es solo descriptiva: no controla por el centro en que está cada persona.
+En el nivel individual, `r t_pct(sexo_h)` de los hombres y `r t_pct(sexo_m)` de las mujeres reportan sentirse inseguros; esta diferencia describe personas dentro de los 29 centros, no una asociación agregada entre centros y no incorpora el ajuste por centro.
 
 ```{r}
 #| label: fig-motivos
@@ -297,7 +238,7 @@ $$
 
 ### Presentación de los resultados
 
-Las correlaciones con la variable dependiente se presentan en una tabla (@tbl-correl-dep) y en una gráfica de coeficientes con intervalos y sensibilidad (@fig-forest), y se acompañan de diagramas de dispersión (@fig-dispersion). La matriz completa se presenta en una tabla (@tbl-matriz) y en una gráfica (@fig-matriz). En ambas, los coeficientes de Pearson ocupan la parte inferior de la diagonal y los de Spearman la parte superior. La tabla de la matriz incluye la media y la desviación estándar de cada variable y marca con asteriscos la significancia sin ajuste. Cada tabla y cada figura va seguida de un párrafo de análisis.
+Las correlaciones con la variable dependiente se presentan en una tabla (@tbl-correl-dep) y en una gráfica de coeficientes con intervalos y sensibilidad (@fig-forest), y se acompañan de diagramas de dispersión (@fig-dispersion). La matriz completa se presenta en la @tbl-matriz; los coeficientes de Pearson ocupan la parte inferior de la diagonal y los de Spearman la parte superior. La tabla incluye la media y la desviación estándar de cada variable y marca con asteriscos la significancia sin ajuste. Cada tabla y cada figura va seguida de un párrafo de análisis.
 
 ```{r}
 #| label: tbl-correl-dep
@@ -517,39 +458,6 @@ txt_m <- tryCatch({
 
 `r txt_m` Las columnas *M* y *DE* resumen cada variable: ln(Tamaño) está en logaritmos, por eso su media no es una proporción.
 
-```{r}
-#| label: fig-matriz
-#| fig-cap: "Matriz de correlaciones: Pearson bajo la diagonal y Spearman sobre la diagonal"
-#| fig-alt: "Mapa de calor con las correlaciones de Pearson, bajo la diagonal, y de Spearman, sobre la diagonal, entre las nueve variables de los centros de privación de libertad."
-#| fig-width: 8
-#| fig-height: 6.5
-g_matriz(d, vars, etiquetas, cor_res)
-```
-
-```{r}
-#| label: an-fig-matriz
-#| include: false
-txt_fm <- tryCatch({
-  cp <- cor(d[vars]); sp <- cor(d[vars], method = "spearman")
-  ij <- which(lower.tri(cp), arr.ind = TRUE)
-  etq <- function(v) unname(etiquetas[v])
-  df <- tibble(a = vars[ij[, 1]], b = vars[ij[, 2]], r = cp[ij], rho = sp[ij])
-  df$dif <- abs(df$r - df$rho)
-  n_par <- nrow(df); n_dif <- sum(df$dif >= 0.15)
-  m <- df[which.max(df$dif), ]
-  g <- df[which.max(abs(df$r)), ]
-  paste0(
-    "La figura muestra la misma información de la tabla en colores: azul indica asociación positiva, rojo negativa, y cuanto más intenso el color, más fuerte la relación. ",
-    "La pareja con la relación más intensa es ", etq(g$a), " con ", etq(g$b), " (r = ", t_r(g$r), "). ",
-    "En ", n_par - n_dif, " de los ", n_par, " pares, Pearson y Spearman difieren en menos de ,15",
-    if (n_dif > 0) paste0("; la mayor diferencia está en ", etq(m$a), " con ", etq(m$b), " (r = ", t_r(m$r), ", ρ = ", t_r(m$rho),
-                         "), señal de posible no linealidad o de sensibilidad a un centro extremo.") else "."
-  )
-}, error = function(e) "No se pudo calcular este análisis automáticamente; revise que `vars` y `etiquetas` coincidan con las columnas de `d`.")
-```
-
-`r txt_fm`
-
 ## Modelo de respuesta fraccionaria (objetivos específicos 3 y 4) {#sec-logit-fraccional}
 
 La respuesta del modelo es la proporción de respuestas válidas que reportan inseguridad en cada centro, \(y_i=\text{inseguros}_i/n_i\), donde \(n_i\) es el número de respuestas válidas a la pregunta. Para los `r n_centros` centros se estima un modelo logit fraccional por cuasiverosimilitud [@papke1996]:
@@ -560,7 +468,8 @@ $$
 = \beta_0 + \beta_1\log(\text{personas}_i)
 + \beta_2\,\text{sin visitas}_i
 + \beta_3\,\text{talleres}_i
-+ \beta_4\,\text{procesados}_i,
++ \beta_4\,\text{procesados}_i
++ \beta_5\,\text{discriminación}_i,
 \qquad \mu_i=E(y_i\mid X_i).
 $$
 
@@ -609,7 +518,8 @@ etiquetas_modelo <- c(
   "ln_tam" = "ln(Tamaño)",
   "sin_visitas" = "Sin visitas",
   "talleres" = "Talleres",
-  "procesados" = "Procesados"
+  "procesados" = "Procesados",
+  "motivos_por_persona" = "Discriminación"
 )
 ```
 
@@ -634,13 +544,27 @@ tabla_modelos |>
 
 *Nota.* La categoría ponderada usa el número de respuestas válidas del centro (`n_resp`) como peso; la categoría sin ponderar da el mismo peso a los `r n_centros` centros. Las pruebas e intervalos usan errores HC3 y `r gl_modelo` grados de libertad. El modelo es una cuasiverosimilitud para respuesta fraccionaria, no una regresión lineal de proporciones.
 
-En la estimación principal HC3, el coeficiente de tamaño y el de proporción sin visitas se reportan con sus intervalos y valores *p* en la tabla. Para la variante ponderada, la sensibilidad a HC0 es:
+```{r}
+#| label: fig-fraccional-predicha
+#| fig-cap: "Probabilidad predicha de inseguridad según discriminación reportada en el modelo logit fraccional"
+#| fig-alt: "Curva de proporción predicha de inseguridad a lo largo del promedio de motivos de discriminación, con banda de confianza del 95 por ciento y los 29 centros observados; CPL Loja N.° 1 resaltado."
+#| fig-width: 8
+#| fig-height: 5
+curva_predicha <- curva_discriminacion(
+  modelos_fraccionales[[ "Ponderado por n_resp" ]], d
+)
+g_pred_discriminacion(curva_predicha, d)
+```
+
+La curva mantiene el resto de covariables en su media y representa cambios asociados dentro de los 29 centros. Los puntos observados muestran la variación entre establecimientos; el sombreado es un intervalo de confianza del 95 % obtenido con HC3.
+
+En la estimación principal HC3, los coeficientes de tamaño, proporción sin visitas y discriminación se reportan con sus intervalos y valores *p* en la tabla. Para la variante ponderada, la sensibilidad a HC0 es:
 
 ```{r}
 #| label: tbl-logit-hc0
 #| tbl-cap: "Sensibilidad de los coeficientes principales al estimador robusto HC0"
 modelo_ponderado_hc0$resultados |>
-  dplyr::filter(variable %in% c("ln_tam", "sin_visitas")) |>
+  dplyr::filter(variable %in% c("ln_tam", "sin_visitas", "motivos_por_persona")) |>
   transmute(
     Variable = unname(etiquetas_modelo[variable]),
     `Coeficiente` = fmt_n(estimacion, 3),
@@ -660,7 +584,7 @@ Se vuelve a estimar cada especificación `r n_centros` veces, excluyendo un cent
 #| label: tbl-leave-one-out
 #| tbl-cap: "Rango de coeficientes al excluir un centro por vez"
 resumen_loo <- sensibilidad_modelos |>
-  dplyr::filter(variable %in% c("ln_tam", "sin_visitas", "talleres", "procesados")) |>
+  dplyr::filter(variable %in% c("ln_tam", "sin_visitas", "talleres", "procesados", "motivos_por_persona")) |>
   dplyr::left_join(
     dplyr::select(tabla_modelos, modelo, variable, estimacion_base = estimacion),
     by = c("modelo", "variable")
@@ -704,6 +628,20 @@ diagnosticos_modelos |>
   ) |>
   knitr::kable(align = c("l", "l", "c", "c", "l", "c", "c"))
 ```
+
+```{r}
+#| label: fig-influencia-cook
+#| fig-cap: "Distancia de Cook frente al leverage en el modelo logit fraccional ponderado"
+#| fig-alt: "Diagrama de distancia de Cook contra valores hat para los 29 centros, con umbrales exploratorios y etiquetas de los centros más influyentes."
+#| fig-width: 8
+#| fig-height: 5
+influencia_ponderada <- influencia_centros(
+  modelos_fraccionales[[ "Ponderado por n_resp" ]], d
+)
+g_influencia(influencia_ponderada)
+```
+
+El gráfico complementa la tabla leave-one-out: las líneas punteadas muestran umbrales exploratorios de leverage y Cook, no reglas de exclusión automática. Los centros situados arriba o a la derecha merecen especial atención al interpretar la estabilidad del modelo con solo `r n_centros` unidades.
 
 La exclusión de centros es un diagnóstico, no la base del resultado principal: se conserva la muestra completa. El leave-one-out informa cuánto varían las estimaciones sin cada centro, pero con 29 unidades la potencia es limitada y tanto los coeficientes como sus errores pueden ser sensibles a observaciones de alto leverage.
 

@@ -1,4 +1,4 @@
-formula_logit_fraccional <- p_inseguro ~ ln_tam + sin_visitas + talleres + procesados
+formula_logit_fraccional <- p_inseguro ~ ln_tam + sin_visitas + talleres + procesados + motivos_por_persona
 
 estimar_logit_fraccional <- function(datos, ponderado = FALSE, tipo_vcov = "HC3") {
   tipo_vcov <- match.arg(tipo_vcov, c("HC0", "HC1", "HC2", "HC3"))
@@ -107,4 +107,46 @@ diagnosticos_influencia <- function(modelos, datos) {
       row.names = NULL
     )
   }))
+}
+
+curva_discriminacion <- function(modelo, datos, puntos = 100) {
+  variable <- "motivos_por_persona"
+  covariables <- setdiff(all.vars(formula_logit_fraccional), c("p_inseguro", variable))
+  rango <- seq(min(datos[[variable]], na.rm = TRUE),
+               max(datos[[variable]], na.rm = TRUE),
+               length.out = puntos)
+  nuevos <- as.data.frame(lapply(covariables, function(v) rep(mean(datos[[v]], na.rm = TRUE), puntos)))
+  names(nuevos) <- covariables
+  nuevos[[variable]] <- rango
+  nuevos <- nuevos[, all.vars(formula_logit_fraccional)[-1], drop = FALSE]
+
+  X <- stats::model.matrix(stats::delete.response(stats::terms(modelo$modelo)), nuevos)
+  eta <- as.vector(X %*% stats::coef(modelo$modelo))
+  var_eta <- rowSums((X %*% modelo$vcov) * X)
+  se_eta <- sqrt(pmax(var_eta, 0))
+  critico <- stats::qt(0.975, df = stats::df.residual(modelo$modelo))
+
+  data.frame(
+    discriminacion = rango,
+    predicha = stats::plogis(eta),
+    inferior = stats::plogis(eta - critico * se_eta),
+    superior = stats::plogis(eta + critico * se_eta)
+  )
+}
+
+influencia_centros <- function(modelo, datos) {
+  ajuste <- modelo$modelo
+  cook <- stats::cooks.distance(ajuste)
+  leverage <- stats::hatvalues(ajuste)
+  n <- stats::nobs(ajuste)
+  k <- ajuste$rank
+  data.frame(
+    centro = as.character(datos$cpl_corto),
+    es_loja = datos$es_loja,
+    n_resp = datos$n_resp,
+    cook = cook,
+    leverage = leverage,
+    cook_umbral = 4 / n,
+    leverage_umbral = 2 * k / n
+  )
 }

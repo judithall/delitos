@@ -45,46 +45,6 @@ g_ranking <- function(d) {
     tema_inseg() + theme(panel.grid.major.y = element_blank())
 }
 
-# ---- Figura: distribución entre centros (histograma + densidad + media y mediana) --
-g_densidad <- function(d) {
-  m <- mean(d$p_inseguro); md <- median(d$p_inseguro); l <- d$p_inseguro[d$es_loja]
-  ggplot(d, aes(p_inseguro)) +
-    geom_histogram(aes(y = after_stat(density)), bins = 8, fill = col_centro, colour = "white", alpha = 0.7) +
-    geom_density(colour = col_loja, linewidth = 1) +
-    geom_rug(aes(colour = es_loja), sides = "b", linewidth = 0.8, show.legend = FALSE) +
-    geom_vline(xintercept = m,  linetype = "dashed", colour = col_prom, linewidth = 0.8) +
-    geom_vline(xintercept = md, linetype = "dotted", colour = "grey20", linewidth = 0.8) +
-    annotate("text", x = m,  y = Inf, label = paste0("Media: ", pct(m)),    colour = col_prom, hjust = -0.1, vjust = 1.6, size = 3.4, fontface = "bold") +
-    annotate("text", x = md, y = Inf, label = paste0("Mediana: ", pct(md)), colour = "grey20", hjust = 1.1,  vjust = 1.6, size = 3.4, fontface = "bold") +
-    annotate("text", x = l, y = 0.35, label = "Loja N.° 1", colour = col_loja, hjust = 1.1, size = 3.4) +
-    scale_colour_manual(values = c(`FALSE` = "grey30", `TRUE` = col_loja)) +
-    scale_x_continuous(labels = percent_format(decimal.mark = ",", accuracy = 1)) +
-    labs(title = "Distribución de la inseguridad percibida entre centros",
-         subtitle = paste0("Histograma y densidad de la proporción que se siente insegura (N = ", nrow(d), " centros)"),
-         x = "Proporción que se siente insegura", y = "Densidad", caption = pie_fuente) +
-    tema_inseg()
-}
-
-# ---- Figura: inseguridad según sexo (personas de los centros analizados), IC 95 % --
-g_sexo <- function(micro29) {
-  ds <- micro29 |> filter(!is.na(sexo), !is.na(ind_inseguro_cpl)) |>
-    group_by(sexo) |> summarise(n = n(), x = sum(ind_inseguro_cpl == 1), p = x / n, .groups = "drop") |>
-    mutate(lo = wilson(x, n)$lo, hi = wilson(x, n)$hi)
-  ggplot(ds, aes(sexo, p, fill = sexo)) +
-    geom_col(width = 0.5, show.legend = FALSE) +
-    geom_errorbar(aes(ymin = lo, ymax = hi), width = 0.12, linewidth = 0.7) +
-    geom_text(aes(y = hi, label = paste0(pct(p), "\n(n = ", fmt_miles(n), ")")),
-              vjust = -0.3, size = 3.6, fontface = "bold") +
-    scale_fill_manual(values = c(Hombre = col_centro, Mujer = col_muj)) +
-    scale_y_continuous(labels = percent_format(decimal.mark = ",", accuracy = 1),
-                       limits = c(0, max(ds$hi) * 1.3), expand = c(0, 0)) +
-    labs(title = "Inseguridad percibida según sexo",
-         subtitle = "Proporción que se siente insegura, con intervalo de confianza del 95 %",
-         x = NULL, y = "Proporción que se siente insegura",
-         caption = paste0("Personas de los ", n_distinct(micro29$cpl_cod), " centros analizados. ", pie_fuente)) +
-    tema_inseg() + theme(panel.grid.major.x = element_blank())
-}
-
 # ---- Figura: motivos de discriminación o maltrato reportados --------------------
 # Las etiquetas siguen su mapeo del cuestionario (verifique contra el diccionario del INEC).
 etiquetas_motivos <- c(
@@ -173,39 +133,47 @@ g_dispersion <- function(d, con_dep, etiquetas) {
     tema_inseg(10)
 }
 
-# ---- Figura: matriz de correlaciones (Pearson abajo, Spearman arriba) ------------
-g_matriz <- function(d, vars, etiquetas, cor_res) {
-  n_v <- length(vars)
-  M <- cor_res$matriz
-  g <- expand_grid(i = seq_len(n_v), j = seq_len(n_v)) |>
-    rowwise() |>
-    mutate(r = {
-      if (i == j) NA_real_ else {
-        v1 <- vars[min(i, j)]; v2 <- vars[max(i, j)]
-        k <- which(M$v1 == v1 & M$v2 == v2)
-        if (i > j) M$pearson_r[k] else M$spearman_r[k]
-      }},
-      p = {
-        if (i == j) NA_real_ else {
-          v1 <- vars[min(i, j)]; v2 <- vars[max(i, j)]
-          k <- which(M$v1 == v1 & M$v2 == v2)
-          if (i > j) M$pearson_p[k] else M$spearman_p[k]
-        }}) |>
-    ungroup() |>
-    mutate(txt = ifelse(is.na(r), "", paste0(fmt_r(r), estrellas(p))),
-           fila = factor(etiquetas[vars[i]], levels = rev(unname(etiquetas))),
-           col  = factor(etiquetas[vars[j]], levels = unname(etiquetas)),
-           claro = !is.na(r) & abs(r) > 0.6)
-  ggplot(g, aes(col, fila, fill = r)) +
-    geom_tile(colour = "white") +
-    geom_text(aes(label = txt, colour = claro), size = 3.1, show.legend = FALSE) +
-    scale_colour_manual(values = c(`FALSE` = "black", `TRUE` = "white")) +
-    scale_fill_gradient2(low = "#B2182B", mid = "white", high = "#2166AC", limits = c(-1, 1),
-                         na.value = "grey92", name = "r", labels = fmt_eje) +
-    labs(title = paste0("Matriz de correlaciones entre centros (N = ", nrow(d), ")"),
-         subtitle = "Pearson bajo la diagonal; Spearman sobre la diagonal",
-         x = NULL, y = NULL,
-         caption = paste0("* p < ,05; ** p < ,01; *** p < ,001, sin ajuste por comparaciones múltiples. ", pie_fuente)) +
-    tema_inseg() + theme(axis.text.x = element_text(angle = 40, hjust = 1), panel.grid = element_blank(),
-                         legend.position = "right")
+g_pred_discriminacion <- function(curva, d) {
+  ggplot(curva, aes(discriminacion, predicha)) +
+    geom_ribbon(aes(ymin = inferior, ymax = superior), fill = "#2166AC", alpha = 0.18) +
+    geom_line(colour = col_centro, linewidth = 1) +
+    geom_point(data = d, aes(motivos_por_persona, p_inseguro,
+                             size = n_resp, colour = es_loja),
+               inherit.aes = FALSE, alpha = 0.78) +
+    scale_colour_manual(values = c(`FALSE` = "grey50", `TRUE` = col_loja), guide = "none") +
+    scale_size_area(max_size = 5, name = "Personas que responden",
+                    labels = label_number(big.mark = ".", decimal.mark = ",")) +
+    scale_x_continuous(labels = percent_format(decimal.mark = ",", accuracy = 1)) +
+    scale_y_continuous(labels = percent_format(decimal.mark = ",", accuracy = 1),
+                       limits = c(0, 1), expand = expansion(mult = c(0, 0))) +
+    labs(title = "Probabilidad predicha de inseguridad según discriminación reportada",
+         subtitle = "Modelo logit fraccional ponderado; banda al 95 % con HC3",
+         x = "Promedio de motivos de discriminación o maltrato por centro",
+         y = "Proporción predicha que se siente insegura",
+         caption = paste0("Covariables mantenidas en su media. Punto rojo: CPL Loja N.° 1. ", pie_fuente)) +
+    tema_inseg()
+}
+
+g_influencia <- function(influencia) {
+  etiqueta <- influencia |>
+    dplyr::mutate(etiqueta = dplyr::case_when(
+      es_loja ~ "CPL Loja N.° 1",
+      cook >= sort(cook, decreasing = TRUE)[min(3, dplyr::n())] ~ centro,
+      TRUE ~ ""
+    ))
+  ggplot(influencia, aes(leverage, cook)) +
+    geom_vline(aes(xintercept = leverage_umbral), linetype = "dotted", colour = "grey55") +
+    geom_hline(aes(yintercept = cook_umbral), linetype = "dashed", colour = col_prom) +
+    geom_point(aes(size = n_resp, colour = es_loja), alpha = 0.82) +
+    geom_text(data = etiqueta |> dplyr::filter(etiqueta != ""),
+              aes(label = etiqueta), hjust = -0.08, vjust = 0.5, size = 3.1, show.legend = FALSE) +
+    scale_colour_manual(values = c(`FALSE` = col_centro, `TRUE` = col_loja), guide = "none") +
+    scale_size_area(max_size = 5, name = "Personas que responden",
+                    labels = label_number(big.mark = ".", decimal.mark = ",")) +
+    labs(title = "Influencia y leverage del modelo logit fraccional",
+         subtitle = paste0("N = ", nrow(influencia), " centros; especificación ponderada por respuestas válidas"),
+         x = "Leverage (valores hat)",
+         y = "Distancia de Cook",
+         caption = paste0("Umbrales exploratorios: 2k/N y 4/N. ", pie_fuente)) +
+    tema_inseg()
 }
