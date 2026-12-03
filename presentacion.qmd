@@ -10,6 +10,7 @@ lang: es
 format:
   revealjs:
     theme: simple
+    css: presentacion.css
     slide-number: true
     transition: fade
     scrollable: true
@@ -25,34 +26,6 @@ execute:
   warning: false
   message: false
 ---
-
-<style>
-.reveal {
-  font-size: 22px;
-}
-.reveal h1.title {
-  font-size: 1.6em;
-  line-height: 1;
-}
-.reveal .compact-table {
-  font-size: 0.62em;
-  line-height: 1.15;
-}
-.reveal .compact-table th,
-.reveal .compact-table td {
-  padding: 0.18em 0.32em;
-}
-.reveal #refs {
-  columns: 2;
-  column-gap: 1.2em;
-  font-size: 0.95em;
-  line-height: 1.1;
-}
-.reveal #refs .csl-entry {
-  break-inside: avoid;
-  margin-bottom: 0.45em;
-}
-</style>
 
 ```{r}
 #| label: setup
@@ -209,7 +182,19 @@ cook_loja_umbral <- influencia_ponderada$cook_umbral[
 ]
 ```
 
-### Bloque 1 · Introducción y planteamiento
+## La seguridad también se construye en la convivencia
+
+::: {.columns}
+::: {.column width="65%"}
+En prisión, la seguridad no depende solo de la vigilancia. También se expresa en las reglas cotidianas, las relaciones y la gestión de conflictos [@darke2013; @skarbek2014].
+:::
+
+::: {.column width="35%"}
+**Punto de partida**
+
+Observar estas dinámicas ayuda a comprender el entorno institucional antes de examinar los datos y resultados.
+:::
+:::
 
 ## Comparar centros para entender la inseguridad
 
@@ -281,8 +266,6 @@ Esto no implica que todos los predictores sean significativos ni permite afirmar
 :::
 :::
 
-### Bloque 2 · Síntesis de la revisión literaria
-
 ## Marco teórico: gobernanza, tamaño y visitas
 
 ::: {.columns}
@@ -296,7 +279,9 @@ Esto no implica que todos los predictores sean significativos ni permite afirmar
 :::
 :::
 
-## Marco teórico: programas, trato y composición
+## Bloque 2 · Síntesis de la revisión literaria
+
+### Marco teórico: programas, trato y composición
 
 ::: {.columns}
 ::: {.column width="50%"}
@@ -333,9 +318,9 @@ Son **aproximaciones agregadas**. Por ejemplo, sin sentencia no mide rotación y
 :::
 :::
 
-### Bloque 3 · Gráficos, tablas y resultados
+## Bloque 3 · Gráficos, tablas y resultados
 
-## La inseguridad varía entre centros
+### La inseguridad varía entre centros
 
 ::: {.columns}
 ::: {.column width="61%"}
