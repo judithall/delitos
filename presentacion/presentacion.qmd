@@ -1,19 +1,19 @@
 ---
-title: "Inseguridad dentro de las cárceles del Ecuador"
-subtitle: "Un modelo de gobernanza criminal con datos del Censo Penitenciario 2022. Avance de investigación"
+title: "Inseguridad intracarcelaria en Ecuador"
+subtitle: "Asociaciones agregadas entre centros a partir del Censo Penitenciario 2022"
 author:
   - name: Zury Jiménez
   - name: Judith Luna
 bibliography: ../references.bib
 csl: ../apa.csl
 lang: es
+suppress-bibliography: true
 format:
   revealjs:
     theme: simple
-    css: ../presentacion.css
     slide-number: true
     transition: fade
-    scrollable: true
+    scrollable: false
     embed-resources: true
     controls: true
     progress: true
@@ -21,6 +21,64 @@ format:
     width: 1280
     height: 720
     margin: 0.06
+    include-in-header:
+      - text: |
+          <style>
+            :root {
+              --r-background-color: #ffffff;
+              --r-main-color: #243247;
+              --r-heading-color: #173b5e;
+              --r-link-color: #2b5c8f;
+              --r-selection-background-color: #dce8f2;
+            }
+            .reveal {
+              font-family: "Aptos", "Segoe UI", Arial, sans-serif;
+              font-size: 27px;
+            }
+            .reveal h1, .reveal h2, .reveal h3 {
+              font-family: "Aptos Display", "Segoe UI", Arial, sans-serif;
+              letter-spacing: 0;
+              text-transform: none;
+            }
+            .reveal h2 {
+              border-bottom: 2px solid #dce5ed;
+              padding-bottom: 0.16em;
+              margin-bottom: 0.45em;
+            }
+            .reveal .slides section {
+              text-align: left;
+            }
+            .reveal .slides section.title-slide {
+              text-align: center;
+            }
+            .reveal .slides section.title-slide h1 {
+              color: #173b5e;
+              font-size: 2.05em;
+            }
+            .reveal .slides section.title-slide .subtitle {
+              color: #536477;
+              font-size: 1.05em;
+            }
+            .reveal .columns {
+              align-items: center;
+            }
+            .reveal .quarto-figure {
+              margin: 0.15em auto;
+            }
+            .reveal .quarto-figure img {
+              max-height: 72vh;
+              object-fit: contain;
+            }
+            .reveal table {
+              font-size: 0.78em;
+            }
+            .reveal p, .reveal li {
+              line-height: 1.28;
+            }
+            .reveal li {
+              margin-bottom: 0.28em;
+            }
+          </style>
 execute:
   echo: false
   warning: false
@@ -32,7 +90,7 @@ execute:
 #| include: false
 suppressPackageStartupMessages({
   library(dplyr)
-  library(knitr)
+  library(ggplot2)
   library(here)
 })
 
@@ -44,549 +102,315 @@ source(here::here("R", "02_graficas.R"))
 source(here::here("R", "03_modelos.R"))
 
 cor_res <- calcular_correlaciones(d, vars, etiquetas, esperado)
-
 modelos_fraccionales <- list(
   "Sin ponderar" = estimar_logit_fraccional(d, ponderado = FALSE),
   "Ponderado por n_resp" = estimar_logit_fraccional(d, ponderado = TRUE)
 )
-tabla_modelos <- bind_rows(lapply(names(modelos_fraccionales), function(nombre) {
-  cbind(modelo = nombre, modelos_fraccionales[[nombre]]$resultados)
-}))
-prueba_global <- prueba_global_logit_fraccional(modelos_fraccionales[["Sin ponderar"]])
-
-modelo_sin_ponderar_hc0 <- estimar_logit_fraccional(
-  d, ponderado = FALSE, tipo_vcov = "HC0"
-)
-
-graf_motivos <- g_motivos(micro29)
-motivos_top <- graf_motivos$data |>
-  arrange(desc(prop)) |>
-  slice_head(n = 3)
-
-cor_discriminacion <- cor_res$con_dep |>
-  filter(var == "motivos_por_persona")
-cor_tamano_visitas <- cor_res$matriz |>
-  filter(v1 == "sin_visitas", v2 == "ln_tam")
-
 curva_predicha <- curva_discriminacion(
-  modelos_fraccionales[["Sin ponderar"]], d
+  modelos_fraccionales[["Ponderado por n_resp"]], d
 )
 influencia_ponderada <- influencia_centros(
   modelos_fraccionales[["Ponderado por n_resp"]], d
 )
-
 sensibilidad_modelos <- sensibilidad_leave_one_out(d)
+
+etiquetas_modelo <- c(
+  "ln_tam" = "Tamaño del centro",
+  "sin_visitas" = "Sin visitas",
+  "talleres" = "Participación en talleres",
+  "procesados" = "Sin sentencia",
+  "motivos_por_persona" = "Motivos de trato desigual"
+)
+
+efectos_marginales <- function(estimacion, datos, nombre_modelo) {
+  ajuste <- estimacion$modelo
+  x <- stats::model.matrix(
+    stats::delete.response(stats::terms(ajuste)),
+    data = datos
+  )
+  beta <- stats::coef(ajuste)
+  mu <- stats::plogis(drop(x %*% beta))
+  q <- mu * (1 - mu)
+  variaciones <- c(
+    "ln_tam" = log(2),
+    "sin_visitas" = 0.10,
+    "talleres" = 0.10,
+    "procesados" = 0.10,
+    "motivos_por_persona" = 0.10
+  )
+
+  do.call(rbind, lapply(names(variaciones), function(variable) {
+    j <- match(variable, names(beta))
+    gradiente <- colMeans(x * as.numeric(q * (1 - 2 * mu))) * beta[j]
+    gradiente[j] <- gradiente[j] + mean(q)
+    cambio <- beta[j] * mean(q) * variaciones[[variable]] * 100
+    error <- sqrt(drop(
+      t(gradiente) %*% estimacion$vcov %*% gradiente
+    )) * variaciones[[variable]] * 100
+    critico <- stats::qt(
+      0.975, df = stats::df.residual(ajuste)
+    )
+    data.frame(
+      variable = variable,
+      modelo = nombre_modelo,
+      cambio_pp = cambio,
+      inferior = cambio - critico * error,
+      superior = cambio + critico * error
+    )
+  }))
+}
+
+marginales <- bind_rows(lapply(names(modelos_fraccionales), function(nombre) {
+  efectos_marginales(modelos_fraccionales[[nombre]], d, nombre)
+})) |>
+  mutate(
+    variable = unname(etiquetas_modelo[variable]),
+    nivel = as.numeric(factor(
+      variable, levels = rev(unname(etiquetas_modelo))
+    )) + if_else(modelo == "Sin ponderar", -0.12, 0.12)
+  )
+
+resultados_base <- bind_rows(lapply(names(modelos_fraccionales), function(nombre) {
+  cbind(
+    modelo = nombre,
+    modelos_fraccionales[[nombre]]$resultados
+  )
+})) |>
+  select(modelo, variable, estimacion_base = estimacion)
+
 resumen_loo <- sensibilidad_modelos |>
-  filter(variable %in% c(
-    "ln_tam", "sin_visitas", "talleres", "procesados", "motivos_por_persona"
-  )) |>
-  left_join(
-    select(tabla_modelos, modelo, variable, estimacion_base = estimacion),
-    by = c("modelo", "variable")
-  ) |>
+  filter(variable %in% names(etiquetas_modelo)) |>
+  left_join(resultados_base, by = c("modelo", "variable")) |>
   group_by(modelo, variable) |>
   summarise(
     minimo = min(estimacion),
     maximo = max(estimacion),
-    centro_mayor_cambio = centro_excluido[
-      which.max(abs(estimacion - estimacion_base))
-    ],
+    base = first(estimacion_base),
     cambios_signo = sum(sign(estimacion) != sign(estimacion_base)),
     .groups = "drop"
-  )
-
-diagnosticos_modelos <- diagnosticos_influencia(modelos_fraccionales, d)
-
-etiquetas_modelo <- c(
-  "ln_tam" = "Tamaño",
-  "sin_visitas" = "Sin visitas",
-  "talleres" = "Talleres",
-  "procesados" = "Sin sentencia",
-  "motivos_por_persona" = "Promedio de motivos"
-)
-
-fmt_num <- function(x, digits = 2) {
-  formatC(x, format = "f", digits = digits, decimal.mark = ",")
-}
-fmt_pct <- function(x, digits = 1) {
-  paste0(fmt_num(100 * x, digits), " %")
-}
-fmt_p_presentacion <- function(p) {
-  if (p < 0.001) "< 0,001" else paste0("= ", fmt_num(p, 3))
-}
-formato_p_modelo <- function(p) {
-  ifelse(p < 0.001, "< ,001", sub("^0\\.", ",", sprintf("%.3f", p)))
-}
-fila_modelo <- function(modelo, variable) {
-  tabla_modelos |>
-    filter(.data$modelo == .env$modelo, .data$variable == .env$variable)
-}
-
-tabla_hc3 <- tabla_modelos |>
-  filter(variable != "(Intercept)") |>
-  transmute(
-    Variable = unname(etiquetas_modelo[variable]),
-    Modelo = if_else(modelo == "Sin ponderar", "Sin ponderar HC3", "Ponderado HC3"),
-    `β (EE; p)` = paste0(
-      fmt_n(estimacion, 2), " (", fmt_n(ee_robusto, 2),
-      "; p ", formato_p_modelo(p), ")"
-    )
   ) |>
-  tidyr::pivot_wider(names_from = Modelo, values_from = `β (EE; p)`)
-
-etiquetas_hc0 <- c(
-  "ln_tam" = "Tamaño",
-  "sin_visitas" = "Sin visitas",
-  "motivos_por_persona" = "Promedio de motivos"
-)
-tabla_hc0 <- modelo_sin_ponderar_hc0$resultados |>
-  filter(variable %in% names(etiquetas_hc0)) |>
-  transmute(
-    Variable = unname(etiquetas_hc0[variable]),
-    `β` = fmt_n(estimacion, 3),
-    `EE HC0` = fmt_n(ee_robusto, 3),
-    `p` = formato_p_modelo(p)
+  mutate(
+    etiqueta = unname(etiquetas_modelo[variable]),
+    nivel = as.numeric(factor(
+      etiqueta, levels = rev(unname(etiquetas_modelo))
+    )) + if_else(modelo == "Sin ponderar", -0.12, 0.12)
   )
-
-tabla_loo <- resumen_loo |>
-  transmute(
-    Modelo = modelo,
-    Variable = unname(etiquetas_modelo[variable]),
-    `Rango de β` = paste0(fmt_n(minimo, 2), " a ", fmt_n(maximo, 2)),
-    `Cambios de signo` = cambios_signo
-  )
-
-tabla_influencia <- diagnosticos_modelos |>
-  transmute(
-    Modelo = modelo,
-    `Centro con mayor Cook` = centro_max_cook,
-    `Cook máximo` = fmt_n(cook_max, 3),
-    `Sobre umbral 4/N` = centros_cook_sobre_umbral
-  )
-
-tabla_correlaciones <- tabla_matriz(d, vars, etiquetas, cor_res) |>
-  select(-M, -DE) |>
-  mutate(Variable = c(
-    "Inseguridad", "Sin visitas", "Tamaño", "Sin sentencia", "Motivos",
-    "Talleres", "Minoría étnica", "Delito sexual", "Discapacidad"
-  ))
-
-curva_inicio <- curva_predicha$predicha[1]
-curva_fin <- curva_predicha$predicha[nrow(curva_predicha)]
-cook_loja <- influencia_ponderada$cook[influencia_ponderada$es_loja]
-cook_loja_puesto <- rank(
-  -influencia_ponderada$cook, ties.method = "min"
-)[influencia_ponderada$es_loja]
-cook_loja_umbral <- influencia_ponderada$cook_umbral[
-  influencia_ponderada$es_loja
-]
 ```
 
+## Introducción
 
-## La seguridad también se construye en la convivencia
+La inseguridad intracarcelaria es un problema relevante para la vida cotidiana y la gestión de los centros penitenciarios en Ecuador. El Censo Penitenciario 2022 permite comparar cómo varía la percepción de inseguridad entre establecimientos.
 
-::: {.columns}
-::: {.column width="65%"}
-En prisión, la seguridad no depende solo de la vigilancia. También se expresa en las reglas cotidianas, las relaciones y la gestión de conflictos [@darke2013; @skarbek2014].
-:::
+**Pregunta:** ¿Qué características agregadas de los centros se asocian con una mayor proporción de respuestas de inseguridad?
 
-::: {.column width="35%"}
-**Punto de partida**
+**Objetivo general:** describir esas diferencias y estimar asociaciones entre la inseguridad percibida y características institucionales y relacionales de los centros.
 
-Observar estas dinámicas ayuda a comprender el entorno institucional antes de examinar los datos y resultados.
-:::
-:::
+## Marco teórico | Gobernanza y orden social
 
-## Comparar centros para entender la inseguridad
+- **Gobernanza penitenciaria:** cuando la capacidad estatal para regular la vida diaria es limitada, los internos también pueden sostener reglas, resolver disputas y organizar protección [@gambetta1993; @skarbek2011; @skarbek2014].
+- **Orden coproducido:** las dinámicas internas no se explican solo por la presencia o ausencia del Estado; autoridades e internos participan en la producción cotidiana del orden [@darke2013; @lessing2019].
+- **Implicación para este estudio:** tamaño y situación procesal se examinan como indicadores contextuales, no como medidas directas de gobernanza criminal.
 
-::: {.columns}
-::: {.column width="58%"}
-- La crisis de seguridad penitenciaria en Ecuador hace importante conocer cómo cambia la inseguridad entre centros.
-- El Censo Penitenciario 2022 del INEC permite comparar respuestas recogidas con un mismo operativo y una misma pregunta [@inec2022].
-- La pregunta del estudio es: **¿qué características agregadas de los centros se asocian con una mayor proporción de respuestas de inseguridad?**
-:::
+## Marco teórico | Relaciones y vulnerabilidad
 
-::: {.column width="42%"}
-### ¿Qué observamos?
+- **Vínculos externos:** visitas y apoyo social pueden relacionarse con adaptación y conducta durante el encarcelamiento [@cochran2012; @cochranmears2013].
+- **Privación e importación:** las diferencias entre centros pueden reflejar condiciones institucionales y también la composición de su población [@steinerwooldredge2009b; @wooldredge2012].
+- **Trato desigual y exposición:** los reportes de discriminación o maltrato ofrecen una dimensión de vulnerabilidad relacional; no miden por sí solos victimización ni sus causas.
+- **Alcance:** la literatura orienta hipótesis de asociación; los datos agregados no permiten atribuir experiencias individuales [@robinson1950].
 
-**`r n_centros` centros** con al menos 50 personas entrevistadas.
-
-**`r format(sum(d$n_personas), big.mark = ".", decimal.mark = ",", scientific = FALSE)` personas** en esos centros.
-
-La unidad de análisis es el **centro**, no cada persona por separado.
-:::
-:::
-
-## Objetivos y alcance del análisis
+## Metodología
 
 ::: {.columns}
-::: {.column width="54%"}
-### Objetivo general
+::: {.column width="53%"}
+**Datos y unidad**
 
-Estimar un modelo de inseguridad percibida a nivel de centro con información del Censo Penitenciario 2022.
+- Censo Penitenciario 2022 del INEC.
+- **`r n_centros` centros**, con al menos 50 personas entrevistadas por centro.
+- Unidad de análisis: centro; el umbral es una decisión analítica.
 
-### Dos objetivos específicos
+**Variable dependiente**
 
-1. Describir las diferencias entre centros y sus asociaciones bivariadas.
-2. Estimar un logit fraccional y evaluar su sensibilidad a la ponderación y a la exclusión de centros.
+- Proporción de respuestas válidas que reportan sentirse inseguras.
 :::
 
-::: {.column width="46%"}
-### Alcance
+::: {.column width="47%"}
+**Predictores del modelo**
 
-- Se incluyen centros con **50 o más entrevistas**; el criterio es analítico, no una regla oficial del INEC.
-- El logit usa cinco predictores; otras tres variables se examinan solo en correlaciones.
-- Los resultados describen asociaciones entre centros en 2022, no efectos causales ni experiencias individuales [@robinson1950].
-:::
-:::
-
-## Modelo y decisión estadística
-
-::: {.columns}
-::: {.column width="54%"}
-### Modelo
-
-La respuesta es la proporción de respuestas válidas que reporta inseguridad. Se estima un **logit fraccional** [@papke1996] con errores robustos **HC3**, adecuados para muestras pequeñas [@mackinnon1985; @long2000].
-
-### Hipótesis globales
-
-- **H₀:** los cinco coeficientes son cero.
-- **H₁:** al menos uno es distinto de cero.
-:::
-
-::: {.column width="46%"}
-### Resultado global
-
-Prueba Wald-F aproximada:
-
-**F(`r prueba_global$gl_numerador`, `r prueba_global$gl_denominador`) = `r fmt_num(prueba_global$estadistico, 2)`; p `r fmt_p_presentacion(prueba_global$p)`.**
-
-`r if (prueba_global$p < 0.05) "Se rechaza H₀: hay evidencia de una asociación global." else "No se rechaza H₀: no hay evidencia suficiente de asociación global."`
-
-Esto no implica que todos los predictores sean significativos ni permite afirmar causalidad.
-:::
-:::
-
-## Marco teórico: gobernanza, tamaño y visitas
-
-::: {.columns}
-::: {.column width="50%"}
-- **Gobernanza y protección:** cuando el control estatal es limitado, pueden surgir reglas y protección informal [@gambetta1993; @skarbek2011; @darke2013].
-- **Tamaño y hacinamiento:** el tamaño puede dificultar relaciones y control; aquí se observa el número entrevistado, no capacidad ni hacinamiento [@skarbek2014; @steinerwooldredge2009c].
-:::
-
-::: {.column width="50%"}
-- **Aislamiento y visitas:** las visitas pueden sostener vínculos y apoyo social [@cochranmears2013; @cochran2012].
-:::
-:::
-
-## Bloque 2 · Síntesis de la revisión literaria
-
-### Marco teórico: programas, trato y composición
-
-::: {.columns}
-::: {.column width="50%"}
-- **Programas y talleres:** la participación es un indicador parcial de actividad; no equivale a la oferta institucional [@darke2013; @king2014].
-- **Estigma y trato desigual:** las diferencias étnicas y el trato reportado pueden relacionarse con experiencias de victimización [@skarbek2014; @wooldredge2012].
-:::
-
-::: {.column width="50%"}
-- **Composición social y jurídica:** los enfoques de privación e importación distinguen el entorno de la composición de la población [@irwin1962; @jiang2002; @steinerwooldredge2008].
-:::
-:::
-
-## Ocho variables explicativas, dos usos
-
-::: {.columns}
-::: {.column width="55%"}
-### En el logit fraccional
-
-- Tamaño observado del centro.
-- Proporción sin visitas.
-- Participación en talleres.
-- Proporción sin sentencia.
+- Logaritmo del número de personas entrevistadas.
+- Proporción sin visitas, en talleres y sin sentencia.
 - Promedio de motivos de trato desigual reportados.
-:::
 
-::: {.column width="45%"}
-### Solo en análisis bivariado
+**Estrategia**
 
-- Proporción de minoría étnica.
-- Proporción con delito sexual registrado.
-- Indicador agregado de discapacidad.
-
-Son **aproximaciones agregadas**. Por ejemplo, sin sentencia no mide rotación y el promedio de motivos no es el porcentaje de personas discriminadas.
+- Logit fraccional; especificación sin ponderar y ponderada por respuestas válidas (`n_resp`).
+- Inferencia robusta HC3; distancia de Cook y sensibilidad *leave-one-out*.
+- Asociaciones entre centros en datos transversales; no efectos causales.
 :::
 :::
 
-## Bloque 3 · Gráficos, tablas y resultados
+## Objetivo específico 1 | Diferencias entre centros
 
-### La inseguridad varía entre centros
+Cada punto representa un centro; los intervalos de Wilson muestran la incertidumbre descriptiva. El CPL Loja N.° 1 está resaltado y la línea discontinua indica el promedio entre centros.
 
-::: {.columns}
-::: {.column width="61%"}
 ```{r}
 #| label: fig-inseguridad-centros
-#| fig-cap: "Comparación de la inseguridad percibida por centro; ordenamiento, no mapa geográfico."
-#| fig-width: 7
+#| fig-cap: "Proporción de respuestas que reportan inseguridad por centro, con intervalos de Wilson del 95 %."
+#| fig-width: 11.8
+#| fig-height: 5.5
+g_ranking(d) +
+  scale_y_discrete(labels = function(x) {
+    sub(
+      "^(CENTRO DE )?(PRIVACI[OÓ]N( PROVISIONAL)? DE LIBERTAD|REHABILITACI[OÓ]N SOCIAL) ",
+      "",
+      x,
+      ignore.case = TRUE
+    )
+  }) +
+  theme(
+    plot.title = element_blank(),
+    plot.subtitle = element_blank(),
+    plot.caption = element_blank(),
+    axis.text.y = element_text(size = 8.5),
+    axis.text.x = element_text(size = 10)
+  )
+```
+
+## Asociaciones descriptivas entre centros
+
+El gráfico resume las correlaciones bivariadas de Pearson con la inseguridad. Se muestran intervalos, el rango al excluir un centro por vez y la estimación sin Loja; el ajuste de Holm controla las ocho comparaciones con la variable dependiente.
+
+```{r}
+#| label: fig-correlaciones-centros
+#| fig-cap: "Correlaciones entre características agregadas e inseguridad percibida."
+#| fig-width: 11.2
 #| fig-height: 4.8
-g_ranking(d)
+g_forest(cor_res$con_dep, n_centros) +
+  theme(
+    plot.title = element_blank(),
+    plot.subtitle = element_blank(),
+    plot.caption = element_blank()
+  )
 ```
-:::
 
-::: {.column width="39%"}
-- Media entre centros: **`r fmt_pct(mean(d$p_inseguro))`**.
-- Mediana: **`r fmt_pct(median(d$p_inseguro))`**.
-- CPL Loja N.° 1: **`r fmt_pct(d$p_inseguro[d$es_loja])`**, el valor más alto.
-- La figura ordena los centros; no representa un mapa territorial.
-:::
-:::
+## Resultados | Efectos marginales del logit fraccional
 
-## Motivos de trato desigual reportados
+Cambio asociado en la proporción predicha de inseguridad, promediado entre centros. Se comparan ambas ponderaciones; las barras son intervalos del 95 % con HC3.
 
-::: {.columns}
-::: {.column width="60%"}
 ```{r}
-#| label: fig-motivos-discriminacion
-#| fig-cap: "Motivos de discriminación o maltrato reportados en los centros incluidos."
-#| fig-width: 7
-#| fig-height: 4.2
-graf_motivos
+#| label: fig-efectos-marginales
+#| fig-cap: "Efectos marginales promedio en puntos porcentuales, con intervalos de confianza HC3 del 95 %."
+#| fig-width: 11.2
+#| fig-height: 5.0
+ggplot(marginales, aes(x = cambio_pp, y = nivel, colour = modelo)) +
+  geom_vline(xintercept = 0, colour = "grey55", linetype = "dashed") +
+  geom_segment(aes(x = inferior, xend = superior, yend = nivel), linewidth = 0.8) +
+  geom_point(size = 3) +
+  scale_y_continuous(
+    breaks = seq_along(rev(unname(etiquetas_modelo))),
+    labels = rev(unname(etiquetas_modelo))
+  ) +
+  scale_colour_manual(
+    values = c("Sin ponderar" = "#2B5C8F", "Ponderado por n_resp" = "#B2182B"),
+    name = "Especificación"
+  ) +
+  labs(
+    x = "Cambio asociado en inseguridad (puntos porcentuales)",
+    y = NULL
+  ) +
+  theme_minimal(base_size = 15) +
+  theme(
+    panel.grid.minor = element_blank(),
+    legend.position = "bottom"
+  )
 ```
-:::
 
-::: {.column width="40%"}
-- Los tres motivos más reportados son: **`r paste(as.character(motivos_top$motivo), collapse = ", ")`**.
-- Cada motivo se calcula entre quienes tienen respuesta válida para esa pregunta.
-- Una persona puede marcar más de un motivo.
-- El promedio usado en el modelo no equivale al porcentaje de personas discriminadas.
-:::
-:::
+**Escalas de cambio:** duplicar el tamaño del centro; aumentar 10 puntos porcentuales la proporción sin visitas, en talleres o sin sentencia; aumentar 0,1 el promedio de motivos. Los efectos son asociativos y dependen de la especificación.
 
-## Solo una correlación resiste el ajuste de Holm
+## Resultado ajustado | Predicción según trato desigual
 
-::: {.columns}
-::: {.column width="60%"}
+La curva corresponde al modelo ponderado por respuestas válidas; las demás covariables se mantienen en su media. Los puntos representan centros y la banda es el intervalo del 95 % con HC3.
+
 ```{r}
-#| label: fig-correlaciones-pearson
-#| fig-cap: "Correlaciones de Pearson con inseguridad, intervalos y sensibilidad."
-#| fig-width: 7
-#| fig-height: 4.3
-g_forest(cor_res$con_dep, n_centros)
-```
-:::
-
-::: {.column width="40%"}
-- El promedio de motivos de trato desigual tiene **r = `r fmt_r(cor_discriminacion$r)`**.
-- Tras el ajuste de Holm: **p `r fmt_p_presentacion(cor_discriminacion$p_holm)`**.
-- Es `r sum(cor_res$con_dep$p_holm < 0.05)` de las ocho correlaciones con evidencia tras el ajuste.
-- Asociación bivariada entre centros; no prueba que una variable cause la otra.
-:::
-:::
-
-## Dispersión: relaciones bivariadas entre centros
-
-::: {.columns}
-::: {.column width="62%"}
-```{r}
-#| label: fig-dispersion-variables
-#| fig-cap: "Inseguridad frente a cuatro indicadores centrales del análisis."
-#| fig-width: 8
-#| fig-height: 4.2
-vars_dispersion <- c(
-  "sin_visitas", "ln_tam", "talleres", "motivos_por_persona"
-)
-g_dispersion(
-  d,
-  filter(cor_res$con_dep, var %in% vars_dispersion),
-  etiquetas
-)
-```
-:::
-
-::: {.column width="38%"}
-- Cada punto representa un centro; Loja N.° 1 está resaltado.
-- La correlación entre tamaño y falta de visitas es **r = `r fmt_r(cor_tamano_visitas$pearson_r)`**.
-- La relación entre predictores indica solapamiento moderado; no es por sí sola un diagnóstico formal de colinealidad.
-- Las nubes muestran asociaciones bivariadas, no efectos ajustados.
-:::
-:::
-
-## Matriz de correlaciones
-
-::: {.columns}
-::: {.column width="68%"}
-```{r}
-#| label: tbl-matriz-correlaciones
-#| tbl-cap: "Matriz de correlaciones entre inseguridad y variables explicativas."
-knitr::kable(
-  tabla_correlaciones,
-  format = "html",
-  align = c("l", rep("c", length(vars))),
-  table.attr = 'class="compact-table"'
-)
-```
-:::
-
-::: {.column width="32%"}
-- Debajo de la diagonal: Pearson; encima: Spearman.
-- La matriz ayuda a ver relaciones entre predictores además de las asociaciones con inseguridad.
-- La correlación tamaño–sin visitas (`r fmt_r(cor_tamano_visitas$pearson_r)`) aconseja no interpretar sus coeficientes como señales aisladas.
-- Las comparaciones entre predictores son exploratorias.
-:::
-:::
-
-## Modelo fraccional: comparación con HC3
-
-::: {.columns}
-::: {.column width="64%"}
-```{r}
-#| label: tbl-logit-hc3
-#| tbl-cap: "Coeficientes del logit fraccional, errores robustos HC3."
-knitr::kable(
-  tabla_hc3,
-  format = "html",
-  align = c("l", "c", "c"),
-  table.attr = 'class="compact-table"'
-)
-```
-:::
-
-::: {.column width="36%"}
-- La variable de motivos mantiene asociación en ambos modelos: **p `r fmt_p_presentacion(fila_modelo("Sin ponderar", "motivos_por_persona")$p)`** sin ponderar y **p `r fmt_p_presentacion(fila_modelo("Ponderado por n_resp", "motivos_por_persona")$p)`** ponderado.
-- Para tamaño, la evidencia cambia: **p `r fmt_p_presentacion(fila_modelo("Sin ponderar", "ln_tam")$p)`** sin ponderar; **p `r fmt_p_presentacion(fila_modelo("Ponderado por n_resp", "ln_tam")$p)`** ponderado.
-- Sin visitas: **p `r fmt_p_presentacion(fila_modelo("Sin ponderar", "sin_visitas")$p)`** en el modelo principal.
-- β está en escala logit; no es un cambio directo en puntos porcentuales.
-:::
-:::
-
-## Probabilidad predicha según motivos de trato desigual
-
-::: {.columns}
-::: {.column width="60%"}
-```{r}
-#| label: fig-fraccional-predicha
+#| label: fig-prediccion-trato
 #| fig-cap: "Proporción predicha de inseguridad según el promedio de motivos de trato desigual."
-#| fig-width: 7
-#| fig-height: 3.8
-g_pred_discriminacion(curva_predicha, d)
+#| fig-width: 10.8
+#| fig-height: 4.8
+g_pred_discriminacion(curva_predicha, d) +
+  labs(
+    title = NULL,
+    subtitle = "Modelo ponderado por respuestas válidas; otras covariables en su media"
+  )
 ```
-:::
 
-::: {.column width="40%"}
-- La curva corresponde al modelo principal, sin ponderar; las otras covariables se mantienen en su media.
-- En el rango observado, la predicción va de **`r fmt_pct(curva_inicio)`** a **`r fmt_pct(curva_fin)`**.
-- La banda muestra el intervalo del 95 % con HC3.
-- Es una predicción asociativa entre centros, no un efecto causal individual.
-:::
-:::
+## Robustez | Influencia de centros
 
-## Sensibilidad: HC0 frente a HC3
+La distancia de Cook y el *leverage* identifican observaciones que merecen revisión. Las líneas corresponden a umbrales exploratorios (`4/N` y `2k/N`), no a reglas para excluir centros.
 
-::: {.columns}
-::: {.column width="58%"}
-```{r}
-#| label: tbl-logit-hc0
-#| tbl-cap: "Estimaciones HC0 como análisis de sensibilidad del modelo principal."
-knitr::kable(
-  tabla_hc0,
-  format = "html",
-  align = c("l", "c", "c", "c"),
-  table.attr = 'class="compact-table"'
-)
-```
-:::
-
-::: {.column width="42%"}
-- HC3 es la corrección principal por el número reducido de centros.
-- HC0 sirve como comprobación de sensibilidad, no como sustituto del análisis principal.
-- La comparación entre ponderado y sin ponderar cambia especialmente la evidencia sobre tamaño.
-:::
-:::
-
-## Leave-one-out: ¿se sostienen los coeficientes?
-
-::: {.columns}
-::: {.column width="65%"}
-```{r}
-#| label: tbl-leave-one-out
-#| tbl-cap: "Rango de coeficientes al excluir cada centro por turno."
-knitr::kable(
-  tabla_loo,
-  format = "html",
-  align = c("l", "l", "c", "c"),
-  table.attr = 'class="compact-table"'
-)
-```
-:::
-
-::: {.column width="35%"}
-- Se vuelve a estimar el modelo al retirar un centro cada vez.
-- La tabla informa el rango de β y cuántas exclusiones cambian su signo.
-- El ejercicio mide estabilidad; no justifica eliminar centros.
-- Con pocos centros, la incertidumbre sigue siendo importante.
-:::
-:::
-
-## Influencia: distancia de Cook y centros extremos
-
-::: {.columns}
-::: {.column width="58%"}
 ```{r}
 #| label: fig-influencia-cook
-#| fig-cap: "Distancia de Cook y leverage en el modelo ponderado."
-#| fig-width: 7
-#| fig-height: 4.2
-g_influencia(influencia_ponderada)
+#| fig-cap: "Distancia de Cook y leverage para la especificación ponderada."
+#| fig-width: 10.8
+#| fig-height: 4.8
+g_influencia(influencia_ponderada) +
+  labs(title = NULL) +
+  theme(legend.position = "bottom")
 ```
-:::
 
-::: {.column width="42%"}
-- Loja N.° 1 ocupa el puesto **`r cook_loja_puesto` de `r n_centros`** en distancia de Cook.
-- Cook de Loja: **`r fmt_num(cook_loja, 3)`**; umbral exploratorio 4/N: **`r fmt_num(cook_loja_umbral, 3)`**.
-- La especificación del gráfico está ponderada por respuestas válidas.
-- Estos umbrales alertan sobre posible influencia; no son reglas automáticas de exclusión.
-:::
-:::
+## Robustez | Sensibilidad *leave-one-out*
 
-## Diagnósticos de influencia
+Los segmentos muestran el rango de cada coeficiente al excluir un centro por turno; los puntos indican la estimación con la muestra completa. Se presentan las dos ponderaciones.
 
 ```{r}
-#| label: tbl-influencia-centros
-#| tbl-cap: "Resumen de diagnósticos de influencia."
-knitr::kable(
-  tabla_influencia,
-  format = "html",
-  align = c("l", "l", "c", "c"),
-  table.attr = 'class="compact-table"'
-)
+#| label: fig-leave-one-out
+#| fig-cap: "Rango de coeficientes al excluir un centro por vez."
+#| fig-width: 11.2
+#| fig-height: 4.8
+ggplot(resumen_loo, aes(x = base, y = nivel, colour = modelo)) +
+  geom_vline(xintercept = 0, colour = "grey55", linetype = "dashed") +
+  geom_segment(aes(x = minimo, xend = maximo, yend = nivel), linewidth = 1) +
+  geom_point(size = 2.8) +
+  scale_y_continuous(
+    breaks = seq_along(rev(unname(etiquetas_modelo))),
+    labels = rev(unname(etiquetas_modelo))
+  ) +
+  scale_colour_manual(
+    values = c("Sin ponderar" = "#2B5C8F", "Ponderado por n_resp" = "#B2182B"),
+    name = "Especificación"
+  ) +
+  labs(x = "Coeficiente en escala logit", y = NULL) +
+  theme_minimal(base_size = 15) +
+  theme(
+    panel.grid.minor = element_blank(),
+    legend.position = "bottom"
+  )
 ```
 
-La tabla permite comparar la distancia de Cook máxima y contar los centros que superan 4/N en cada especificación. Esos valores orientan la revisión de estabilidad; no son criterios automáticos para excluir observaciones.
+La amplitud de los segmentos resume estabilidad de los coeficientes, no precisión causal. La exclusión es solo diagnóstica: se conserva la muestra completa.
 
-### Bloque 4 · Conclusiones y referencias
-
-## Conclusiones, límites e implicaciones
+## Conclusiones, limitaciones e implicaciones
 
 ::: {.columns}
-::: {.column width="54%"}
-### Hallazgos
+::: {.column width="33%"}
+### Conclusiones empíricas
 
-- Promedio entre centros: **`r fmt_pct(mean(d$p_inseguro))`**; CPL Loja N.° 1: **`r fmt_pct(d$p_inseguro[d$es_loja])`**.
-- El promedio de motivos de trato desigual conserva evidencia tras el ajuste de Holm.
-- La prueba global HC3 respalda una asociación conjunta; el resultado del tamaño varía con la ponderación.
+- La proporción que reporta inseguridad varía entre centros; promedio: **`r paste0(formatC(mean(d$p_inseguro) * 100, format = "f", digits = 1, decimal.mark = ","), " %")`**.
+- La magnitud y la incertidumbre de las asociaciones deben leerse junto con la ponderación y los diagnósticos.
+- Los resultados son asociaciones agregadas, no relaciones individuales ni causales.
 :::
 
-::: {.column width="46%"}
-### Límites e implicaciones
+::: {.column width="33%"}
+### Limitaciones
 
-- **`r n_centros` centros**, datos transversales y proxies: no se establecen causas.
-- La unidad es agregada; no trasladar asociaciones a personas particulares.
-- Los resultados pueden orientar monitoreo y evaluación, no probar qué política reducirá la inseguridad.
+- **`r n_centros` centros** y corte transversal de 2022.
+- Indicadores agregados que aproximan procesos complejos; no se observa directamente la gobernanza interna.
+- El umbral de inclusión y la respuesta a inseguridad condicionan el análisis.
 :::
+
+::: {.column width="34%"}
+### Implicaciones
+
+- Usar las diferencias como insumo para monitoreo y evaluación por centro.
+- Fortalecer sistemas de información sobre seguridad, trato y vínculos sociales.
+- Evaluar intervenciones con diseños que permitan estimar sus efectos antes de atribuirles cambios.
 :::
-
-## Referencias
-
-::: {#refs}
 :::
