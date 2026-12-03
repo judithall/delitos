@@ -88,16 +88,15 @@ etiquetas <- c(
   p_inseguro          = "Inseguridad",
   sin_visitas         = "Sin visitas",
   ln_tam              = "ln(Tamaño)",
-  procesados          = "Procesados",
-  motivos_por_persona = "Discriminación",
+  procesados          = "Sin sentencia",
+  motivos_por_persona = "Promedio de motivos de trato desigual",
   talleres            = "Talleres",
   minoria_etnica      = "Minoría étnica",
   p_delito_sexual     = "Delito sexual",
   discapacidad        = "Discapacidad"
 )
 vars <- names(etiquetas)
-esperado <- c(sin_visitas = "+", ln_tam = "+", procesados = "+", motivos_por_persona = "+",
-              talleres = "−")          # variables de composición: sin signo esperado
+esperado <- c(sin_visitas = "+", ln_tam = "+", motivos_por_persona = "+")
 
 d <- base |> select(cpl, cpl_cod, cpl_corto, es_loja, n_personas, n_resp, inseguros, all_of(vars))
 stopifnot(!anyNA(d[vars]))

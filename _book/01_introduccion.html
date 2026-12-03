@@ -164,7 +164,7 @@ window.Quarto = {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resumen</span></a>
+  <a href="./index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Inicio</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -236,18 +236,18 @@ window.Quarto = {
 <section id="objetivos-específicos" class="level2">
 <h2 class="anchored" data-anchor-id="objetivos-específicos">Objetivos específicos</h2>
 <ol type="1">
-<li>Describir la distribución de la inseguridad percibida entre los centros de privación de libertad.</li>
-<li>Medir la asociación entre la inseguridad y ocho variables derivadas de la revisión de literatura mediante correlaciones de Pearson y de Spearman, con ajuste de Holm para las pruebas confirmatorias (<a href="03_metodologia.html" class="quarto-xref"><span>Datos y metodología</span></a>).</li>
-<li>Contrastar, mediante un logit fraccional, si el tamaño del centro, la proporción de presos sin visitas y la discriminación reportada se asocian con una mayor inseguridad, controlando por la participación en talleres y la proporción de procesados.</li>
-<li>Evaluar la robustez de esas asociaciones a la ponderación y a la exclusión uno a uno de los centros.</li>
+<li>Describir la distribución de la inseguridad percibida entre centros y examinar su asociación bivariada con los indicadores derivados de la revisión de literatura.</li>
+<li>Estimar y evaluar un logit fraccional de la inseguridad percibida a nivel de centro, y comprobar la sensibilidad de sus resultados a la ponderación y a la exclusión de centros.</li>
 </ol>
 </section>
 <section id="hipótesis" class="level2">
 <h2 class="anchored" data-anchor-id="hipótesis">Hipótesis</h2>
-<p>Las hipótesis se formulan sobre asociaciones entre centros y no sobre individuos <span class="citation" data-cites="robinson1950">(<a href="references.html#ref-robinson1950" role="doc-biblioref">Robinson, 1950</a>)</span>. Sea <span class="math inline">\(\beta_1\)</span> el coeficiente del logaritmo del tamaño del centro y <span class="math inline">\(\beta_2\)</span> el de la proporción de presos sin visitas en el modelo de inseguridad.</p>
-<p><strong>Hipótesis nula.</strong> <span class="math inline">\(H_0\)</span>: <span class="math inline">\(\beta_1 = \beta_2 = 0\)</span>. En el modelo especificado, el tamaño del centro y la proporción sin visitas no presentan asociación condicional con la proporción de respuestas que reportan inseguridad.</p>
-<p><strong>Hipótesis de investigación.</strong> <span class="math inline">\(H_1\)</span>: <span class="math inline">\(\beta_1 \ne 0\)</span> o <span class="math inline">\(\beta_2 \ne 0\)</span>. La expectativa teórica es que las asociaciones sean positivas, pero la inferencia reporta pruebas bilaterales para cada coeficiente, no una prueba conjunta de esta hipótesis compuesta. Las expectativas no implican causalidad; la unidad inferencial sigue siendo el centro.</p>
-<p>El signo esperado de ambos coeficientes se deriva de argumentos teóricos sobre tamaño, rotación y vínculos externos <span class="citation" data-cites="gambetta1993 skarbek2011 skarbek2014 cochranmears2013">(<a href="references.html#ref-cochranmears2013" role="doc-biblioref">Cochran &amp; Mears, 2013</a>; <a href="references.html#ref-gambetta1993" role="doc-biblioref">Gambetta, 1993</a>; <a href="references.html#ref-skarbek2011" role="doc-biblioref">Skarbek, 2011</a>, <a href="references.html#ref-skarbek2014" role="doc-biblioref">2014</a>)</span>. El análisis contrasta si los indicadores agregados asociados con esos argumentos covarían con la inseguridad; no mide directamente la gobernanza informal ni permite inferir el apoyo o los recursos de personas particulares.</p>
+<p>Las hipótesis se formulan sobre asociaciones entre centros y no sobre individuos <span class="citation" data-cites="robinson1950">(<a href="references.html#ref-robinson1950" role="doc-biblioref">Robinson, 1950</a>)</span>. En el modelo de inseguridad, <span class="math inline">\(\beta_1\)</span> corresponde al logaritmo del número de personas entrevistadas, <span class="math inline">\(\beta_2\)</span> a la proporción sin visitas, <span class="math inline">\(\beta_3\)</span> a la participación en talleres, <span class="math inline">\(\beta_4\)</span> a la proporción sin sentencia y <span class="math inline">\(\beta_5\)</span> al promedio de motivos de trato desigual reportados.</p>
+<ol type="1">
+<li><p><strong>Hipótesis de aceptación o respaldo del modelo (<span class="math inline">\(H_1\)</span>).</strong> Al menos uno de los coeficientes de los cinco predictores es distinto de cero: <span class="math inline">\(\exists j \in \{1,2,3,4,5\}: \beta_j \ne 0\)</span>. El modelo recibe respaldo estadístico global si la prueba conjunta rechaza la hipótesis nula.</p></li>
+<li><p><strong>Hipótesis de rechazo o ausencia de asociación del modelo (<span class="math inline">\(H_0\)</span>).</strong> Todos los coeficientes de los predictores son iguales a cero: <span class="math inline">\(\beta_1=\beta_2=\beta_3=\beta_4=\beta_5=0\)</span>.</p></li>
+</ol>
+<p>La decisión se basa en una prueba conjunta de Wald-F aproximada, con covarianza robusta HC3 y nivel de significancia de 0,05. Si <em>p</em> &lt; 0,05, se rechaza <span class="math inline">\(H_0\)</span> y se considera que los datos respaldan una asociación global; si <em>p</em> ≥ 0,05, no se rechaza <span class="math inline">\(H_0\)</span>, lo que no demuestra que sea verdadera ni que el modelo carezca de utilidad. Rechazar <span class="math inline">\(H_0\)</span> tampoco implica que todos los coeficientes o los predictores centrales sean significativos: la prueba solo indica que al menos uno difiere de cero. Esta prueba evalúa asociación, no causalidad; la unidad inferencial sigue siendo el centro. Los signos esperados para tamaño y visitas se derivan de argumentos teóricos <span class="citation" data-cites="gambetta1993 skarbek2011 skarbek2014 cochranmears2013">(<a href="references.html#ref-cochranmears2013" role="doc-biblioref">Cochran &amp; Mears, 2013</a>; <a href="references.html#ref-gambetta1993" role="doc-biblioref">Gambetta, 1993</a>; <a href="references.html#ref-skarbek2011" role="doc-biblioref">Skarbek, 2011</a>, <a href="references.html#ref-skarbek2014" role="doc-biblioref">2014</a>)</span>; el del promedio de motivos es exploratorio. Los datos no miden directamente la gobernanza informal ni permiten inferir el apoyo, las experiencias o los recursos de personas particulares.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
@@ -675,8 +675,8 @@ Skarbek, D. (2014). <em>The social order of the underworld: How prison gangs gov
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./index.html" class="pagination-link" aria-label="Resumen">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Resumen</span></span>
+      <a href="./index.html" class="pagination-link" aria-label="Inicio">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Inicio</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

@@ -66,6 +66,31 @@ estimar_logit_fraccional <- function(datos, ponderado = FALSE, tipo_vcov = "HC3"
   )
 }
 
+prueba_global_logit_fraccional <- function(estimacion) {
+  coeficientes <- stats::coef(estimacion$modelo)
+  parametros <- setdiff(names(coeficientes), "(Intercept)")
+  grados_libertad <- stats::df.residual(estimacion$modelo)
+  if (!length(parametros) || grados_libertad <= 0) {
+    stop("La prueba global requiere predictores estimables y grados de libertad residuales.",
+         call. = FALSE)
+  }
+
+  beta <- coeficientes[parametros]
+  vcov <- estimacion$vcov[parametros, parametros, drop = FALSE]
+  if (any(!is.finite(beta)) || any(!is.finite(vcov))) {
+    stop("La prueba global requiere coeficientes y covarianzas finitos.", call. = FALSE)
+  }
+
+  q <- length(parametros)
+  estadistico <- as.numeric(crossprod(beta, solve(vcov, beta)) / q)
+  data.frame(
+    estadistico = estadistico,
+    gl_numerador = q,
+    gl_denominador = grados_libertad,
+    p = stats::pf(estadistico, q, grados_libertad, lower.tail = FALSE)
+  )
+}
+
 sensibilidad_leave_one_out <- function(datos) {
   especificaciones <- list(
     "Sin ponderar" = FALSE,

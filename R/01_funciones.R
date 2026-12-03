@@ -39,7 +39,7 @@ r_critico <- function(n, alfa = 0.05) { t <- qt(1 - alfa / 2, n - 2); t / sqrt(n
 
 # --- Todas las correlaciones del análisis ----------------------------------
 # Devuelve: $matriz (pares, Pearson y Spearman) y $con_dep (variable dependiente, con Holm,
-# sensibilidad sin Loja y rango jackknife) y la decisión para la Hipótesis 3.
+# sensibilidad sin Loja y rango jackknife).
 calcular_correlaciones <- function(d, vars, etiquetas, esperado, dep = "p_inseguro") {
   pares <- as_tibble(t(combn(vars, 2)), .name_repair = ~ c("v1", "v2"))
   matriz <- pares |>
@@ -64,10 +64,7 @@ calcular_correlaciones <- function(d, vars, etiquetas, esperado, dep = "p_insegu
            signo_ok   = case_when(esperado == "—" ~ NA,
                                   esperado == "+" ~ r > 0, esperado == "−" ~ r < 0),
            decision   = case_when(p_holm < 0.05 ~ "Significativa (Holm)",
-                                  p < 0.05 ~ "Solo sin ajuste", TRUE ~ "No significativa"),
-           # Hipótesis 3: r > 0 y p ajustado por Holm < 0,05 (solo la variable Discriminación)
-           h3 = if_else(var == "motivos_por_persona",
-                        if_else(r > 0 & p_holm < 0.05, "Se rechaza H0", "No se rechaza H0"), NA_character_))
+                                  p < 0.05 ~ "Solo sin ajuste", TRUE ~ "No significativa"))
   list(matriz = matriz, con_dep = con_dep)
 }
 

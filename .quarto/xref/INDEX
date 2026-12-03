@@ -1,29 +1,20 @@
 {
-  "capitulos/Introduccion.qmd": {
-    "Introduccion.html": "4e861d07"
-  },
   "index.qmd": {
-    "index.html": "f1b4eecb"
-  },
-  "references.qmd": {
-    "references.html": "a2502e6a"
+    "index.html": "a6155c8b"
   },
   "01_introduccion.qmd": {
-    "01_introduccion.html": "834ffe51"
+    "01_introduccion.html": "886d99dc"
   },
   "02_marco_teorico.qmd": {
-    "02_marco_teorico.html": "6806e8d5"
-  },
-  "capitulos/01_introduccion.qmd": {
-    "01_introduccion.html": "51b83d7a"
-  },
-  "intro.qmd": {
-    "intro.html": "a4281b4e"
-  },
-  "summary.qmd": {
-    "summary.html": "dfad075c"
+    "02_marco_teorico.html": "3b6ff046"
   },
   "03_metodologia.qmd": {
-    "03_metodologia.html": "d8dd854b"
+    "03_metodologia.html": "ddb5c029"
+  },
+  "references.qmd": {
+    "references.html": "4783e14b"
+  },
+  "presentacion.qmd": {
+    "presentacion.html": "86abae77"
   }
 }

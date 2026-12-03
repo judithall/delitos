@@ -146,9 +146,9 @@ g_pred_discriminacion <- function(curva, d) {
     scale_x_continuous(labels = percent_format(decimal.mark = ",", accuracy = 1)) +
     scale_y_continuous(labels = percent_format(decimal.mark = ",", accuracy = 1),
                        limits = c(0, 1), expand = expansion(mult = c(0, 0))) +
-    labs(title = "Probabilidad predicha de inseguridad según discriminación reportada",
-         subtitle = "Modelo logit fraccional ponderado; banda al 95 % con HC3",
-         x = "Promedio de motivos de discriminación o maltrato por centro",
+    labs(title = "Proporción predicha de inseguridad según motivos de trato desigual",
+         subtitle = "Modelo logit fraccional principal, sin ponderar; banda al 95 % con HC3",
+         x = "Promedio de motivos de trato desigual por centro",
          y = "Proporción predicha que se siente insegura",
          caption = paste0("Covariables mantenidas en su media. Punto rojo: CPL Loja N.° 1. ", pie_fuente)) +
     tema_inseg()
@@ -171,7 +171,7 @@ g_influencia <- function(influencia) {
     scale_size_area(max_size = 5, name = "Personas que responden",
                     labels = label_number(big.mark = ".", decimal.mark = ",")) +
     labs(title = "Influencia y leverage del modelo logit fraccional",
-         subtitle = paste0("N = ", nrow(influencia), " centros; especificación ponderada por respuestas válidas"),
+         subtitle = paste0("N = ", nrow(influencia), " centros; especificación ponderada (sensibilidad)"),
          x = "Leverage (valores hat)",
          y = "Distancia de Cook",
          caption = paste0("Umbrales exploratorios: 2k/N y 4/N. ", pie_fuente)) +

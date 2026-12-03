@@ -7,7 +7,7 @@ La unidad de análisis es el centro de privación de libertad (N = 29). Los resu
 ## Contenido
 
 - `_quarto.yml`: define el manuscrito oficial y su orden.
-- `index.qmd`: resumen del estudio.
+- `index.qmd`: página inicial del libro.
 - `01_introduccion.qmd`: introducción e hipótesis.
 - `02_marco_teorico.qmd`: revisión científica y vacío de investigación.
 - `03_metodologia.qmd`: datos, especificación, modelos y sensibilidad.

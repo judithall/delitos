@@ -12,17 +12,15 @@ Estimar un modelo de inseguridad intracarcelaria a nivel de centro, usando exclu
 
 ## Objetivos específicos
 
-1.  Describir la distribución de la inseguridad percibida entre los centros de privación de libertad.
-2.  Medir la asociación entre la inseguridad y ocho variables derivadas de la revisión de literatura mediante correlaciones de Pearson y de Spearman, con ajuste de Holm para las pruebas confirmatorias (@sec-metodologia).
-3.  Contrastar, mediante un logit fraccional, si el tamaño del centro, la proporción de presos sin visitas y la discriminación reportada se asocian con una mayor inseguridad, controlando por la participación en talleres y la proporción de procesados.
-4.  Evaluar la robustez de esas asociaciones a la ponderación y a la exclusión uno a uno de los centros.
+1.  Describir la distribución de la inseguridad percibida entre centros y examinar su asociación bivariada con los indicadores derivados de la revisión de literatura.
+2.  Estimar y evaluar un logit fraccional de la inseguridad percibida a nivel de centro, y comprobar la sensibilidad de sus resultados a la ponderación y a la exclusión de centros.
 
 ## Hipótesis
 
-Las hipótesis se formulan sobre asociaciones entre centros y no sobre individuos [@robinson1950]. Sea $\beta_1$ el coeficiente del logaritmo del tamaño del centro y $\beta_2$ el de la proporción de presos sin visitas en el modelo de inseguridad.
+Las hipótesis se formulan sobre asociaciones entre centros y no sobre individuos [@robinson1950]. En el modelo de inseguridad, $\beta_1$ corresponde al logaritmo del número de personas entrevistadas, $\beta_2$ a la proporción sin visitas, $\beta_3$ a la participación en talleres, $\beta_4$ a la proporción sin sentencia y $\beta_5$ al promedio de motivos de trato desigual reportados.
 
-**Hipótesis nula.** $H_0$: $\beta_1 = \beta_2 = 0$. En el modelo especificado, el tamaño del centro y la proporción sin visitas no presentan asociación condicional con la proporción de respuestas que reportan inseguridad.
+1.  **Hipótesis de aceptación o respaldo del modelo ($H_1$).** Al menos uno de los coeficientes de los cinco predictores es distinto de cero: $\exists j \in \{1,2,3,4,5\}: \beta_j \ne 0$. El modelo recibe respaldo estadístico global si la prueba conjunta rechaza la hipótesis nula.
 
-**Hipótesis de investigación.** $H_1$: $\beta_1 \ne 0$ o $\beta_2 \ne 0$. La expectativa teórica es que las asociaciones sean positivas, pero la inferencia reporta pruebas bilaterales para cada coeficiente, no una prueba conjunta de esta hipótesis compuesta. Las expectativas no implican causalidad; la unidad inferencial sigue siendo el centro.
+2.  **Hipótesis de rechazo o ausencia de asociación del modelo ($H_0$).** Todos los coeficientes de los predictores son iguales a cero: $\beta_1=\beta_2=\beta_3=\beta_4=\beta_5=0$.
 
-El signo esperado de ambos coeficientes se deriva de argumentos teóricos sobre tamaño, rotación y vínculos externos [@gambetta1993; @skarbek2011; @skarbek2014; @cochranmears2013]. El análisis contrasta si los indicadores agregados asociados con esos argumentos covarían con la inseguridad; no mide directamente la gobernanza informal ni permite inferir el apoyo o los recursos de personas particulares.
+La decisión se basa en una prueba conjunta de Wald-F aproximada, con covarianza robusta HC3 y nivel de significancia de 0,05. Si *p* < 0,05, se rechaza $H_0$ y se considera que los datos respaldan una asociación global; si *p* ≥ 0,05, no se rechaza $H_0$, lo que no demuestra que sea verdadera ni que el modelo carezca de utilidad. Rechazar $H_0$ tampoco implica que todos los coeficientes o los predictores centrales sean significativos: la prueba solo indica que al menos uno difiere de cero. Esta prueba evalúa asociación, no causalidad; la unidad inferencial sigue siendo el centro. Los signos esperados para tamaño y visitas se derivan de argumentos teóricos [@gambetta1993; @skarbek2011; @skarbek2014; @cochranmears2013]; el del promedio de motivos es exploratorio. Los datos no miden directamente la gobernanza informal ni permiten inferir el apoyo, las experiencias o los recursos de personas particulares.

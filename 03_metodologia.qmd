@@ -44,29 +44,29 @@ t_fuerza <- function(r) as.character(cut(abs(r), c(-Inf, 0.10, 0.30, 0.50, Inf),
 
 El análisis es de corte transversal y usa como unidad de análisis el centro de privación de libertad (CPL). La fuente es el Censo Penitenciario 2022 del Instituto Nacional de Estadística y Censos [@inec2022], levantado entre el 22 de agosto y el 10 de diciembre de 2022; la versión analítica procede de microdatos depurados por persona y se resume por centro. La base canónica procesada es `datos/salida_cp2022/cp2022_base_limpia.rds`; el CSV homónimo es una exportación compatible y `cp2022_textos_abiertos.csv` contiene información libre separada, no se incluye en el análisis ni se publica. El SAV original y las bases procesadas se conservan sin alterar los archivos fuente.
 
-Se incluyen los centros con al menos 50 personas entrevistadas. El criterio resulta de una decisión analítica previa: estabilizar las proporciones descriptivas y evitar denominadores muy pequeños en una unidad de observación agregada. No constituye una regla de muestreo o divulgación del INEC, ni corrige el diseño del censo. Con este corte quedan `r n_centros` centros. Como cada observación es un centro, los coeficientes describen asociaciones entre establecimientos y no relaciones entre individuos [@robinson1950].
+Se incluyen los centros con al menos 50 personas entrevistadas. El criterio resulta de una decisión analítica previa: estabilizar las proporciones descriptivas y evitar denominadores muy pequeños en una unidad de observación agregada. No constituye una regla de muestreo o divulgación del INEC, ni corrige el diseño del censo. Con este corte quedan `r n_centros` centros. El alcance directo se limita a estos centros en 2022 y no incluye los establecimientos con menos de 50 personas entrevistadas. Como cada observación es un centro, los coeficientes describen asociaciones entre establecimientos y no relaciones entre individuos [@robinson1950].
 
 ## Variables
 
-La variable dependiente es la proporción de personas que declaran sentirse inseguras en su centro. Las variables explicativas se derivan de la revisión de literatura y se agrupan según el eje que las sustenta: la debilidad de los vínculos externos (visitas), la capacidad del Estado para ordenar la vida del centro (tamaño, rotación y oferta de talleres) y la discriminación o el maltrato que reportan los propios internos. El signo esperado se fijó antes de calcular los coeficientes. La rotación se aproxima con la proporción de procesados [signo esperado positivo, @skarbek2011] y la capacidad estatal con la proporción inscrita en talleres (signo esperado negativo). Las variables de composición no tienen signo esperado porque representan la explicación rival por importación [@irwin1962; @steinerwooldredge2009b; @wooldredge2015]. La @tbl-variables resume la definición, la fuente en el censo, el respaldo literario y el signo esperado de cada variable.
+La variable dependiente es la proporción de personas que declaran sentirse inseguras en su centro. El modelo multivariado incluye cinco predictores: tamaño observado, proporción sin visitas y promedio de motivos de trato desigual reportados como variables de interés; participación en talleres y proporción sin sentencia como covariables de ajuste. Estos indicadores son aproximaciones: el número de entrevistados no mide capacidad ni hacinamiento, la participación en talleres no equivale a la oferta institucional y la proporción sin sentencia no mide rotación efectiva. Por ello, no se atribuyen a estos dos últimos controles signos teóricos confirmatorios. La variable de motivos es el promedio de respuestas afirmativas entre personas con al menos una respuesta válida; no es la proporción de personas discriminadas. Minoría étnica, delito sexual y discapacidad se utilizan en los análisis de correlación, pero no se incluyen en el logit. La @tbl-variables resume la definición, la fuente en el censo, el respaldo literario y el signo esperado de cada variable.
 
 | Variable | Definición | Variable del censo | Eje de la revisión | Respaldos literarios | Signo esperado |
 |:-----------|:-----------------------|:-------------------|:-------------------|:----------------------|:---------:|
 | Inseguridad | Proporción de presos que se sienten inseguros en el centro, entre quienes responden | F1_S5P48 (ind_inseguro_cpl) | Victimización y percepción de seguridad | Wooldredge, Steiner, Ellison y McNeeley examinan factores individuales y del centro relacionados con la victimización y la exposición al riesgo [@wooldredge2012; @wooldredge2014; @ellison2018; @steiner2017; @mcneeley2022]. | Dependiente |
 | Sin visitas | Proporción que no ha recibido visitas de familiares o amigos | F1_S5P42 (ind_recibe_visitas) | Lazos sociales y visitas | Cochran y Mears vinculan el apoyo externo y la visita con el ajuste y la conducta; Bales, Mears, Duwe y Cochran evalúan sus efectos sobre la reincidencia y la mala conducta [@cochranmears2013; @cochran2012; @bales2008; @mears2012; @duwe2013; @cochran2014]. | + |
-| ln(Tamaño) | Logaritmo natural de la población del centro | Personas entrevistadas por centro (cpl_cod) | Gobernanza criminal y protección privada (tamaño) | Skarbek sostiene que el crecimiento de la población favorece instituciones informales de gobierno y protección [@skarbek2011; @skarbek2014]; Lessing y Darke describen el peso de los actores internos en centros grandes o con capacidad estatal limitada [@lessing2019; @darke2013]. | + |
-| Procesados | Proporción de personas sin sentencia (medida de rotación) | F1_S4P12 (ind_sin_sentencia) | Gobernanza criminal y protección privada (rotación) | Skarbek plantea que una población cambiante puede debilitar los mecanismos informales de cooperación y reforzar el orden interno [@skarbek2011; @skarbek2016]. | + |
-| Discriminación | Promedio de motivos marcados de trato diferente entre personas con al menos una respuesta válida | F1_S5P4901 a F1_S5P4913; códigos 3 y 9 como NA | Economía del crimen y de la prisión (demanda de protección) | Skarbek vincula la pertenencia racial o étnica con la organización de la protección; Wooldredge y Steiner destacan la composición de la población y las diferencias raciales o étnicas en la victimización [@skarbek2014; @wooldredge2012; @steinerwooldredge2009b]. | + |
-| Talleres | Proporción inscrita en talleres o actividades productivas | F1_S5P1501 a F1_S5P1504 (ind_actividad_ocup) | Control (capacidad estatal: oferta de talleres) | Darke, King y Lessing describen cómo la capacidad estatal y la coproducción del orden varían entre establecimientos [@darke2013; @king2014; @lessing2019]. Esta literatura no estima directamente el efecto de talleres sobre la inseguridad. | − |
+| ln(Tamaño observado) | Logaritmo natural del número de personas entrevistadas en el centro; proxy de tamaño, no de capacidad o hacinamiento | Personas entrevistadas por centro (cpl_cod) | Gobernanza criminal y protección privada (tamaño) | Skarbek sostiene que el crecimiento de la población favorece instituciones informales de gobierno y protección [@skarbek2011; @skarbek2014]; Lessing y Darke describen el peso de los actores internos en centros grandes o con capacidad estatal limitada [@lessing2019; @darke2013]. | + |
+| Sin sentencia | Proporción de personas sin sentencia; describe situación procesal y no mide rotación | F1_S4P12 (ind_sin_sentencia) | Covariable de ajuste; relación con rotación solo indirecta | Skarbek plantea un mecanismo ligado a cambios en la población [@skarbek2011; @skarbek2016], pero esta variable no mide esos cambios. | Sin signo |
+| Promedio de motivos de trato desigual | Número promedio de motivos marcados entre personas con al menos una respuesta válida; no es una proporción de personas discriminadas | F1_S5P4901 a F1_S5P4913; códigos 3 y 9 como NA | Trato desigual reportado; indicador exploratorio | Skarbek vincula la pertenencia racial o étnica con la organización de la protección; Wooldredge y Steiner destacan la composición de la población y las diferencias raciales o étnicas en la victimización [@skarbek2014; @wooldredge2012; @steinerwooldredge2009b]. | + |
+| Talleres | Proporción inscrita en talleres o actividades productivas; no mide directamente la oferta institucional | F1_S5P1501 a F1_S5P1504 (ind_actividad_ocup) | Covariable de ajuste; proxy limitado de participación | Darke, King y Lessing describen cómo la capacidad estatal y la coproducción del orden varían entre establecimientos [@darke2013; @king2014; @lessing2019]. Esta literatura no estima directamente el efecto de la inscripción en talleres sobre la inseguridad. | Sin signo |
 | Minoría étnica | Proporción que se identifica como indígena, afroecuatoriana, negra, mulata o montubia | F1_S2_P11 (categorías 1 a 5) | Privación, importación y entorno (composición) | Steiner y Wooldredge distinguen los rasgos individuales de la composición del centro, y Wooldredge estudia las diferencias de victimización entre grupos raciales [@steinerwooldredge2009b; @wooldredge2012; @wooldredge2015]. | Sin signo |
 | Delito sexual | Proporción de sentenciados por abuso o violación sexual | F1_S4P16 (categorías 11 y 12) | Privación, importación y entorno (composición) | La explicación por composición sostiene que las características importadas por los internos pueden diferir entre centros; Bayer muestra, además, que la composición por pares puede afectar conductas posteriores [@irwin1962; @jiang2002; @bayer2009]. | Sin signo |
 | Discapacidad | Promedio, en seis dominios, de la proporción con alguna dificultad | F1_S2_P0701 a F1_S2_P0706 | Privación, importación y entorno (composición) | Steiner y Wooldredge incorporan la heterogeneidad de la población como explicación rival del entorno; la revisión no identifica una evidencia específica sobre discapacidad en prisión [@steinerwooldredge2008; @wooldredge2015]. | Sin signo |
 
 : Variables del análisis, fuente en el censo, respaldo literario y signo esperado {#tbl-variables}
 
-*Nota.* Elaboración propia a partir de la revisión de literatura y del Censo Penitenciario 2022 [@inec2022]. Para talleres y discapacidad se identifica una justificación analítica general, pero no una relación directa reportada por las fuentes revisadas.
+*Nota.* Elaboración propia a partir de la revisión de literatura y del Censo Penitenciario 2022 [@inec2022]. El signo esperado positivo para el promedio de motivos es una expectativa exploratoria. Minoría étnica, delito sexual y discapacidad se usan en las correlaciones, no en el logit multivariado.
 
-La tabla reúne las nueve variables del estudio. La inseguridad es la única variable dependiente. Cuatro variables tienen signo esperado positivo (sin visitas, tamaño, procesados y discriminación): se plantea que valores agregados mayores podrían asociarse con mayor inseguridad. Los talleres son la única variable con signo esperado negativo, porque aproximan la oferta institucional dentro del centro. Minoría étnica, delito sexual y discapacidad no tienen signo esperado: se incluyen como controles de composición agregada, sin atribuir a las personas efectos observados entre centros.
+La tabla reúne la variable dependiente y ocho variables explicativas para los análisis bivariados. El logit multivariado utiliza solo cinco predictores: sin visitas, tamaño observado, promedio de motivos, talleres y proporción sin sentencia. Se espera una asociación positiva para sin visitas y tamaño observado; la expectativa positiva para el promedio de motivos es exploratoria. No se fija signo a priori para talleres ni para la proporción sin sentencia. Las variables de composición restantes se presentan como análisis bivariados, no como controles del logit.
 
 ## Distribución de la inseguridad percibida (objetivo específico 1)
 
@@ -210,7 +210,7 @@ txt_motivos <- tryCatch({
 })
 ```
 
-`r txt_motivos` Las proporciones se calculan sobre todas las personas entrevistadas en los centros analizados, incluidas las que no marcaron ningún motivo. Esta variable alimenta la medida de discriminación del análisis de correlación.
+`r txt_motivos` Las proporciones por motivo se calculan sobre las personas entrevistadas con una respuesta válida para ese motivo. En cambio, la variable agregada del análisis usa el promedio del número de motivos marcados entre quienes tienen al menos una respuesta válida; ambas medidas no deben confundirse.
 
 ## Correlación {#sec-met-correlacion}
 
@@ -253,10 +253,9 @@ cd |>
     `p (Holm)` = fmt_p(p_holm),
     `ρ de Spearman` = paste0(fmt_r(rho), estrellas(p_rho)),
     `r sin Loja` = fmt_r(r_sin_loja),
-    `Rango jackknife` = paste0(fmt_r(r_min), " a ", fmt_r(r_max)),
-    `Hipótesis 3` = coalesce(h3, "—")
+    `Rango jackknife` = paste0(fmt_r(r_min), " a ", fmt_r(r_max))
   ) |>
-  kable(align = c("l", "l", rep("c", 7)))
+  kable(align = c("l", "l", rep("c", 6)))
 ```
 
 *Nota.* Holm aplicado a las ocho pruebas de Pearson. \* *p* < ,05; \*\* *p* < ,01; \*\*\* *p* < ,001 para Spearman, sin ajuste. Rango jackknife: valores mínimo y máximo de *r* al excluir cada centro de uno en uno. Fuente: INEC, Censo Penitenciario 2022.
@@ -326,14 +325,9 @@ txt_ps <- paste0(
     paste0("; difieren en ,15 o más en ", t_unir(cd_dif$variable), ", lo que sugiere una relación no lineal o un centro extremo.")
 )
 
-# 6. Hipótesis 3 (según la columna h3 de la tabla)
-cd_h3 <- cd[!is.na(cd$h3) & cd$h3 != "—", ]
-txt_h3 <- if (nrow(cd_h3) >= 1) {
-  paste0(" Para la Hipótesis 3 (", cd_h3$variable[1], "), la tabla indica: «", cd_h3$h3[1], "».")
-} else ""
 ```
 
-`r txt_holm` `r txt_fuerte` `r txt_signo` `r txt_sens` `r paste0(txt_ps, txt_h3)`
+`r txt_holm` `r txt_fuerte` `r txt_signo` `r txt_sens` `r txt_ps`
 
 ```{r}
 #| label: fig-forest
@@ -458,29 +452,29 @@ txt_m <- tryCatch({
 
 `r txt_m` Las columnas *M* y *DE* resumen cada variable: ln(Tamaño) está en logaritmos, por eso su media no es una proporción.
 
-## Modelo de respuesta fraccionaria (objetivos específicos 3 y 4) {#sec-logit-fraccional}
+## Modelo de respuesta fraccionaria (objetivo específico 2) {#sec-logit-fraccional}
 
 La respuesta del modelo es la proporción de respuestas válidas que reportan inseguridad en cada centro, \(y_i=\text{inseguros}_i/n_i\), donde \(n_i\) es el número de respuestas válidas a la pregunta. Para los `r n_centros` centros se estima un modelo logit fraccional por cuasiverosimilitud [@papke1996]:
 
 $$
 \operatorname{logit}(\mu_i)
 = \log\!\left(\frac{\mu_i}{1-\mu_i}\right)
-= \beta_0 + \beta_1\log(\text{personas}_i)
+= \beta_0 + \beta_1\log(\text{entrevistados}_i)
 + \beta_2\,\text{sin visitas}_i
 + \beta_3\,\text{talleres}_i
-+ \beta_4\,\text{procesados}_i
-+ \beta_5\,\text{discriminación}_i,
++ \beta_4\,\text{sin sentencia}_i
++ \beta_5\,\text{promedio de motivos}_i,
 \qquad \mu_i=E(y_i\mid X_i).
 $$
 
-La variable dependiente y las tres covariables expresadas como proporciones están entre 0 y 1; el tamaño se expresa como el logaritmo natural del número de personas entrevistadas por centro. Los coeficientes describen asociaciones condicionales entre centros: no son cambios porcentuales directos ni efectos causales. La especificación no permite inferir que una característica agregada describa a una persona particular.
+La respuesta y tres predictores (sin visitas, talleres y sin sentencia) son proporciones entre 0 y 1. El tamaño es el logaritmo del número de personas entrevistadas; el promedio de motivos es un conteo promedio y no una proporción. Los coeficientes describen asociaciones condicionales entre centros: no son cambios porcentuales directos ni efectos causales. La especificación no permite inferir que una característica agregada describa a una persona particular.
 
-La estimación y los diagnósticos se implementan en `R/03_modelos.R`. Tanto este capítulo como el resumen (`index.qmd`) llaman a las mismas funciones, de modo que las cifras del resumen se recalculan a partir de los datos y no se copian manualmente.
+La estimación y los diagnósticos se implementan en `R/03_modelos.R`; las cifras de este capítulo se recalculan a partir de los datos y no se copian manualmente.
 
-Se estiman dos variantes para mostrar qué cambia al dar el mismo peso a cada centro o a cada respuesta:
+El modelo principal es no ponderado, porque el objetivo es comparar centros y asigna el mismo peso a cada establecimiento. Se estima además una variante ponderada como análisis de sensibilidad:
 
-- **Sin ponderar:** cada centro tiene peso uno; describe la relación promedio entre centros.
-- **Ponderada por respuestas válidas:** se usa \(n_i\) como peso de cuasiverosimilitud. La estimación da mayor peso a los centros con más respuestas a la pregunta de inseguridad. No es un ponderador muestral del diseño del censo ni una corrección por selección de centros.
+- **Sin ponderar (principal):** cada centro tiene peso uno; describe la relación promedio entre centros.
+- **Ponderada por respuestas válidas (sensibilidad):** se usa \(n_i\) como peso de cuasiverosimilitud y se da mayor peso a los centros con más respuestas a la pregunta de inseguridad. Esto cambia el estimando hacia una relación ponderada por número de respuestas; no es un ponderador muestral del diseño del censo ni una corrección por selección de centros.
 
 La función objetivo de cuasiverosimilitud emplea \(w_i=1\) en el modelo sin ponderar y \(w_i=n_i\) en el ponderado:
 
@@ -499,14 +493,17 @@ modelos_fraccionales <- list(
   `Sin ponderar` = estimar_logit_fraccional(d, ponderado = FALSE),
   `Ponderado por n_resp` = estimar_logit_fraccional(d, ponderado = TRUE)
 )
-modelo_ponderado_hc0 <- estimar_logit_fraccional(
-  d, ponderado = TRUE, tipo_vcov = "HC0"
+modelo_sin_ponderar_hc0 <- estimar_logit_fraccional(
+  d, ponderado = FALSE, tipo_vcov = "HC0"
 )
 tabla_modelos <- dplyr::bind_rows(lapply(names(modelos_fraccionales), function(nombre) {
   cbind(modelo = nombre, modelos_fraccionales[[nombre]]$resultados)
 }))
 sensibilidad_modelos <- sensibilidad_leave_one_out(d)
 diagnosticos_modelos <- diagnosticos_influencia(modelos_fraccionales, d)
+prueba_global_principal <- prueba_global_logit_fraccional(
+  modelos_fraccionales[["Sin ponderar"]]
+)
 gl_modelo <- stats::df.residual(modelos_fraccionales[[1]]$modelo)
 k_modelo <- length(stats::coef(modelos_fraccionales[[1]]$modelo))
 
@@ -518,12 +515,12 @@ etiquetas_modelo <- c(
   "ln_tam" = "ln(Tamaño)",
   "sin_visitas" = "Sin visitas",
   "talleres" = "Talleres",
-  "procesados" = "Procesados",
-  "motivos_por_persona" = "Discriminación"
+  "procesados" = "Sin sentencia",
+  "motivos_por_persona" = "Promedio de motivos de trato desigual"
 )
 ```
 
-En ambas variantes, la matriz de covarianza principal es robusta a heterocedasticidad tipo HC3, recomendada como ajuste de muestra pequeña [@mackinnon1985; @long2000]. Los intervalos del 95 % y las pruebas bilaterales usan una distribución *t* con `r gl_modelo` grados de libertad (\(N-k\), con `r k_modelo` parámetros, incluida la constante). HC0 se presenta como sensibilidad, dado que la conclusión del resumen cambia con la corrección de varianza. No se calcula una matriz cluster-robusta: cada fila ya representa un centro y no hay observaciones individuales repetidas dentro de cada unidad analítica.
+En ambas variantes, la matriz de covarianza se estima con HC3, una corrección robusta a heterocedasticidad recomendada para muestras pequeñas [@mackinnon1985; @long2000]. Los intervalos del 95 % y las pruebas bilaterales usan una distribución *t* con `r gl_modelo` grados de libertad (\(N-k\), con `r k_modelo` parámetros, incluida la constante). HC0 se presenta como sensibilidad del modelo principal. Con 29 centros, estas correcciones no eliminan la baja potencia ni la posible influencia de observaciones individuales. La incertidumbre reportada es basada en el modelo, no una estimación de error de muestreo del censo. No se calcula una matriz cluster-robusta: cada fila ya representa un centro y no hay observaciones individuales repetidas dentro de cada unidad analítica.
 
 ### Estimaciones e inferencia
 
@@ -542,28 +539,30 @@ tabla_modelos |>
   knitr::kable(align = c("l", "l", rep("c", 4)))
 ```
 
-*Nota.* La categoría ponderada usa el número de respuestas válidas del centro (`n_resp`) como peso; la categoría sin ponderar da el mismo peso a los `r n_centros` centros. Las pruebas e intervalos usan errores HC3 y `r gl_modelo` grados de libertad. El modelo es una cuasiverosimilitud para respuesta fraccionaria, no una regresión lineal de proporciones.
+*Nota.* El modelo principal, sin ponderar, da el mismo peso a cada centro. La variante ponderada usa el número de respuestas válidas (`n_resp`) como peso. Las pruebas e intervalos usan errores HC3 y `r gl_modelo` grados de libertad. El modelo es una cuasiverosimilitud para respuesta fraccionaria, no una regresión lineal de proporciones.
 
 ```{r}
 #| label: fig-fraccional-predicha
-#| fig-cap: "Probabilidad predicha de inseguridad según discriminación reportada en el modelo logit fraccional"
-#| fig-alt: "Curva de proporción predicha de inseguridad a lo largo del promedio de motivos de discriminación, con banda de confianza del 95 por ciento y los 29 centros observados; CPL Loja N.° 1 resaltado."
+#| fig-cap: "Proporción predicha de inseguridad según el promedio de motivos de trato desigual"
+#| fig-alt: "Curva de proporción predicha de inseguridad a lo largo del promedio de motivos de trato desigual, con banda de confianza del 95 por ciento y los centros observados; CPL Loja N.° 1 resaltado."
 #| fig-width: 8
 #| fig-height: 5
 curva_predicha <- curva_discriminacion(
-  modelos_fraccionales[[ "Ponderado por n_resp" ]], d
+  modelos_fraccionales[[ "Sin ponderar" ]], d
 )
 g_pred_discriminacion(curva_predicha, d)
 ```
 
-La curva mantiene el resto de covariables en su media y representa cambios asociados dentro de los 29 centros. Los puntos observados muestran la variación entre establecimientos; el sombreado es un intervalo de confianza del 95 % obtenido con HC3.
+La curva del modelo principal mantiene el resto de covariables en su media y representa cambios asociados entre centros. Los puntos observados muestran la variación entre establecimientos; el sombreado es un intervalo de confianza del 95 % obtenido con HC3.
 
-En la estimación principal HC3, los coeficientes de tamaño, proporción sin visitas y discriminación se reportan con sus intervalos y valores *p* en la tabla. Para la variante ponderada, la sensibilidad a HC0 es:
+En la estimación principal HC3, los coeficientes de tamaño, proporción sin visitas y promedio de motivos se reportan con sus intervalos y valores *p* en la tabla. Los valores *p* de estos tres predictores se reportan sin ajuste por comparaciones múltiples y se interpretan como exploratorios. Para el modelo principal, la sensibilidad a HC0 es:
+
+La prueba global de Wald-F aproximada con HC3 contrasta conjuntamente $H_0: \beta_1=\beta_2=\beta_3=\beta_4=\beta_5=0$. En el modelo principal, $F$(`r prueba_global_principal$gl_numerador`, `r prueba_global_principal$gl_denominador`) = `r fmt_n(prueba_global_principal$estadistico, 3)`, *p* = `r formato_p_modelo(prueba_global_principal$p)`. `r if (prueba_global_principal$p < 0.05) "Se rechaza H0 y los datos respaldan una asociación global entre los predictores y la inseguridad." else "No se rechaza H0; no hay evidencia suficiente para respaldar una asociación global. Esto no demuestra que todos los coeficientes sean exactamente cero."` El rechazo de esta hipótesis global no identifica cuál predictor explica la asociación ni implica que todos sean estadísticamente significativos.
 
 ```{r}
 #| label: tbl-logit-hc0
 #| tbl-cap: "Sensibilidad de los coeficientes principales al estimador robusto HC0"
-modelo_ponderado_hc0$resultados |>
+modelo_sin_ponderar_hc0$resultados |>
   dplyr::filter(variable %in% c("ln_tam", "sin_visitas", "motivos_por_persona")) |>
   transmute(
     Variable = unname(etiquetas_modelo[variable]),
@@ -574,7 +573,7 @@ modelo_ponderado_hc0$resultados |>
   knitr::kable(align = c("l", "c", "c", "c"))
 ```
 
-Esta comparación permite ver que la evidencia estadística de las asociaciones principales depende del estimador robusto elegido. Por ello, HC3 se conserva como análisis principal dado el reducido número de unidades, mientras que HC0 se interpreta únicamente como comprobación de sensibilidad, no como una especificación seleccionada por producir valores *p* menores.
+Esta comparación permite ver cuánto depende la evidencia estadística de la corrección de varianza. HC3 se conserva como estimador principal por el reducido número de unidades; HC0 se interpreta únicamente como comprobación de sensibilidad, no como una especificación seleccionada por producir valores *p* menores.
 
 ### Influencia y sensibilidad leave-one-out
 
@@ -631,7 +630,7 @@ diagnosticos_modelos |>
 
 ```{r}
 #| label: fig-influencia-cook
-#| fig-cap: "Distancia de Cook frente al leverage en el modelo logit fraccional ponderado"
+#| fig-cap: "Distancia de Cook frente al leverage en la variante ponderada del logit fraccional (sensibilidad)"
 #| fig-alt: "Diagrama de distancia de Cook contra valores hat para los 29 centros, con umbrales exploratorios y etiquetas de los centros más influyentes."
 #| fig-width: 8
 #| fig-height: 5

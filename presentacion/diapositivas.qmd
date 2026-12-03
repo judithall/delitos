@@ -1,0 +1,131 @@
+---
+title: "Inseguridad dentro de las cárceles del Ecuador"
+subtitle: "Hallazgos del Censo Penitenciario 2022"
+author: "Zury Jiménez y Judith Luna"
+format:
+  revealjs:
+    theme: simple
+    slide-number: c/t
+    transition: fade
+    controls: true
+    progress: true
+    center: false
+    width: 1280
+    height: 720
+---
+
+```{r}
+#| label: setup
+#| include: false
+presentation_dir <- getwd()
+setwd("..")
+library(here)
+source(here::here("R", "00_datos.R"))
+source(here::here("R", "01_funciones.R"))
+source(here::here("R", "03_modelos.R"))
+setwd(presentation_dir)
+rm(presentation_dir)
+
+cor_res <- calcular_correlaciones(d, vars, etiquetas, esperado)
+modelo_principal <- estimar_logit_fraccional(d, ponderado = FALSE)
+modelo_ponderado <- estimar_logit_fraccional(d, ponderado = TRUE)
+prueba_global <- prueba_global_logit_fraccional(modelo_principal)
+
+fmt_num <- function(x, digits = 2) {
+  formatC(x, format = "f", digits = digits, decimal.mark = ",")
+}
+fmt_pct <- function(x) paste0(fmt_num(100 * x, 1), " %")
+fmt_p <- function(p) {
+  if (p < 0.001) "p < 0,001" else paste0("p = ", fmt_num(p, 3))
+}
+coef_main <- modelo_principal$resultados
+coef_weighted <- modelo_ponderado$resultados
+get_p <- function(x, variable) x$p[x$variable == variable]
+get_beta <- function(x, variable) x$estimacion[x$variable == variable]
+cor_motivos <- cor_res$con_dep[cor_res$con_dep$var == "motivos_por_persona", ]
+n_cor_significativas <- sum(cor_res$con_dep$p_holm < 0.05)
+```
+
+## La pregunta
+
+**¿Qué características de los centros se relacionan con una mayor inseguridad?**
+
+Analizamos qué porcentaje de personas en cada centro dice sentirse inseguro. Comparamos los centros; no a las personas entre sí.
+
+---
+
+## Los datos, en breve
+
+::: {.columns}
+::: {.column width="50%"}
+### `r nrow(d)` centros
+
+Centros con al menos 50 personas entrevistadas.
+:::
+
+::: {.column width="50%"}
+### `r format(sum(d$n_personas), big.mark = ".", decimal.mark = ",", scientific = FALSE)` personas
+
+Entrevistadas en los centros incluidos en el análisis.
+:::
+:::
+
+El Censo Penitenciario se levantó en 2022. Cada centro es una observación y el resultado es su porcentaje de respuestas que reportan inseguridad.
+
+---
+
+## ¿Qué comparamos?
+
+- **Inseguridad:** porcentaje que dice sentirse inseguro en cada centro.
+- **Indicadores principales:** tamaño del centro, falta de visitas y promedio de motivos de trato desigual reportados.
+- **Ajustes:** participación en talleres y proporción de personas sin sentencia.
+
+Usamos un modelo pensado para resultados en forma de proporción. Cada centro tiene el mismo peso en el análisis principal.
+
+---
+
+## La inseguridad cambia entre centros
+
+::: {.columns}
+::: {.column width="33%"}
+### `r fmt_pct(mean(d$p_inseguro))`
+
+Promedio entre centros.
+:::
+
+::: {.column width="33%"}
+### `r fmt_pct(min(d$p_inseguro))`
+
+El valor más bajo.
+:::
+
+::: {.column width="33%"}
+### `r fmt_pct(max(d$p_inseguro))`
+
+El valor más alto.
+:::
+:::
+
+Estas cifras describen diferencias entre centros; no explican por sí solas por qué existen.
+
+---
+
+## ¿Qué resultados destacan?
+
+- El promedio de motivos de trato desigual reportados muestra una asociación positiva con la inseguridad (`r fmt_num(cor_motivos$r, 2)`); es `r n_cor_significativas` de las 8 correlaciones que conserva evidencia tras el ajuste por comparaciones múltiples. También mantiene una asociación positiva en el modelo ajustado (`r fmt_p(get_p(coef_main, "motivos_por_persona"))`, prueba individual sin ajuste).
+- En el modelo conjunto, la prueba global da `r fmt_p(prueba_global$p)`: al menos un predictor se asocia con la inseguridad.
+- La señal del tamaño es sensible a la ponderación (`r fmt_p(get_p(coef_main, "ln_tam"))` sin ponderar; `r fmt_p(get_p(coef_weighted, "ln_tam"))` ponderando por respuestas). Para la falta de visitas no encontramos evidencia estadística clara (`r fmt_p(get_p(coef_main, "sin_visitas"))`).
+
+La prueba global no significa que todas las variables estén relacionadas ni demuestra que alguna cause inseguridad.
+
+---
+
+## ¿Qué podemos concluir?
+
+- Los centros presentan niveles distintos de inseguridad percibida.
+- El trato desigual reportado y la inseguridad varían juntos, pero estos datos no dicen cuál causa cuál.
+- El análisis reúne solo `r nrow(d)` centros de un año y usa datos agregados; sus resultados no describen a cada persona.
+
+**Idea para cerrar:** el censo permite comparar centros y detectar asociaciones, pero hacen falta más datos para explicar sus causas.
+
+*Fuente: Censo Penitenciario 2022, INEC. Los cálculos de esta presentación se generan desde los scripts del estudio.*

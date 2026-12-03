@@ -164,7 +164,7 @@ window.Quarto = {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resumen</span></a>
+  <a href="./index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Inicio</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -207,7 +207,7 @@ window.Quarto = {
   <li><a href="#comparaciones-múltiples-y-sensibilidad" id="toc-comparaciones-múltiples-y-sensibilidad" class="nav-link" data-scroll-target="#comparaciones-múltiples-y-sensibilidad">Comparaciones múltiples y sensibilidad</a></li>
   <li><a href="#presentación-de-los-resultados" id="toc-presentación-de-los-resultados" class="nav-link" data-scroll-target="#presentación-de-los-resultados">Presentación de los resultados</a></li>
   </ul></li>
-  <li><a href="#sec-logit-fraccional" id="toc-sec-logit-fraccional" class="nav-link" data-scroll-target="#sec-logit-fraccional">Modelo de respuesta fraccionaria (objetivos específicos 3 y 4)</a>
+  <li><a href="#sec-logit-fraccional" id="toc-sec-logit-fraccional" class="nav-link" data-scroll-target="#sec-logit-fraccional">Modelo de respuesta fraccionaria (objetivo específico 2)</a>
   <ul class="collapse">
   <li><a href="#estimaciones-e-inferencia" id="toc-estimaciones-e-inferencia" class="nav-link" data-scroll-target="#estimaciones-e-inferencia">Estimaciones e inferencia</a></li>
   <li><a href="#influencia-y-sensibilidad-leave-one-out" id="toc-influencia-y-sensibilidad-leave-one-out" class="nav-link" data-scroll-target="#influencia-y-sensibilidad-leave-one-out">Influencia y sensibilidad leave-one-out</a></li>
@@ -241,11 +241,11 @@ window.Quarto = {
 <section id="datos-y-unidad-de-análisis" class="level2">
 <h2 class="anchored" data-anchor-id="datos-y-unidad-de-análisis">Datos y unidad de análisis</h2>
 <p>El análisis es de corte transversal y usa como unidad de análisis el centro de privación de libertad (CPL). La fuente es el Censo Penitenciario 2022 del Instituto Nacional de Estadística y Censos <span class="citation" data-cites="inec2022">(<a href="references.html#ref-inec2022" role="doc-biblioref">Instituto Nacional de Estadística y Censos, 2022</a>)</span>, levantado entre el 22 de agosto y el 10 de diciembre de 2022; la versión analítica procede de microdatos depurados por persona y se resume por centro. La base canónica procesada es <code>datos/salida_cp2022/cp2022_base_limpia.rds</code>; el CSV homónimo es una exportación compatible y <code>cp2022_textos_abiertos.csv</code> contiene información libre separada, no se incluye en el análisis ni se publica. El SAV original y las bases procesadas se conservan sin alterar los archivos fuente.</p>
-<p>Se incluyen los centros con al menos 50 personas entrevistadas. El criterio resulta de una decisión analítica previa: estabilizar las proporciones descriptivas y evitar denominadores muy pequeños en una unidad de observación agregada. No constituye una regla de muestreo o divulgación del INEC, ni corrige el diseño del censo. Con este corte quedan 29 centros. Como cada observación es un centro, los coeficientes describen asociaciones entre establecimientos y no relaciones entre individuos <span class="citation" data-cites="robinson1950">(<a href="references.html#ref-robinson1950" role="doc-biblioref">Robinson, 1950</a>)</span>.</p>
+<p>Se incluyen los centros con al menos 50 personas entrevistadas. El criterio resulta de una decisión analítica previa: estabilizar las proporciones descriptivas y evitar denominadores muy pequeños en una unidad de observación agregada. No constituye una regla de muestreo o divulgación del INEC, ni corrige el diseño del censo. Con este corte quedan 29 centros. El alcance directo se limita a estos centros en 2022 y no incluye los establecimientos con menos de 50 personas entrevistadas. Como cada observación es un centro, los coeficientes describen asociaciones entre establecimientos y no relaciones entre individuos <span class="citation" data-cites="robinson1950">(<a href="references.html#ref-robinson1950" role="doc-biblioref">Robinson, 1950</a>)</span>.</p>
 </section>
 <section id="variables" class="level2">
 <h2 class="anchored" data-anchor-id="variables">Variables</h2>
-<p>La variable dependiente es la proporción de personas que declaran sentirse inseguras en su centro. Las variables explicativas se derivan de la revisión de literatura y se agrupan según el eje que las sustenta: la debilidad de los vínculos externos (visitas), la capacidad del Estado para ordenar la vida del centro (tamaño, rotación y oferta de talleres) y la discriminación o el maltrato que reportan los propios internos. El signo esperado se fijó antes de calcular los coeficientes. La rotación se aproxima con la proporción de procesados <span class="citation" data-cites="skarbek2011">(signo esperado positivo, <a href="references.html#ref-skarbek2011" role="doc-biblioref">Skarbek, 2011</a>)</span> y la capacidad estatal con la proporción inscrita en talleres (signo esperado negativo). Las variables de composición no tienen signo esperado porque representan la explicación rival por importación <span class="citation" data-cites="irwin1962 steinerwooldredge2009b wooldredge2015">(<a href="references.html#ref-irwin1962" role="doc-biblioref">Irwin &amp; Cressey, 1962</a>; <a href="references.html#ref-steinerwooldredge2009b" role="doc-biblioref">Steiner &amp; Wooldredge, 2009</a>; <a href="references.html#ref-wooldredge2015" role="doc-biblioref">Wooldredge &amp; Steiner, 2015</a>)</span>. La <a href="#tbl-variables" class="quarto-xref">Tabla&nbsp;<span>4.1</span></a> resume la definición, la fuente en el censo, el respaldo literario y el signo esperado de cada variable.</p>
+<p>La variable dependiente es la proporción de personas que declaran sentirse inseguras en su centro. El modelo multivariado incluye cinco predictores: tamaño observado, proporción sin visitas y promedio de motivos de trato desigual reportados como variables de interés; participación en talleres y proporción sin sentencia como covariables de ajuste. Estos indicadores son aproximaciones: el número de entrevistados no mide capacidad ni hacinamiento, la participación en talleres no equivale a la oferta institucional y la proporción sin sentencia no mide rotación efectiva. Por ello, no se atribuyen a estos dos últimos controles signos teóricos confirmatorios. La variable de motivos es el promedio de respuestas afirmativas entre personas con al menos una respuesta válida; no es la proporción de personas discriminadas. Minoría étnica, delito sexual y discapacidad se utilizan en los análisis de correlación, pero no se incluyen en el logit. La <a href="#tbl-variables" class="quarto-xref">Tabla&nbsp;<span>4.1</span></a> resume la definición, la fuente en el censo, el respaldo literario y el signo esperado de cada variable.</p>
 <div id="tbl-variables" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -289,36 +289,36 @@ Tabla&nbsp;4.1: Variables del análisis, fuente en el censo, respaldo literario 
 <td style="text-align: center;">+</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">ln(Tamaño)</td>
-<td style="text-align: left;">Logaritmo natural de la población del centro</td>
+<td style="text-align: left;">ln(Tamaño observado)</td>
+<td style="text-align: left;">Logaritmo natural del número de personas entrevistadas en el centro; proxy de tamaño, no de capacidad o hacinamiento</td>
 <td style="text-align: left;">Personas entrevistadas por centro (cpl_cod)</td>
 <td style="text-align: left;">Gobernanza criminal y protección privada (tamaño)</td>
 <td style="text-align: left;">Skarbek sostiene que el crecimiento de la población favorece instituciones informales de gobierno y protección <span class="citation" data-cites="skarbek2011 skarbek2014">(<a href="references.html#ref-skarbek2011" role="doc-biblioref">Skarbek, 2011</a>, <a href="references.html#ref-skarbek2014" role="doc-biblioref">2014</a>)</span>; Lessing y Darke describen el peso de los actores internos en centros grandes o con capacidad estatal limitada <span class="citation" data-cites="lessing2019 darke2013">(<a href="references.html#ref-darke2013" role="doc-biblioref">Darke, 2013</a>; <a href="references.html#ref-lessing2019" role="doc-biblioref">Lessing &amp; Willis, 2019</a>)</span>.</td>
 <td style="text-align: center;">+</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Procesados</td>
-<td style="text-align: left;">Proporción de personas sin sentencia (medida de rotación)</td>
+<td style="text-align: left;">Sin sentencia</td>
+<td style="text-align: left;">Proporción de personas sin sentencia; describe situación procesal y no mide rotación</td>
 <td style="text-align: left;">F1_S4P12 (ind_sin_sentencia)</td>
-<td style="text-align: left;">Gobernanza criminal y protección privada (rotación)</td>
-<td style="text-align: left;">Skarbek plantea que una población cambiante puede debilitar los mecanismos informales de cooperación y reforzar el orden interno <span class="citation" data-cites="skarbek2011 skarbek2016">(<a href="references.html#ref-skarbek2016" role="doc-biblioref">Skarbek, 2016</a>; <a href="references.html#ref-skarbek2011" role="doc-biblioref">Skarbek, 2011</a>)</span>.</td>
-<td style="text-align: center;">+</td>
+<td style="text-align: left;">Covariable de ajuste; relación con rotación solo indirecta</td>
+<td style="text-align: left;">Skarbek plantea un mecanismo ligado a cambios en la población <span class="citation" data-cites="skarbek2011 skarbek2016">(<a href="references.html#ref-skarbek2016" role="doc-biblioref">Skarbek, 2016</a>; <a href="references.html#ref-skarbek2011" role="doc-biblioref">Skarbek, 2011</a>)</span>, pero esta variable no mide esos cambios.</td>
+<td style="text-align: center;">Sin signo</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Discriminación</td>
-<td style="text-align: left;">Promedio de motivos marcados de trato diferente entre personas con al menos una respuesta válida</td>
+<td style="text-align: left;">Promedio de motivos de trato desigual</td>
+<td style="text-align: left;">Número promedio de motivos marcados entre personas con al menos una respuesta válida; no es una proporción de personas discriminadas</td>
 <td style="text-align: left;">F1_S5P4901 a F1_S5P4913; códigos 3 y 9 como NA</td>
-<td style="text-align: left;">Economía del crimen y de la prisión (demanda de protección)</td>
+<td style="text-align: left;">Trato desigual reportado; indicador exploratorio</td>
 <td style="text-align: left;">Skarbek vincula la pertenencia racial o étnica con la organización de la protección; Wooldredge y Steiner destacan la composición de la población y las diferencias raciales o étnicas en la victimización <span class="citation" data-cites="skarbek2014 wooldredge2012 steinerwooldredge2009b">(<a href="references.html#ref-skarbek2014" role="doc-biblioref">Skarbek, 2014</a>; <a href="references.html#ref-steinerwooldredge2009b" role="doc-biblioref">Steiner &amp; Wooldredge, 2009</a>; <a href="references.html#ref-wooldredge2012" role="doc-biblioref">Wooldredge &amp; Steiner, 2012</a>)</span>.</td>
 <td style="text-align: center;">+</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Talleres</td>
-<td style="text-align: left;">Proporción inscrita en talleres o actividades productivas</td>
+<td style="text-align: left;">Proporción inscrita en talleres o actividades productivas; no mide directamente la oferta institucional</td>
 <td style="text-align: left;">F1_S5P1501 a F1_S5P1504 (ind_actividad_ocup)</td>
-<td style="text-align: left;">Control (capacidad estatal: oferta de talleres)</td>
-<td style="text-align: left;">Darke, King y Lessing describen cómo la capacidad estatal y la coproducción del orden varían entre establecimientos <span class="citation" data-cites="darke2013 king2014 lessing2019">(<a href="references.html#ref-darke2013" role="doc-biblioref">Darke, 2013</a>; <a href="references.html#ref-king2014" role="doc-biblioref">King &amp; Valensia, 2014</a>; <a href="references.html#ref-lessing2019" role="doc-biblioref">Lessing &amp; Willis, 2019</a>)</span>. Esta literatura no estima directamente el efecto de talleres sobre la inseguridad.</td>
-<td style="text-align: center;">−</td>
+<td style="text-align: left;">Covariable de ajuste; proxy limitado de participación</td>
+<td style="text-align: left;">Darke, King y Lessing describen cómo la capacidad estatal y la coproducción del orden varían entre establecimientos <span class="citation" data-cites="darke2013 king2014 lessing2019">(<a href="references.html#ref-darke2013" role="doc-biblioref">Darke, 2013</a>; <a href="references.html#ref-king2014" role="doc-biblioref">King &amp; Valensia, 2014</a>; <a href="references.html#ref-lessing2019" role="doc-biblioref">Lessing &amp; Willis, 2019</a>)</span>. Esta literatura no estima directamente el efecto de la inscripción en talleres sobre la inseguridad.</td>
+<td style="text-align: center;">Sin signo</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Minoría étnica</td>
@@ -349,8 +349,8 @@ Tabla&nbsp;4.1: Variables del análisis, fuente en el censo, respaldo literario 
 </div>
 </figure>
 </div>
-<p><em>Nota.</em> Elaboración propia a partir de la revisión de literatura y del Censo Penitenciario 2022 <span class="citation" data-cites="inec2022">(<a href="references.html#ref-inec2022" role="doc-biblioref">Instituto Nacional de Estadística y Censos, 2022</a>)</span>. Para talleres y discapacidad se identifica una justificación analítica general, pero no una relación directa reportada por las fuentes revisadas.</p>
-<p>La tabla reúne las nueve variables del estudio. La inseguridad es la única variable dependiente. Cuatro variables tienen signo esperado positivo (sin visitas, tamaño, procesados y discriminación): se plantea que valores agregados mayores podrían asociarse con mayor inseguridad. Los talleres son la única variable con signo esperado negativo, porque aproximan la oferta institucional dentro del centro. Minoría étnica, delito sexual y discapacidad no tienen signo esperado: se incluyen como controles de composición agregada, sin atribuir a las personas efectos observados entre centros.</p>
+<p><em>Nota.</em> Elaboración propia a partir de la revisión de literatura y del Censo Penitenciario 2022 <span class="citation" data-cites="inec2022">(<a href="references.html#ref-inec2022" role="doc-biblioref">Instituto Nacional de Estadística y Censos, 2022</a>)</span>. El signo esperado positivo para el promedio de motivos es una expectativa exploratoria. Minoría étnica, delito sexual y discapacidad se usan en las correlaciones, no en el logit multivariado.</p>
+<p>La tabla reúne la variable dependiente y ocho variables explicativas para los análisis bivariados. El logit multivariado utiliza solo cinco predictores: sin visitas, tamaño observado, promedio de motivos, talleres y proporción sin sentencia. Se espera una asociación positiva para sin visitas y tamaño observado; la expectativa positiva para el promedio de motivos es exploratoria. No se fija signo a priori para talleres ni para la proporción sin sentencia. Las variables de composición restantes se presentan como análisis bivariados, no como controles del logit.</p>
 </section>
 <section id="distribución-de-la-inseguridad-percibida-objetivo-específico-1" class="level2">
 <h2 class="anchored" data-anchor-id="distribución-de-la-inseguridad-percibida-objetivo-específico-1">Distribución de la inseguridad percibida (objetivo específico 1)</h2>
@@ -455,7 +455,7 @@ Figura&nbsp;4.2: Motivos de discriminación o maltrato reportados por las person
 </div>
 </div>
 </div>
-<p>El motivo más reportado es alguna enfermedad (6,4 % de las personas), seguido de situación económica (5,5 %) y edad (5,2 %). Los demás motivos quedan por debajo de 5,2 %. En total, el 15,4 % de las personas marca al menos un motivo. Las proporciones se calculan sobre todas las personas entrevistadas en los centros analizados, incluidas las que no marcaron ningún motivo. Esta variable alimenta la medida de discriminación del análisis de correlación.</p>
+<p>El motivo más reportado es alguna enfermedad (6,4 % de las personas), seguido de situación económica (5,5 %) y edad (5,2 %). Los demás motivos quedan por debajo de 5,2 %. En total, el 15,4 % de las personas marca al menos un motivo. Las proporciones por motivo se calculan sobre las personas entrevistadas con una respuesta válida para ese motivo. En cambio, la variable agregada del análisis usa el promedio del número de motivos marcados entre quienes tienen al menos una respuesta válida; ambas medidas no deben confundirse.</p>
 </section>
 <section id="sec-met-correlacion" class="level2">
 <h2 class="anchored" data-anchor-id="sec-met-correlacion">Correlación</h2>
@@ -492,15 +492,14 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 11%">
-<col style="width: 11%">
-<col style="width: 18%">
-<col style="width: 6%">
+<col style="width: 27%">
+<col style="width: 10%">
+<col style="width: 17%">
+<col style="width: 5%">
 <col style="width: 7%">
-<col style="width: 11%">
-<col style="width: 9%">
+<col style="width: 10%">
+<col style="width: 8%">
 <col style="width: 12%">
-<col style="width: 11%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -512,7 +511,6 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 <th style="text-align: center;">ρ de Spearman</th>
 <th style="text-align: center;">r sin Loja</th>
 <th style="text-align: center;">Rango jackknife</th>
-<th style="text-align: center;">Hipótesis 3</th>
 </tr>
 </thead>
 <tbody>
@@ -525,7 +523,6 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 <td style="text-align: center;">,33</td>
 <td style="text-align: center;">,40</td>
 <td style="text-align: center;">,26 a ,42</td>
-<td style="text-align: center;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">ln(Tamaño)</td>
@@ -536,21 +533,19 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 <td style="text-align: center;">,37*</td>
 <td style="text-align: center;">,29</td>
 <td style="text-align: center;">,21 a ,44</td>
-<td style="text-align: center;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Procesados</td>
-<td style="text-align: left;">+</td>
+<td style="text-align: left;">Sin sentencia</td>
+<td style="text-align: left;">—</td>
 <td style="text-align: center;">,00 [−,37; ,36]</td>
 <td style="text-align: center;">,985</td>
 <td style="text-align: center;">1.000</td>
 <td style="text-align: center;">−,02</td>
 <td style="text-align: center;">,02</td>
 <td style="text-align: center;">−,10 a ,06</td>
-<td style="text-align: center;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Discriminación</td>
+<td style="text-align: left;">Promedio de motivos de trato desigual</td>
 <td style="text-align: left;">+</td>
 <td style="text-align: center;">,60 [,31; ,79]</td>
 <td style="text-align: center;">&lt; ,001</td>
@@ -558,18 +553,16 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 <td style="text-align: center;">,45*</td>
 <td style="text-align: center;">,54</td>
 <td style="text-align: center;">,53 a ,66</td>
-<td style="text-align: center;">Se rechaza H0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Talleres</td>
-<td style="text-align: left;">−</td>
+<td style="text-align: left;">—</td>
 <td style="text-align: center;">,03 [−,34; ,40]</td>
 <td style="text-align: center;">,863</td>
 <td style="text-align: center;">1.000</td>
 <td style="text-align: center;">−,06</td>
 <td style="text-align: center;">−,06</td>
 <td style="text-align: center;">−,08 a ,09</td>
-<td style="text-align: center;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Minoría étnica</td>
@@ -580,7 +573,6 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 <td style="text-align: center;">−,03</td>
 <td style="text-align: center;">,16</td>
 <td style="text-align: center;">−,16 a ,16</td>
-<td style="text-align: center;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Delito sexual</td>
@@ -591,7 +583,6 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 <td style="text-align: center;">−,16</td>
 <td style="text-align: center;">−,25</td>
 <td style="text-align: center;">−,25 a −,08</td>
-<td style="text-align: center;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Discapacidad</td>
@@ -602,7 +593,6 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 <td style="text-align: center;">,17</td>
 <td style="text-align: center;">,05</td>
 <td style="text-align: center;">,05 a ,34</td>
-<td style="text-align: center;">—</td>
 </tr>
 </tbody>
 </table>
@@ -612,7 +602,7 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 </div>
 </div>
 <p><em>Nota.</em> Holm aplicado a las ocho pruebas de Pearson. * <em>p</em> &lt; ,05; ** <em>p</em> &lt; ,01; *** <em>p</em> &lt; ,001 para Spearman, sin ajuste. Rango jackknife: valores mínimo y máximo de <em>r</em> al excluir cada centro de uno en uno. Fuente: INEC, Censo Penitenciario 2022.</p>
-<p>Después del ajuste de Holm, Discriminación (r = ,60) es la única correlación significativa al 5 %. Sin el ajuste serían 1 de 8; el ajuste evita presentar como hallazgo lo que puede salir por azar al hacer varias pruebas. La asociación más fuerte es la de Discriminación (r = ,60, fuerte y positiva). Con 29 centros, un coeficiente necesita un valor absoluto de al menos 0,37 para ser significativo al 5 % sin ajuste. Ninguna variable con signo esperado y |r| ≥ ,10 muestra el signo contrario al esperado. Al excluir el CPL Loja N.° 1, el coeficiente cambia como máximo 0,16 (Discapacidad: de ,22 a ,05). El rango jackknife cruza el cero en Procesados, Talleres y Minoría étnica: en esas variables el signo depende de qué centro se excluya. Pearson y Spearman coinciden en el signo en 6 de 8 variables y sus valores son parecidos. Para la Hipótesis 3 (Discriminación), la tabla indica: «Se rechaza H0».</p>
+<p>Después del ajuste de Holm, Promedio de motivos de trato desigual (r = ,60) es la única correlación significativa al 5 %. Sin el ajuste serían 1 de 8; el ajuste evita presentar como hallazgo lo que puede salir por azar al hacer varias pruebas. La asociación más fuerte es la de Promedio de motivos de trato desigual (r = ,60, fuerte y positiva). Con 29 centros, un coeficiente necesita un valor absoluto de al menos 0,37 para ser significativo al 5 % sin ajuste. Ninguna variable con signo esperado y |r| ≥ ,10 muestra el signo contrario al esperado. Al excluir el CPL Loja N.° 1, el coeficiente cambia como máximo 0,16 (Discapacidad: de ,22 a ,05). El rango jackknife cruza el cero en Sin sentencia, Talleres y Minoría étnica: en esas variables el signo depende de qué centro se excluya. Pearson y Spearman coinciden en el signo en 6 de 8 variables y sus valores son parecidos.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-forest" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfica de coeficientes: para cada variable, el coeficiente de Pearson con su intervalo de confianza del 95 %, una barra gris con el rango al excluir cada centro y un rombo con el valor sin Loja.">
@@ -627,7 +617,7 @@ Figura&nbsp;4.3: Correlación de Pearson de cada variable con la inseguridad per
 </div>
 </div>
 </div>
-<p>Cada punto es el coeficiente de Pearson de una variable con la inseguridad, y la línea es su intervalo de confianza del 95 %. El intervalo no toca el cero en 1 de 8 variables (Discriminación); en las otras 7 el intervalo incluye el cero, y ahí los datos no permiten afirmar si la asociación es positiva o negativa. Los intervalos miden entre 0,49 y 0,73 unidades de r: con 29 centros, los coeficientes se estiman con poca precisión. La barra gris muestra el rango del coeficiente al excluir cada centro de uno en uno: en Procesados, Talleres y Minoría étnica el rango cruza el cero; la variable más sensible es Minoría étnica, cuyo coeficiente va de −,16 a ,16. El rombo rojo, que excluye el CPL Loja N.° 1, se separa más del punto azul en Discapacidad (de ,22 a ,05); en las demás variables la diferencia es menor.</p>
+<p>Cada punto es el coeficiente de Pearson de una variable con la inseguridad, y la línea es su intervalo de confianza del 95 %. El intervalo no toca el cero en 1 de 8 variables (Promedio de motivos de trato desigual); en las otras 7 el intervalo incluye el cero, y ahí los datos no permiten afirmar si la asociación es positiva o negativa. Los intervalos miden entre 0,49 y 0,73 unidades de r: con 29 centros, los coeficientes se estiman con poca precisión. La barra gris muestra el rango del coeficiente al excluir cada centro de uno en uno: en Sin sentencia, Talleres y Minoría étnica el rango cruza el cero; la variable más sensible es Minoría étnica, cuyo coeficiente va de −,16 a ,16. El rombo rojo, que excluye el CPL Loja N.° 1, se separa más del punto azul en Discapacidad (de ,22 a ,05); en las demás variables la diferencia es menor.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-dispersion" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Ocho diagramas de dispersión, uno por variable explicativa, con la proporción de personas inseguras en el eje vertical, una recta de ajuste y el CPL Loja N.° 1 resaltado en rojo.">
@@ -642,7 +632,7 @@ Figura&nbsp;4.4: Inseguridad percibida frente a cada variable explicativa
 </div>
 </div>
 </div>
-<p>Cada punto es un centro y la línea discontinua es la tendencia lineal. La relación más marcada es la de Discriminación (r = ,60, ρ = ,45): los centros con valores más altos de «Discriminación» tienden a tener más inseguridad. En Procesados, Talleres y Minoría étnica (|r| &lt; ,10) la nube de puntos no muestra una tendencia clara. El CPL Loja N.° 1 (en rojo) se separa del resto en Inseguridad (2,0 desviaciones estándar sobre la media) y Discapacidad (2,3 desviaciones estándar sobre la media). Con solo 29 puntos, un centro extremo puede mover la recta; por eso el rango jackknife de la <a href="#tbl-correl-dep" class="quarto-xref">Tabla&nbsp;<span>4.3</span></a> sirve de comprobación.</p>
+<p>Cada punto es un centro y la línea discontinua es la tendencia lineal. La relación más marcada es la de Promedio de motivos de trato desigual (r = ,60, ρ = ,45): los centros con valores más altos de «Promedio de motivos de trato desigual» tienden a tener más inseguridad. En Sin sentencia, Talleres y Minoría étnica (|r| &lt; ,10) la nube de puntos no muestra una tendencia clara. El CPL Loja N.° 1 (en rojo) se separa del resto en Inseguridad (2,0 desviaciones estándar sobre la media) y Discapacidad (2,3 desviaciones estándar sobre la media). Con solo 29 puntos, un centro extremo puede mover la recta; por eso el rango jackknife de la <a href="#tbl-correl-dep" class="quarto-xref">Tabla&nbsp;<span>4.3</span></a> sirve de comprobación.</p>
 <div class="cell">
 <div id="tbl-matriz" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -653,18 +643,18 @@ Tabla&nbsp;4.4: Matriz de correlaciones entre los centros de privación de liber
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 18%">
-<col style="width: 5%">
-<col style="width: 5%">
-<col style="width: 8%">
-<col style="width: 8%">
-<col style="width: 8%">
-<col style="width: 8%">
+<col style="width: 34%">
+<col style="width: 4%">
+<col style="width: 4%">
 <col style="width: 6%">
-<col style="width: 8%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 5%">
+<col style="width: 6%">
+<col style="width: 5%">
 <col style="width: 7%">
-<col style="width: 9%">
-<col style="width: 7%">
+<col style="width: 5%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -726,7 +716,7 @@ Tabla&nbsp;4.4: Matriz de correlaciones entre los centros de privación de liber
 <td style="text-align: center;">−,11</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">4. Procesados</td>
+<td style="text-align: left;">4. Sin sentencia</td>
 <td style="text-align: right;">0,19</td>
 <td style="text-align: right;">0,10</td>
 <td style="text-align: center;">,00</td>
@@ -740,7 +730,7 @@ Tabla&nbsp;4.4: Matriz de correlaciones entre los centros de privación de liber
 <td style="text-align: center;">−,37*</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">5. Discriminación</td>
+<td style="text-align: left;">5. Promedio de motivos de trato desigual</td>
 <td style="text-align: right;">0,38</td>
 <td style="text-align: right;">0,19</td>
 <td style="text-align: center;">,60***</td>
@@ -817,28 +807,28 @@ Tabla&nbsp;4.4: Matriz de correlaciones entre los centros de privación de liber
 </div>
 </div>
 <p><em>Nota.</em> Pearson bajo la diagonal y Spearman sobre la diagonal. * <em>p</em> &lt; ,05; ** <em>p</em> &lt; ,01; *** <em>p</em> &lt; ,001, sin ajuste por comparaciones múltiples. Fuente: INEC, Censo Penitenciario 2022.</p>
-<p>La tabla muestra todas las correlaciones; las de la inseguridad (primera fila y primera columna) se analizaron en la tabla anterior. Entre las 28 combinaciones de variables explicativas, 6 tienen <em>p</em> &lt; ,05 sin ajuste. Como son 28 pruebas, por azar se esperarían unas 1,4 significativas, por eso estas correlaciones se leen como exploratorias. Las más altas son Sin visitas con ln(Tamaño) (r = ,66), Procesados con Delito sexual (r = −,50) y Delito sexual con Discapacidad (r = ,49). Hay pares con relación moderada o alta (|r| ≥ ,50): si se incluyen en un mismo modelo, parte de la información que aportan se solapará. Las columnas <em>M</em> y <em>DE</em> resumen cada variable: ln(Tamaño) está en logaritmos, por eso su media no es una proporción.</p>
+<p>La tabla muestra todas las correlaciones; las de la inseguridad (primera fila y primera columna) se analizaron en la tabla anterior. Entre las 28 combinaciones de variables explicativas, 6 tienen <em>p</em> &lt; ,05 sin ajuste. Como son 28 pruebas, por azar se esperarían unas 1,4 significativas, por eso estas correlaciones se leen como exploratorias. Las más altas son Sin visitas con ln(Tamaño) (r = ,66), Sin sentencia con Delito sexual (r = −,50) y Delito sexual con Discapacidad (r = ,49). Hay pares con relación moderada o alta (|r| ≥ ,50): si se incluyen en un mismo modelo, parte de la información que aportan se solapará. Las columnas <em>M</em> y <em>DE</em> resumen cada variable: ln(Tamaño) está en logaritmos, por eso su media no es una proporción.</p>
 </section>
 </section>
 <section id="sec-logit-fraccional" class="level2">
-<h2 class="anchored" data-anchor-id="sec-logit-fraccional">Modelo de respuesta fraccionaria (objetivos específicos 3 y 4)</h2>
+<h2 class="anchored" data-anchor-id="sec-logit-fraccional">Modelo de respuesta fraccionaria (objetivo específico 2)</h2>
 <p>La respuesta del modelo es la proporción de respuestas válidas que reportan inseguridad en cada centro, (y_i=_i/n_i), donde (n_i) es el número de respuestas válidas a la pregunta. Para los 29 centros se estima un modelo logit fraccional por cuasiverosimilitud <span class="citation" data-cites="papke1996">(<a href="references.html#ref-papke1996" role="doc-biblioref">Papke &amp; Wooldridge, 1996</a>)</span>:</p>
 <p><span class="math display">\[
 \operatorname{logit}(\mu_i)
 = \log\!\left(\frac{\mu_i}{1-\mu_i}\right)
-= \beta_0 + \beta_1\log(\text{personas}_i)
+= \beta_0 + \beta_1\log(\text{entrevistados}_i)
 + \beta_2\,\text{sin visitas}_i
 + \beta_3\,\text{talleres}_i
-+ \beta_4\,\text{procesados}_i
-+ \beta_5\,\text{discriminación}_i,
++ \beta_4\,\text{sin sentencia}_i
++ \beta_5\,\text{promedio de motivos}_i,
 \qquad \mu_i=E(y_i\mid X_i).
 \]</span></p>
-<p>La variable dependiente y las tres covariables expresadas como proporciones están entre 0 y 1; el tamaño se expresa como el logaritmo natural del número de personas entrevistadas por centro. Los coeficientes describen asociaciones condicionales entre centros: no son cambios porcentuales directos ni efectos causales. La especificación no permite inferir que una característica agregada describa a una persona particular.</p>
-<p>La estimación y los diagnósticos se implementan en <code>R/03_modelos.R</code>. Tanto este capítulo como el resumen (<code>index.qmd</code>) llaman a las mismas funciones, de modo que las cifras del resumen se recalculan a partir de los datos y no se copian manualmente.</p>
-<p>Se estiman dos variantes para mostrar qué cambia al dar el mismo peso a cada centro o a cada respuesta:</p>
+<p>La respuesta y tres predictores (sin visitas, talleres y sin sentencia) son proporciones entre 0 y 1. El tamaño es el logaritmo del número de personas entrevistadas; el promedio de motivos es un conteo promedio y no una proporción. Los coeficientes describen asociaciones condicionales entre centros: no son cambios porcentuales directos ni efectos causales. La especificación no permite inferir que una característica agregada describa a una persona particular.</p>
+<p>La estimación y los diagnósticos se implementan en <code>R/03_modelos.R</code>; las cifras de este capítulo se recalculan a partir de los datos y no se copian manualmente.</p>
+<p>El modelo principal es no ponderado, porque el objetivo es comparar centros y asigna el mismo peso a cada establecimiento. Se estima además una variante ponderada como análisis de sensibilidad:</p>
 <ul>
-<li><strong>Sin ponderar:</strong> cada centro tiene peso uno; describe la relación promedio entre centros.</li>
-<li><strong>Ponderada por respuestas válidas:</strong> se usa (n_i) como peso de cuasiverosimilitud. La estimación da mayor peso a los centros con más respuestas a la pregunta de inseguridad. No es un ponderador muestral del diseño del censo ni una corrección por selección de centros.</li>
+<li><strong>Sin ponderar (principal):</strong> cada centro tiene peso uno; describe la relación promedio entre centros.</li>
+<li><strong>Ponderada por respuestas válidas (sensibilidad):</strong> se usa (n_i) como peso de cuasiverosimilitud y se da mayor peso a los centros con más respuestas a la pregunta de inseguridad. Esto cambia el estimando hacia una relación ponderada por número de respuestas; no es un ponderador muestral del diseño del censo ni una corrección por selección de centros.</li>
 </ul>
 <p>La función objetivo de cuasiverosimilitud emplea (w_i=1) en el modelo sin ponderar y (w_i=n_i) en el ponderado:</p>
 <p><span class="math display">\[
@@ -848,7 +838,7 @@ y_i\log(\mu_i) + (1-y_i)\log(1-\mu_i)
 \right],
 \qquad \operatorname{logit}(\mu_i)=X_i\boldsymbol{\beta}.
 \]</span></p>
-<p>En ambas variantes, la matriz de covarianza principal es robusta a heterocedasticidad tipo HC3, recomendada como ajuste de muestra pequeña <span class="citation" data-cites="mackinnon1985 long2000">(<a href="references.html#ref-long2000" role="doc-biblioref">Long &amp; Ervin, 2000</a>; <a href="references.html#ref-mackinnon1985" role="doc-biblioref">MacKinnon &amp; White, 1985</a>)</span>. Los intervalos del 95 % y las pruebas bilaterales usan una distribución <em>t</em> con 23 grados de libertad ((N-k), con 6 parámetros, incluida la constante). HC0 se presenta como sensibilidad, dado que la conclusión del resumen cambia con la corrección de varianza. No se calcula una matriz cluster-robusta: cada fila ya representa un centro y no hay observaciones individuales repetidas dentro de cada unidad analítica.</p>
+<p>En ambas variantes, la matriz de covarianza se estima con HC3, una corrección robusta a heterocedasticidad recomendada para muestras pequeñas <span class="citation" data-cites="mackinnon1985 long2000">(<a href="references.html#ref-long2000" role="doc-biblioref">Long &amp; Ervin, 2000</a>; <a href="references.html#ref-mackinnon1985" role="doc-biblioref">MacKinnon &amp; White, 1985</a>)</span>. Los intervalos del 95 % y las pruebas bilaterales usan una distribución <em>t</em> con 23 grados de libertad ((N-k), con 6 parámetros, incluida la constante). HC0 se presenta como sensibilidad del modelo principal. Con 29 centros, estas correcciones no eliminan la baja potencia ni la posible influencia de observaciones individuales. La incertidumbre reportada es basada en el modelo, no una estimación de error de muestreo del censo. No se calcula una matriz cluster-robusta: cada fila ya representa un centro y no hay observaciones individuales repetidas dentro de cada unidad analítica.</p>
 <section id="estimaciones-e-inferencia" class="level3">
 <h3 class="anchored" data-anchor-id="estimaciones-e-inferencia">Estimaciones e inferencia</h3>
 <div class="cell">
@@ -861,12 +851,12 @@ Tabla&nbsp;4.5: Logit fraccional de la proporción de respuestas que reportan in
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 23%">
-<col style="width: 16%">
+<col style="width: 18%">
+<col style="width: 33%">
+<col style="width: 11%">
 <col style="width: 14%">
-<col style="width: 17%">
-<col style="width: 19%">
-<col style="width: 8%">
+<col style="width: 15%">
+<col style="width: 7%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -913,7 +903,7 @@ Tabla&nbsp;4.5: Logit fraccional de la proporción de respuestas que reportan in
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Sin ponderar</td>
-<td style="text-align: left;">Procesados</td>
+<td style="text-align: left;">Sin sentencia</td>
 <td style="text-align: center;">0,666</td>
 <td style="text-align: center;">1,216</td>
 <td style="text-align: center;">[-1,849; 3,181]</td>
@@ -921,7 +911,7 @@ Tabla&nbsp;4.5: Logit fraccional de la proporción de respuestas que reportan in
 </tr>
 <tr class="even">
 <td style="text-align: left;">Sin ponderar</td>
-<td style="text-align: left;">Discriminación</td>
+<td style="text-align: left;">Promedio de motivos de trato desigual</td>
 <td style="text-align: center;">3,047</td>
 <td style="text-align: center;">0,573</td>
 <td style="text-align: center;">[ 1,862; 4,231]</td>
@@ -961,7 +951,7 @@ Tabla&nbsp;4.5: Logit fraccional de la proporción de respuestas que reportan in
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Ponderado por n_resp</td>
-<td style="text-align: left;">Procesados</td>
+<td style="text-align: left;">Sin sentencia</td>
 <td style="text-align: center;">0,744</td>
 <td style="text-align: center;">1,577</td>
 <td style="text-align: center;">[-2,519; 4,008]</td>
@@ -969,7 +959,7 @@ Tabla&nbsp;4.5: Logit fraccional de la proporción de respuestas que reportan in
 </tr>
 <tr class="even">
 <td style="text-align: left;">Ponderado por n_resp</td>
-<td style="text-align: left;">Discriminación</td>
+<td style="text-align: left;">Promedio de motivos de trato desigual</td>
 <td style="text-align: center;">3,138</td>
 <td style="text-align: center;">1,151</td>
 <td style="text-align: center;">[ 0,757; 5,519]</td>
@@ -982,23 +972,24 @@ Tabla&nbsp;4.5: Logit fraccional de la proporción de respuestas que reportan in
 </figure>
 </div>
 </div>
-<p><em>Nota.</em> La categoría ponderada usa el número de respuestas válidas del centro (<code>n_resp</code>) como peso; la categoría sin ponderar da el mismo peso a los 29 centros. Las pruebas e intervalos usan errores HC3 y 23 grados de libertad. El modelo es una cuasiverosimilitud para respuesta fraccionaria, no una regresión lineal de proporciones.</p>
+<p><em>Nota.</em> El modelo principal, sin ponderar, da el mismo peso a cada centro. La variante ponderada usa el número de respuestas válidas (<code>n_resp</code>) como peso. Las pruebas e intervalos usan errores HC3 y 23 grados de libertad. El modelo es una cuasiverosimilitud para respuesta fraccionaria, no una regresión lineal de proporciones.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-fraccional-predicha" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Curva de proporción predicha de inseguridad a lo largo del promedio de motivos de discriminación, con banda de confianza del 95 por ciento y los 29 centros observados; CPL Loja N.° 1 resaltado.">
+<div id="fig-fraccional-predicha" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Curva de proporción predicha de inseguridad a lo largo del promedio de motivos de trato desigual, con banda de confianza del 95 por ciento y los centros observados; CPL Loja N.° 1 resaltado.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fraccional-predicha-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="03_metodologia_files/figure-html/fig-fraccional-predicha-1.png" class="img-fluid figure-img" alt="Curva de proporción predicha de inseguridad a lo largo del promedio de motivos de discriminación, con banda de confianza del 95 por ciento y los 29 centros observados; CPL Loja N.° 1 resaltado." width="1600">
+<img src="03_metodologia_files/figure-html/fig-fraccional-predicha-1.png" class="img-fluid figure-img" alt="Curva de proporción predicha de inseguridad a lo largo del promedio de motivos de trato desigual, con banda de confianza del 95 por ciento y los centros observados; CPL Loja N.° 1 resaltado." width="1600">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fraccional-predicha-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;4.5: Probabilidad predicha de inseguridad según discriminación reportada en el modelo logit fraccional
+Figura&nbsp;4.5: Proporción predicha de inseguridad según el promedio de motivos de trato desigual
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>La curva mantiene el resto de covariables en su media y representa cambios asociados dentro de los 29 centros. Los puntos observados muestran la variación entre establecimientos; el sombreado es un intervalo de confianza del 95 % obtenido con HC3.</p>
-<p>En la estimación principal HC3, los coeficientes de tamaño, proporción sin visitas y discriminación se reportan con sus intervalos y valores <em>p</em> en la tabla. Para la variante ponderada, la sensibilidad a HC0 es:</p>
+<p>La curva del modelo principal mantiene el resto de covariables en su media y representa cambios asociados entre centros. Los puntos observados muestran la variación entre establecimientos; el sombreado es un intervalo de confianza del 95 % obtenido con HC3.</p>
+<p>En la estimación principal HC3, los coeficientes de tamaño, proporción sin visitas y promedio de motivos se reportan con sus intervalos y valores <em>p</em> en la tabla. Los valores <em>p</em> de estos tres predictores se reportan sin ajuste por comparaciones múltiples y se interpretan como exploratorios. Para el modelo principal, la sensibilidad a HC0 es:</p>
+<p>La prueba global de Wald-F aproximada con HC3 contrasta conjuntamente <span class="math inline">\(H_0: \beta_1=\beta_2=\beta_3=\beta_4=\beta_5=0\)</span>. En el modelo principal, <span class="math inline">\(F\)</span>(5, 23) = 9,644, <em>p</em> = &lt; ,001. Se rechaza H0 y los datos respaldan una asociación global entre los predictores y la inseguridad. El rechazo de esta hipótesis global no identifica cuál predictor explica la asociación ni implica que todos sean estadísticamente significativos.</p>
 <div class="cell">
 <div id="tbl-logit-hc0" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -1008,6 +999,12 @@ Tabla&nbsp;4.6: Sensibilidad de los coeficientes principales al estimador robust
 <div aria-describedby="tbl-logit-hc0-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 17%">
+<col style="width: 21%">
+<col style="width: 10%">
+</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Variable</th>
@@ -1019,21 +1016,21 @@ Tabla&nbsp;4.6: Sensibilidad de los coeficientes principales al estimador robust
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">ln(Tamaño)</td>
-<td style="text-align: center;">0,317</td>
-<td style="text-align: center;">0,096</td>
-<td style="text-align: center;">,003</td>
+<td style="text-align: center;">0,325</td>
+<td style="text-align: center;">0,112</td>
+<td style="text-align: center;">,008</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Sin visitas</td>
-<td style="text-align: center;">1,117</td>
-<td style="text-align: center;">0,873</td>
-<td style="text-align: center;">,214</td>
+<td style="text-align: center;">1,058</td>
+<td style="text-align: center;">0,803</td>
+<td style="text-align: center;">,201</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Discriminación</td>
-<td style="text-align: center;">3,138</td>
-<td style="text-align: center;">0,899</td>
-<td style="text-align: center;">,002</td>
+<td style="text-align: left;">Promedio de motivos de trato desigual</td>
+<td style="text-align: center;">3,047</td>
+<td style="text-align: center;">0,474</td>
+<td style="text-align: center;">&lt; ,001</td>
 </tr>
 </tbody>
 </table>
@@ -1042,7 +1039,7 @@ Tabla&nbsp;4.6: Sensibilidad de los coeficientes principales al estimador robust
 </figure>
 </div>
 </div>
-<p>Esta comparación permite ver que la evidencia estadística de las asociaciones principales depende del estimador robusto elegido. Por ello, HC3 se conserva como análisis principal dado el reducido número de unidades, mientras que HC0 se interpreta únicamente como comprobación de sensibilidad, no como una especificación seleccionada por producir valores <em>p</em> menores.</p>
+<p>Esta comparación permite ver cuánto depende la evidencia estadística de la corrección de varianza. HC3 se conserva como estimador principal por el reducido número de unidades; HC0 se interpreta únicamente como comprobación de sensibilidad, no como una especificación seleccionada por producir valores <em>p</em> menores.</p>
 </section>
 <section id="influencia-y-sensibilidad-leave-one-out" class="level3">
 <h3 class="anchored" data-anchor-id="influencia-y-sensibilidad-leave-one-out">Influencia y sensibilidad leave-one-out</h3>
@@ -1057,13 +1054,13 @@ Tabla&nbsp;4.7: Rango de coeficientes al excluir un centro por vez
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 11%">
-<col style="width: 8%">
-<col style="width: 11%">
-<col style="width: 11%">
-<col style="width: 25%">
-<col style="width: 13%">
+<col style="width: 10%">
 <col style="width: 18%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 22%">
+<col style="width: 11%">
+<col style="width: 16%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -1088,7 +1085,7 @@ Tabla&nbsp;4.7: Rango de coeficientes al excluir un centro por vez
 </tr>
 <tr class="even">
 <td style="text-align: left;">Ponderado por n_resp</td>
-<td style="text-align: left;">Discriminación</td>
+<td style="text-align: left;">Promedio de motivos de trato desigual</td>
 <td style="text-align: center;">2,713</td>
 <td style="text-align: center;">3,730</td>
 <td style="text-align: left;">CENTRO DE PRIVACION DE LIBERTAD GUAYAS N 2</td>
@@ -1097,7 +1094,7 @@ Tabla&nbsp;4.7: Rango de coeficientes al excluir un centro por vez
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Ponderado por n_resp</td>
-<td style="text-align: left;">Procesados</td>
+<td style="text-align: left;">Sin sentencia</td>
 <td style="text-align: center;">-0,144</td>
 <td style="text-align: center;">1,681</td>
 <td style="text-align: left;">CENTRO DE REHABILITACION SOCIAL PICHINCHA N 1</td>
@@ -1133,7 +1130,7 @@ Tabla&nbsp;4.7: Rango de coeficientes al excluir un centro por vez
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Sin ponderar</td>
-<td style="text-align: left;">Discriminación</td>
+<td style="text-align: left;">Promedio de motivos de trato desigual</td>
 <td style="text-align: center;">2,734</td>
 <td style="text-align: center;">3,291</td>
 <td style="text-align: left;">CENTRO DE REHABILITACION SOCIAL MANABI N 3</td>
@@ -1142,7 +1139,7 @@ Tabla&nbsp;4.7: Rango de coeficientes al excluir un centro por vez
 </tr>
 <tr class="even">
 <td style="text-align: left;">Sin ponderar</td>
-<td style="text-align: left;">Procesados</td>
+<td style="text-align: left;">Sin sentencia</td>
 <td style="text-align: center;">-0,125</td>
 <td style="text-align: center;">1,100</td>
 <td style="text-align: left;">CENTRO DE PRIVACION DE LIBERTAD GUAYAS N 2</td>
@@ -1238,7 +1235,7 @@ Tabla&nbsp;4.8: Diagnósticos de influencia por especificación
 <img src="03_metodologia_files/figure-html/fig-influencia-cook-1.png" class="img-fluid figure-img" alt="Diagrama de distancia de Cook contra valores hat para los 29 centros, con umbrales exploratorios y etiquetas de los centros más influyentes." width="1600">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-influencia-cook-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;4.6: Distancia de Cook frente al leverage en el modelo logit fraccional ponderado
+Figura&nbsp;4.6: Distancia de Cook frente al leverage en la variante ponderada del logit fraccional (sensibilidad)
 </figcaption>
 </figure>
 </div>
