@@ -72,6 +72,15 @@ format:
             .reveal table {
               font-size: 0.78em;
             }
+            .reveal table.compact-table {
+              width: 100%;
+              margin: 0.35em auto;
+              font-size: 0.92em;
+            }
+            .reveal table.compact-table th,
+            .reveal table.compact-table td {
+              padding: 0.45em 0.65em;
+            }
             .reveal p, .reveal li {
               line-height: 1.28;
             }
@@ -121,6 +130,49 @@ etiquetas_modelo <- c(
   "procesados" = "Sin sentencia",
   "motivos_por_persona" = "Motivos de trato desigual"
 )
+
+variables_obj1 <- names(etiquetas_modelo)
+fmt_resumen <- function(x, digits = 1) {
+  formatC(x, format = "f", digits = digits, decimal.mark = ",")
+}
+etiquetas_obj1 <- c(
+  "ln_tam" = "Tamaño del centro, ln(personas)",
+  "sin_visitas" = "Personas sin visitas",
+  "talleres" = "Personas en talleres",
+  "procesados" = "Personas sin sentencia",
+  "motivos_por_persona" = "Motivos de trato desigual"
+)
+variables_proporcion_obj1 <- c("sin_visitas", "talleres", "procesados")
+estadisticos_obj1 <- bind_rows(lapply(variables_obj1, function(variable) {
+  data.frame(
+    variable = variable,
+    media = mean(d[[variable]]),
+    de = stats::sd(d[[variable]])
+  )
+})) |>
+  left_join(
+    cor_res$con_dep |>
+      filter(var %in% variables_obj1) |>
+      select(variable = var, r),
+    by = "variable"
+  ) |>
+  mutate(
+    `Media (DE)` = if_else(
+      variable %in% variables_proporcion_obj1,
+      paste0(
+        fmt_resumen(100 * media), " % (",
+        fmt_resumen(100 * de), " pp)"
+      ),
+      paste0(fmt_resumen(media, 2), " (", fmt_resumen(de, 2), ")")
+    ),
+    Indicador = unname(etiquetas_obj1[variable]),
+    `r con inseguridad` = vapply(r, fmt_r, character(1))
+  ) |>
+  select(Indicador, `Media (DE)`, `r con inseguridad`)
+
+correlacion_mayor_obj1 <- cor_res$con_dep |>
+  filter(var %in% variables_obj1) |>
+  slice_max(order_by = abs(r), n = 1, with_ties = FALSE)
 
 efectos_marginales <- function(estimacion, datos, nombre_modelo) {
   ajuste <- estimacion$modelo
@@ -248,32 +300,23 @@ La inseguridad intracarcelaria es un problema relevante para la vida cotidiana y
 :::
 :::
 
-## Objetivo específico 1 | Diferencias entre centros
+## Resultados | Objetivo específico 1
 
-Cada punto representa un centro; los intervalos de Wilson muestran la incertidumbre descriptiva. El CPL Loja N.° 1 está resaltado y la línea discontinua indica el promedio entre centros.
+La tabla resume medias y DE entre centros y correlaciones de Pearson con la inseguridad. Para proporciones, la media está en % y la DE en puntos porcentuales (pp); los demás indicadores conservan su escala.
 
 ```{r}
-#| label: fig-inseguridad-centros
-#| fig-cap: "Proporción de respuestas que reportan inseguridad por centro, con intervalos de Wilson del 95 %."
-#| fig-width: 11.8
-#| fig-height: 5.5
-g_ranking(d) +
-  scale_y_discrete(labels = function(x) {
-    sub(
-      "^(CENTRO DE )?(PRIVACI[OÓ]N( PROVISIONAL)? DE LIBERTAD|REHABILITACI[OÓ]N SOCIAL) ",
-      "",
-      x,
-      ignore.case = TRUE
-    )
-  }) +
-  theme(
-    plot.title = element_blank(),
-    plot.subtitle = element_blank(),
-    plot.caption = element_blank(),
-    axis.text.y = element_text(size = 8.5),
-    axis.text.x = element_text(size = 10)
-  )
+#| label: tbl-objetivo-especifico-1
+#| tbl-cap: "Descriptivos de predictores y correlación bivariada con la inseguridad."
+knitr::kable(
+  estadisticos_obj1,
+  format = "html",
+  align = c("l", "c", "c"),
+  table.attr = 'class="compact-table"'
+)
 ```
+
+- Mayor |*r*| bivariada: **`r etiquetas_obj1[[correlacion_mayor_obj1$var]]`** (*r* = `r fmt_r(correlacion_mayor_obj1$r)`); no implica causalidad.
+- La inseguridad promedia **`r fmt_resumen(100 * mean(d$p_inseguro))` %** entre centros (DE: **`r fmt_resumen(100 * stats::sd(d$p_inseguro))` pp**).
 
 ## Asociaciones descriptivas entre centros
 
