@@ -70,7 +70,7 @@ La tabla reúne las nueve variables del estudio. La inseguridad es la única var
 
 ## Distribución de la inseguridad percibida (objetivo específico 1)
 
-El primer objetivo es descriptivo. Para cada centro se calcula la proporción de personas que se sienten inseguras entre quienes responden la pregunta, junto con su intervalo de confianza del 95 % de Wilson, que refleja que los centros pequeños estiman su proporción con menos precisión. La distribución entre centros se resume con la media, la desviación estándar, la mediana, el rango intercuartílico y los valores extremos, y se ubica al CPL Loja N.° 1 por su posición en el orden de mayor a menor inseguridad. La @tbl-descriptivos presenta el resumen y la @fig-ranking permite comparar directamente todos los centros. También se conserva una breve descripción individual por sexo.
+El primer objetivo es descriptivo: resume la distribución de la inseguridad entre centros y sus asociaciones bivariadas con características agregadas. Para cada centro se calcula la proporción de personas que se sienten inseguras entre quienes responden la pregunta, junto con su intervalo de confianza del 95 % de Wilson, que refleja que los centros pequeños estiman su proporción con menos precisión. La distribución entre centros se resume con la media, la desviación estándar, la mediana, el rango intercuartílico y los valores extremos, y se ubica al CPL Loja N.° 1 por su posición en el orden de mayor a menor inseguridad. La @tbl-descriptivos presenta el resumen y la @fig-ranking permite comparar directamente todos los centros. También se conserva una breve descripción individual por sexo.
 
 ```{r}
 #| label: tbl-descriptivos
@@ -206,17 +206,17 @@ txt_motivos <- tryCatch({
     "En total, el ", t_pct(alguno), " de las personas marca al menos un motivo."
   )
 }, error = function(e) {
-  "No se pudo calcular este análisis automáticamente; revise que `micro29` tenga las columnas `F1_S6P02__1` a `F1_S6P02__10`."
+  "No se pudo calcular este análisis automáticamente; revise que `micro29` tenga las columnas F1_S5P4901 a F1_S5P4913."
 })
 ```
 
 `r txt_motivos` Las proporciones se calculan sobre todas las personas entrevistadas en los centros analizados, incluidas las que no marcaron ningún motivo. Esta variable alimenta la medida de discriminación del análisis de correlación.
 
-## Correlación {#sec-met-correlacion}
+## Asociaciones bivariadas (objetivo específico 1) {#sec-met-correlacion}
 
 ### Coeficientes e inferencia
 
-Para cada par de variables se calculan dos coeficientes:
+Las correlaciones se usan para describir patrones bivariados entre centros; no constituyen el contraste de las hipótesis del segundo objetivo ni permiten atribuir causalidad. Para cada par de variables se calculan dos coeficientes:
 
 -   *r* de Pearson, que mide la asociación lineal.
 
@@ -230,7 +230,7 @@ $$
 
 ### Comparaciones múltiples y sensibilidad
 
--   **Comparaciones múltiples.** Las ocho correlaciones con la variable dependiente forman una familia de pruebas confirmatorias, cuyos *p*-valores se ajustan con el método de Holm [@holm1979]. Las demás correlaciones de la matriz, 28 pares entre variables explicativas, se reportan sin ajuste y como exploratorias.
+-   **Comparaciones múltiples.** Los *p*-valores de las ocho correlaciones con la variable dependiente se ajustan con el método de Holm [@holm1979] y se reportan como información complementaria, no como contraste confirmatorio de las hipótesis del estudio. Las demás correlaciones de la matriz, 28 pares entre variables explicativas, se reportan sin ajuste y como exploratorias.
 
 -   **Sensibilidad.** Cada correlación con la variable dependiente se recalcula sin el CPL Loja N.° 1 y excluyendo cada centro de uno en uno (*jackknife*), para reportar el rango en que se mueve el coeficiente.
 
@@ -253,10 +253,9 @@ cd |>
     `p (Holm)` = fmt_p(p_holm),
     `ρ de Spearman` = paste0(fmt_r(rho), estrellas(p_rho)),
     `r sin Loja` = fmt_r(r_sin_loja),
-    `Rango jackknife` = paste0(fmt_r(r_min), " a ", fmt_r(r_max)),
-    `Hipótesis 3` = coalesce(h3, "—")
+    `Rango jackknife` = paste0(fmt_r(r_min), " a ", fmt_r(r_max))
   ) |>
-  kable(align = c("l", "l", rep("c", 7)))
+  kable(align = c("l", "l", rep("c", 6)))
 ```
 
 *Nota.* Holm aplicado a las ocho pruebas de Pearson. \* *p* < ,05; \*\* *p* < ,01; \*\*\* *p* < ,001 para Spearman, sin ajuste. Rango jackknife: valores mínimo y máximo de *r* al excluir cada centro de uno en uno. Fuente: INEC, Censo Penitenciario 2022.
@@ -326,14 +325,9 @@ txt_ps <- paste0(
     paste0("; difieren en ,15 o más en ", t_unir(cd_dif$variable), ", lo que sugiere una relación no lineal o un centro extremo.")
 )
 
-# 6. Hipótesis 3 (según la columna h3 de la tabla)
-cd_h3 <- cd[!is.na(cd$h3) & cd$h3 != "—", ]
-txt_h3 <- if (nrow(cd_h3) >= 1) {
-  paste0(" Para la Hipótesis 3 (", cd_h3$variable[1], "), la tabla indica: «", cd_h3$h3[1], "».")
-} else ""
 ```
 
-`r txt_holm` `r txt_fuerte` `r txt_signo` `r txt_sens` `r paste0(txt_ps, txt_h3)`
+`r txt_holm` `r txt_fuerte` `r txt_signo` `r txt_sens` `r txt_ps`
 
 ```{r}
 #| label: fig-forest
@@ -458,7 +452,7 @@ txt_m <- tryCatch({
 
 `r txt_m` Las columnas *M* y *DE* resumen cada variable: ln(Tamaño) está en logaritmos, por eso su media no es una proporción.
 
-## Modelo de respuesta fraccionaria (objetivos específicos 3 y 4) {#sec-logit-fraccional}
+## Modelo de respuesta fraccionaria (objetivo específico 2) {#sec-logit-fraccional}
 
 La respuesta del modelo es la proporción de respuestas válidas que reportan inseguridad en cada centro, \(y_i=\text{inseguros}_i/n_i\), donde \(n_i\) es el número de respuestas válidas a la pregunta. Para los `r n_centros` centros se estima un modelo logit fraccional por cuasiverosimilitud [@papke1996]:
 
@@ -499,6 +493,10 @@ modelos_fraccionales <- list(
   `Sin ponderar` = estimar_logit_fraccional(d, ponderado = FALSE),
   `Ponderado por n_resp` = estimar_logit_fraccional(d, ponderado = TRUE)
 )
+prueba_h0 <- prueba_global_logit_fraccional(
+  modelos_fraccionales[["Ponderado por n_resp"]],
+  variables = c("ln_tam", "sin_visitas")
+)
 modelo_ponderado_hc0 <- estimar_logit_fraccional(
   d, ponderado = TRUE, tipo_vcov = "HC0"
 )
@@ -521,9 +519,33 @@ etiquetas_modelo <- c(
   "procesados" = "Procesados",
   "motivos_por_persona" = "Discriminación"
 )
+decision_h0 <- if (prueba_h0$p < 0.05) {
+  "Se rechaza H₀: los dos coeficientes no son conjuntamente cero, lo que aporta evidencia a favor de H₁."
+} else {
+  "No se rechaza H₀: los datos no aportan evidencia conjunta suficiente para descartar que ambos coeficientes sean cero."
+}
 ```
 
 En ambas variantes, la matriz de covarianza principal es robusta a heterocedasticidad tipo HC3, recomendada como ajuste de muestra pequeña [@mackinnon1985; @long2000]. Los intervalos del 95 % y las pruebas bilaterales usan una distribución *t* con `r gl_modelo` grados de libertad (\(N-k\), con `r k_modelo` parámetros, incluida la constante). HC0 se presenta como sensibilidad, dado que la conclusión del resumen cambia con la corrección de varianza. No se calcula una matriz cluster-robusta: cada fila ya representa un centro y no hay observaciones individuales repetidas dentro de cada unidad analítica.
+
+### Contraste conjunto de las hipótesis
+
+La hipótesis nula restringe conjuntamente los coeficientes de logaritmo del tamaño y proporción sin visitas a cero, manteniendo las demás covariables del modelo. El contraste Wald/F usa la matriz de covarianza HC3 y los grados de libertad residuales; un resultado significativo aporta evidencia contra H₀, pero no demuestra causalidad ni identifica por sí solo cuál de los dos coeficientes difiere de cero.
+
+```{r}
+#| label: tbl-contraste-h0
+#| tbl-cap: "Contraste conjunto Wald/F HC3 de tamaño y proporción sin visitas"
+prueba_h0 |>
+  transmute(
+    `F robusto HC3` = fmt_n(estadistico, 3),
+    `gl (numerador; denominador)` = paste0(gl_numerador, "; ", gl_denominador),
+    `p` = formato_p_modelo(p),
+    Decisión = ifelse(p < 0.05, "Rechazar H₀", "No rechazar H₀")
+  ) |>
+  knitr::kable(align = "cccc")
+```
+
+`r decision_h0` Las pruebas individuales de cada coeficiente se presentan a continuación como información complementaria.
 
 ### Estimaciones e inferencia
 

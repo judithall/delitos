@@ -231,22 +231,20 @@ window.Quarto = {
 <p>Este documento presenta un avance de investigación que usa solo ese censo para responder una pregunta concreta: ¿qué características agregadas de los centros se asocian con una mayor proporción de respuestas que reportan inseguridad? Se examinan indicadores de tamaño, visitas, talleres, situación procesal y discriminación. Por tratarse de datos agregados por centro, los resultados no describen a las personas que integran esos porcentajes.</p>
 <section id="objetivo-general" class="level2">
 <h2 class="anchored" data-anchor-id="objetivo-general">Objetivo general</h2>
-<p>Estimar un modelo de inseguridad intracarcelaria a nivel de centro, usando exclusivamente la información del Censo Penitenciario 2022.</p>
+<p>Describir las diferencias de inseguridad percibida entre centros y estimar sus asociaciones con características agregadas usando exclusivamente el Censo Penitenciario 2022.</p>
 </section>
 <section id="objetivos-específicos" class="level2">
 <h2 class="anchored" data-anchor-id="objetivos-específicos">Objetivos específicos</h2>
 <ol type="1">
-<li>Describir la distribución de la inseguridad percibida entre los centros de privación de libertad.</li>
-<li>Medir la asociación entre la inseguridad y ocho variables derivadas de la revisión de literatura mediante correlaciones de Pearson y de Spearman, con ajuste de Holm para las pruebas confirmatorias (<a href="03_metodologia.html" class="quarto-xref"><span>Datos y metodología</span></a>).</li>
-<li>Contrastar, mediante un logit fraccional, si el tamaño del centro, la proporción de presos sin visitas y la discriminación reportada se asocian con una mayor inseguridad, controlando por la participación en talleres y la proporción de procesados.</li>
-<li>Evaluar la robustez de esas asociaciones a la ponderación y a la exclusión uno a uno de los centros.</li>
+<li>Describir la distribución de la inseguridad percibida entre los centros y sus asociaciones bivariadas con características institucionales, relacionales y de composición.</li>
+<li>Estimar un logit fraccional multivariable y contrastar conjuntamente si el tamaño del centro y la proporción sin visitas se asocian con la inseguridad, controlando por las demás características y evaluando la sensibilidad de los resultados.</li>
 </ol>
 </section>
 <section id="hipótesis" class="level2">
 <h2 class="anchored" data-anchor-id="hipótesis">Hipótesis</h2>
 <p>Las hipótesis se formulan sobre asociaciones entre centros y no sobre individuos <span class="citation" data-cites="robinson1950">(<a href="references.html#ref-robinson1950" role="doc-biblioref">Robinson, 1950</a>)</span>. Sea <span class="math inline">\(\beta_1\)</span> el coeficiente del logaritmo del tamaño del centro y <span class="math inline">\(\beta_2\)</span> el de la proporción de presos sin visitas en el modelo de inseguridad.</p>
 <p><strong>Hipótesis nula.</strong> <span class="math inline">\(H_0\)</span>: <span class="math inline">\(\beta_1 = \beta_2 = 0\)</span>. En el modelo especificado, el tamaño del centro y la proporción sin visitas no presentan asociación condicional con la proporción de respuestas que reportan inseguridad.</p>
-<p><strong>Hipótesis de investigación.</strong> <span class="math inline">\(H_1\)</span>: <span class="math inline">\(\beta_1 \ne 0\)</span> o <span class="math inline">\(\beta_2 \ne 0\)</span>. La expectativa teórica es que las asociaciones sean positivas, pero la inferencia reporta pruebas bilaterales para cada coeficiente, no una prueba conjunta de esta hipótesis compuesta. Las expectativas no implican causalidad; la unidad inferencial sigue siendo el centro.</p>
+<p><strong>Hipótesis de investigación.</strong> <span class="math inline">\(H_1\)</span>: <span class="math inline">\(\beta_1 \ne 0\)</span> o <span class="math inline">\(\beta_2 \ne 0\)</span>. La expectativa teórica es que ambas asociaciones sean positivas, pero la alternativa permite que al menos una sea distinta de cero en cualquier dirección. La inferencia principal usa un contraste conjunto Wald/F con covarianza robusta HC3; las pruebas individuales son complementarias. Las expectativas no implican causalidad y la unidad inferencial sigue siendo el centro.</p>
 <p>El signo esperado de ambos coeficientes se deriva de argumentos teóricos sobre tamaño, rotación y vínculos externos <span class="citation" data-cites="gambetta1993 skarbek2011 skarbek2014 cochranmears2013">(<a href="references.html#ref-cochranmears2013" role="doc-biblioref">Cochran &amp; Mears, 2013</a>; <a href="references.html#ref-gambetta1993" role="doc-biblioref">Gambetta, 1993</a>; <a href="references.html#ref-skarbek2011" role="doc-biblioref">Skarbek, 2011</a>, <a href="references.html#ref-skarbek2014" role="doc-biblioref">2014</a>)</span>. El análisis contrasta si los indicadores agregados asociados con esos argumentos covarían con la inseguridad; no mide directamente la gobernanza informal ni permite inferir el apoyo o los recursos de personas particulares.</p>
 
 

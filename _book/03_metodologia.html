@@ -201,14 +201,15 @@ window.Quarto = {
   <li><a href="#datos-y-unidad-de-análisis" id="toc-datos-y-unidad-de-análisis" class="nav-link active" data-scroll-target="#datos-y-unidad-de-análisis">Datos y unidad de análisis</a></li>
   <li><a href="#variables" id="toc-variables" class="nav-link" data-scroll-target="#variables">Variables</a></li>
   <li><a href="#distribución-de-la-inseguridad-percibida-objetivo-específico-1" id="toc-distribución-de-la-inseguridad-percibida-objetivo-específico-1" class="nav-link" data-scroll-target="#distribución-de-la-inseguridad-percibida-objetivo-específico-1">Distribución de la inseguridad percibida (objetivo específico 1)</a></li>
-  <li><a href="#sec-met-correlacion" id="toc-sec-met-correlacion" class="nav-link" data-scroll-target="#sec-met-correlacion">Correlación</a>
+  <li><a href="#sec-met-correlacion" id="toc-sec-met-correlacion" class="nav-link" data-scroll-target="#sec-met-correlacion">Asociaciones bivariadas (objetivo específico 1)</a>
   <ul class="collapse">
   <li><a href="#coeficientes-e-inferencia" id="toc-coeficientes-e-inferencia" class="nav-link" data-scroll-target="#coeficientes-e-inferencia">Coeficientes e inferencia</a></li>
   <li><a href="#comparaciones-múltiples-y-sensibilidad" id="toc-comparaciones-múltiples-y-sensibilidad" class="nav-link" data-scroll-target="#comparaciones-múltiples-y-sensibilidad">Comparaciones múltiples y sensibilidad</a></li>
   <li><a href="#presentación-de-los-resultados" id="toc-presentación-de-los-resultados" class="nav-link" data-scroll-target="#presentación-de-los-resultados">Presentación de los resultados</a></li>
   </ul></li>
-  <li><a href="#sec-logit-fraccional" id="toc-sec-logit-fraccional" class="nav-link" data-scroll-target="#sec-logit-fraccional">Modelo de respuesta fraccionaria (objetivos específicos 3 y 4)</a>
+  <li><a href="#sec-logit-fraccional" id="toc-sec-logit-fraccional" class="nav-link" data-scroll-target="#sec-logit-fraccional">Modelo de respuesta fraccionaria (objetivo específico 2)</a>
   <ul class="collapse">
+  <li><a href="#contraste-conjunto-de-las-hipótesis" id="toc-contraste-conjunto-de-las-hipótesis" class="nav-link" data-scroll-target="#contraste-conjunto-de-las-hipótesis">Contraste conjunto de las hipótesis</a></li>
   <li><a href="#estimaciones-e-inferencia" id="toc-estimaciones-e-inferencia" class="nav-link" data-scroll-target="#estimaciones-e-inferencia">Estimaciones e inferencia</a></li>
   <li><a href="#influencia-y-sensibilidad-leave-one-out" id="toc-influencia-y-sensibilidad-leave-one-out" class="nav-link" data-scroll-target="#influencia-y-sensibilidad-leave-one-out">Influencia y sensibilidad leave-one-out</a></li>
   </ul></li>
@@ -354,7 +355,7 @@ Tabla&nbsp;4.1: Variables del análisis, fuente en el censo, respaldo literario 
 </section>
 <section id="distribución-de-la-inseguridad-percibida-objetivo-específico-1" class="level2">
 <h2 class="anchored" data-anchor-id="distribución-de-la-inseguridad-percibida-objetivo-específico-1">Distribución de la inseguridad percibida (objetivo específico 1)</h2>
-<p>El primer objetivo es descriptivo. Para cada centro se calcula la proporción de personas que se sienten inseguras entre quienes responden la pregunta, junto con su intervalo de confianza del 95 % de Wilson, que refleja que los centros pequeños estiman su proporción con menos precisión. La distribución entre centros se resume con la media, la desviación estándar, la mediana, el rango intercuartílico y los valores extremos, y se ubica al CPL Loja N.° 1 por su posición en el orden de mayor a menor inseguridad. La <a href="#tbl-descriptivos" class="quarto-xref">Tabla&nbsp;<span>4.2</span></a> presenta el resumen y la <a href="#fig-ranking" class="quarto-xref">Figura&nbsp;<span>4.1</span></a> permite comparar directamente todos los centros. También se conserva una breve descripción individual por sexo.</p>
+<p>El primer objetivo es descriptivo: resume la distribución de la inseguridad entre centros y sus asociaciones bivariadas con características agregadas. Para cada centro se calcula la proporción de personas que se sienten inseguras entre quienes responden la pregunta, junto con su intervalo de confianza del 95 % de Wilson, que refleja que los centros pequeños estiman su proporción con menos precisión. La distribución entre centros se resume con la media, la desviación estándar, la mediana, el rango intercuartílico y los valores extremos, y se ubica al CPL Loja N.° 1 por su posición en el orden de mayor a menor inseguridad. La <a href="#tbl-descriptivos" class="quarto-xref">Tabla&nbsp;<span>4.2</span></a> presenta el resumen y la <a href="#fig-ranking" class="quarto-xref">Figura&nbsp;<span>4.1</span></a> permite comparar directamente todos los centros. También se conserva una breve descripción individual por sexo.</p>
 <div class="cell">
 <div id="tbl-descriptivos" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -458,10 +459,10 @@ Figura&nbsp;4.2: Motivos de discriminación o maltrato reportados por las person
 <p>El motivo más reportado es alguna enfermedad (6,4 % de las personas), seguido de situación económica (5,5 %) y edad (5,2 %). Los demás motivos quedan por debajo de 5,2 %. En total, el 15,4 % de las personas marca al menos un motivo. Las proporciones se calculan sobre todas las personas entrevistadas en los centros analizados, incluidas las que no marcaron ningún motivo. Esta variable alimenta la medida de discriminación del análisis de correlación.</p>
 </section>
 <section id="sec-met-correlacion" class="level2">
-<h2 class="anchored" data-anchor-id="sec-met-correlacion">Correlación</h2>
+<h2 class="anchored" data-anchor-id="sec-met-correlacion">Asociaciones bivariadas (objetivo específico 1)</h2>
 <section id="coeficientes-e-inferencia" class="level3">
 <h3 class="anchored" data-anchor-id="coeficientes-e-inferencia">Coeficientes e inferencia</h3>
-<p>Para cada par de variables se calculan dos coeficientes:</p>
+<p>Las correlaciones se usan para describir patrones bivariados entre centros; no constituyen el contraste de las hipótesis del segundo objetivo ni permiten atribuir causalidad. Para cada par de variables se calculan dos coeficientes:</p>
 <ul>
 <li><p><em>r</em> de Pearson, que mide la asociación lineal.</p></li>
 <li><p><em>ρ</em> de Spearman, que mide la asociación monótona a partir de los rangos y es menos sensible a centros extremos, como las cárceles de mayor población.</p></li>
@@ -474,7 +475,7 @@ EE = \sqrt{\frac{1 + \rho^2 / 2}{n - 3}}
 <section id="comparaciones-múltiples-y-sensibilidad" class="level3">
 <h3 class="anchored" data-anchor-id="comparaciones-múltiples-y-sensibilidad">Comparaciones múltiples y sensibilidad</h3>
 <ul>
-<li><p><strong>Comparaciones múltiples.</strong> Las ocho correlaciones con la variable dependiente forman una familia de pruebas confirmatorias, cuyos <em>p</em>-valores se ajustan con el método de Holm <span class="citation" data-cites="holm1979">(<a href="references.html#ref-holm1979" role="doc-biblioref">Holm, 1979</a>)</span>. Las demás correlaciones de la matriz, 28 pares entre variables explicativas, se reportan sin ajuste y como exploratorias.</p></li>
+<li><p><strong>Comparaciones múltiples.</strong> Los <em>p</em>-valores de las ocho correlaciones con la variable dependiente se ajustan con el método de Holm <span class="citation" data-cites="holm1979">(<a href="references.html#ref-holm1979" role="doc-biblioref">Holm, 1979</a>)</span> y se reportan como información complementaria, no como contraste confirmatorio de las hipótesis del estudio. Las demás correlaciones de la matriz, 28 pares entre variables explicativas, se reportan sin ajuste y como exploratorias.</p></li>
 <li><p><strong>Sensibilidad.</strong> Cada correlación con la variable dependiente se recalcula sin el CPL Loja N.° 1 y excluyendo cada centro de uno en uno (<em>jackknife</em>), para reportar el rango en que se mueve el coeficiente.</p></li>
 <li><p><strong>Potencia.</strong> Con 29 centros, una correlación necesita un valor absoluto cercano a 0,37 para ser significativa al 0,05. Por eso se interpreta el tamaño del coeficiente y su intervalo, y no solo el <em>p</em>-valor.</p></li>
 </ul>
@@ -492,15 +493,14 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 11%">
-<col style="width: 11%">
-<col style="width: 18%">
-<col style="width: 6%">
-<col style="width: 7%">
-<col style="width: 11%">
-<col style="width: 9%">
 <col style="width: 12%">
-<col style="width: 11%">
+<col style="width: 12%">
+<col style="width: 20%">
+<col style="width: 6%">
+<col style="width: 8%">
+<col style="width: 12%">
+<col style="width: 10%">
+<col style="width: 14%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -512,7 +512,6 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 <th style="text-align: center;">ρ de Spearman</th>
 <th style="text-align: center;">r sin Loja</th>
 <th style="text-align: center;">Rango jackknife</th>
-<th style="text-align: center;">Hipótesis 3</th>
 </tr>
 </thead>
 <tbody>
@@ -525,7 +524,6 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 <td style="text-align: center;">,33</td>
 <td style="text-align: center;">,40</td>
 <td style="text-align: center;">,26 a ,42</td>
-<td style="text-align: center;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">ln(Tamaño)</td>
@@ -536,7 +534,6 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 <td style="text-align: center;">,37*</td>
 <td style="text-align: center;">,29</td>
 <td style="text-align: center;">,21 a ,44</td>
-<td style="text-align: center;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Procesados</td>
@@ -547,7 +544,6 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 <td style="text-align: center;">−,02</td>
 <td style="text-align: center;">,02</td>
 <td style="text-align: center;">−,10 a ,06</td>
-<td style="text-align: center;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Discriminación</td>
@@ -558,7 +554,6 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 <td style="text-align: center;">,45*</td>
 <td style="text-align: center;">,54</td>
 <td style="text-align: center;">,53 a ,66</td>
-<td style="text-align: center;">Se rechaza H0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Talleres</td>
@@ -569,7 +564,6 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 <td style="text-align: center;">−,06</td>
 <td style="text-align: center;">−,06</td>
 <td style="text-align: center;">−,08 a ,09</td>
-<td style="text-align: center;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Minoría étnica</td>
@@ -580,7 +574,6 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 <td style="text-align: center;">−,03</td>
 <td style="text-align: center;">,16</td>
 <td style="text-align: center;">−,16 a ,16</td>
-<td style="text-align: center;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Delito sexual</td>
@@ -591,7 +584,6 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 <td style="text-align: center;">−,16</td>
 <td style="text-align: center;">−,25</td>
 <td style="text-align: center;">−,25 a −,08</td>
-<td style="text-align: center;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Discapacidad</td>
@@ -602,7 +594,6 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 <td style="text-align: center;">,17</td>
 <td style="text-align: center;">,05</td>
 <td style="text-align: center;">,05 a ,34</td>
-<td style="text-align: center;">—</td>
 </tr>
 </tbody>
 </table>
@@ -612,7 +603,7 @@ Tabla&nbsp;4.3: Correlaciones de cada variable con la inseguridad percibida: coe
 </div>
 </div>
 <p><em>Nota.</em> Holm aplicado a las ocho pruebas de Pearson. * <em>p</em> &lt; ,05; ** <em>p</em> &lt; ,01; *** <em>p</em> &lt; ,001 para Spearman, sin ajuste. Rango jackknife: valores mínimo y máximo de <em>r</em> al excluir cada centro de uno en uno. Fuente: INEC, Censo Penitenciario 2022.</p>
-<p>Después del ajuste de Holm, Discriminación (r = ,60) es la única correlación significativa al 5 %. Sin el ajuste serían 1 de 8; el ajuste evita presentar como hallazgo lo que puede salir por azar al hacer varias pruebas. La asociación más fuerte es la de Discriminación (r = ,60, fuerte y positiva). Con 29 centros, un coeficiente necesita un valor absoluto de al menos 0,37 para ser significativo al 5 % sin ajuste. Ninguna variable con signo esperado y |r| ≥ ,10 muestra el signo contrario al esperado. Al excluir el CPL Loja N.° 1, el coeficiente cambia como máximo 0,16 (Discapacidad: de ,22 a ,05). El rango jackknife cruza el cero en Procesados, Talleres y Minoría étnica: en esas variables el signo depende de qué centro se excluya. Pearson y Spearman coinciden en el signo en 6 de 8 variables y sus valores son parecidos. Para la Hipótesis 3 (Discriminación), la tabla indica: «Se rechaza H0».</p>
+<p>Después del ajuste de Holm, Discriminación (r = ,60) es la única correlación significativa al 5 %. Sin el ajuste serían 1 de 8; el ajuste evita presentar como hallazgo lo que puede salir por azar al hacer varias pruebas. La asociación más fuerte es la de Discriminación (r = ,60, fuerte y positiva). Con 29 centros, un coeficiente necesita un valor absoluto de al menos 0,37 para ser significativo al 5 % sin ajuste. Ninguna variable con signo esperado y |r| ≥ ,10 muestra el signo contrario al esperado. Al excluir el CPL Loja N.° 1, el coeficiente cambia como máximo 0,16 (Discapacidad: de ,22 a ,05). El rango jackknife cruza el cero en Procesados, Talleres y Minoría étnica: en esas variables el signo depende de qué centro se excluya. Pearson y Spearman coinciden en el signo en 6 de 8 variables y sus valores son parecidos.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-forest" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfica de coeficientes: para cada variable, el coeficiente de Pearson con su intervalo de confianza del 95 %, una barra gris con el rango al excluir cada centro y un rombo con el valor sin Loja.">
@@ -821,7 +812,7 @@ Tabla&nbsp;4.4: Matriz de correlaciones entre los centros de privación de liber
 </section>
 </section>
 <section id="sec-logit-fraccional" class="level2">
-<h2 class="anchored" data-anchor-id="sec-logit-fraccional">Modelo de respuesta fraccionaria (objetivos específicos 3 y 4)</h2>
+<h2 class="anchored" data-anchor-id="sec-logit-fraccional">Modelo de respuesta fraccionaria (objetivo específico 2)</h2>
 <p>La respuesta del modelo es la proporción de respuestas válidas que reportan inseguridad en cada centro, (y_i=_i/n_i), donde (n_i) es el número de respuestas válidas a la pregunta. Para los 29 centros se estima un modelo logit fraccional por cuasiverosimilitud <span class="citation" data-cites="papke1996">(<a href="references.html#ref-papke1996" role="doc-biblioref">Papke &amp; Wooldridge, 1996</a>)</span>:</p>
 <p><span class="math display">\[
 \operatorname{logit}(\mu_i)
@@ -849,13 +840,49 @@ y_i\log(\mu_i) + (1-y_i)\log(1-\mu_i)
 \qquad \operatorname{logit}(\mu_i)=X_i\boldsymbol{\beta}.
 \]</span></p>
 <p>En ambas variantes, la matriz de covarianza principal es robusta a heterocedasticidad tipo HC3, recomendada como ajuste de muestra pequeña <span class="citation" data-cites="mackinnon1985 long2000">(<a href="references.html#ref-long2000" role="doc-biblioref">Long &amp; Ervin, 2000</a>; <a href="references.html#ref-mackinnon1985" role="doc-biblioref">MacKinnon &amp; White, 1985</a>)</span>. Los intervalos del 95 % y las pruebas bilaterales usan una distribución <em>t</em> con 23 grados de libertad ((N-k), con 6 parámetros, incluida la constante). HC0 se presenta como sensibilidad, dado que la conclusión del resumen cambia con la corrección de varianza. No se calcula una matriz cluster-robusta: cada fila ya representa un centro y no hay observaciones individuales repetidas dentro de cada unidad analítica.</p>
+<section id="contraste-conjunto-de-las-hipótesis" class="level3">
+<h3 class="anchored" data-anchor-id="contraste-conjunto-de-las-hipótesis">Contraste conjunto de las hipótesis</h3>
+<p>La hipótesis nula restringe conjuntamente los coeficientes de logaritmo del tamaño y proporción sin visitas a cero, manteniendo las demás covariables del modelo. El contraste Wald/F usa la matriz de covarianza HC3 y los grados de libertad residuales; un resultado significativo aporta evidencia contra H₀, pero no demuestra causalidad ni identifica por sí solo cuál de los dos coeficientes difiere de cero.</p>
+<div class="cell">
+<div id="tbl-contraste-h0" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-contraste-h0-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4.5: Contraste conjunto Wald/F HC3 de tamaño y proporción sin visitas
+</figcaption>
+<div aria-describedby="tbl-contraste-h0-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: center;">F robusto HC3</th>
+<th style="text-align: center;">gl (numerador; denominador)</th>
+<th style="text-align: center;">p</th>
+<th style="text-align: center;">Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">4,340</td>
+<td style="text-align: center;">2; 23</td>
+<td style="text-align: center;">,025</td>
+<td style="text-align: center;">Rechazar H₀</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Se rechaza H₀: los dos coeficientes no son conjuntamente cero, lo que aporta evidencia a favor de H₁. Las pruebas individuales de cada coeficiente se presentan a continuación como información complementaria.</p>
+</section>
 <section id="estimaciones-e-inferencia" class="level3">
 <h3 class="anchored" data-anchor-id="estimaciones-e-inferencia">Estimaciones e inferencia</h3>
 <div class="cell">
 <div id="tbl-logit-fraccional" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-logit-fraccional-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;4.5: Logit fraccional de la proporción de respuestas que reportan inseguridad por centro
+Tabla&nbsp;4.6: Logit fraccional de la proporción de respuestas que reportan inseguridad por centro
 </figcaption>
 <div aria-describedby="tbl-logit-fraccional-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1003,7 +1030,7 @@ Figura&nbsp;4.5: Probabilidad predicha de inseguridad según discriminación rep
 <div id="tbl-logit-hc0" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-logit-hc0-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;4.6: Sensibilidad de los coeficientes principales al estimador robusto HC0
+Tabla&nbsp;4.7: Sensibilidad de los coeficientes principales al estimador robusto HC0
 </figcaption>
 <div aria-describedby="tbl-logit-hc0-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1051,7 +1078,7 @@ Tabla&nbsp;4.6: Sensibilidad de los coeficientes principales al estimador robust
 <div id="tbl-leave-one-out" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-leave-one-out-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;4.7: Rango de coeficientes al excluir un centro por vez
+Tabla&nbsp;4.8: Rango de coeficientes al excluir un centro por vez
 </figcaption>
 <div aria-describedby="tbl-leave-one-out-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1179,7 +1206,7 @@ Tabla&nbsp;4.7: Rango de coeficientes al excluir un centro por vez
 <div id="tbl-influencia-centros" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-influencia-centros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;4.8: Diagnósticos de influencia por especificación
+Tabla&nbsp;4.9: Diagnósticos de influencia por especificación
 </figcaption>
 <div aria-describedby="tbl-influencia-centros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">

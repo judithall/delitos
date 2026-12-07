@@ -66,14 +66,26 @@ estimar_logit_fraccional <- function(datos, ponderado = FALSE, tipo_vcov = "HC3"
   )
 }
 
-prueba_global_logit_fraccional <- function(estimacion) {
+prueba_global_logit_fraccional <- function(estimacion, variables = NULL) {
   if (!is.list(estimacion) || is.null(estimacion$modelo) || is.null(estimacion$vcov)) {
     stop("La prueba global requiere una estimación con modelo y covarianza robusta.",
          call. = FALSE)
   }
 
   coeficientes <- stats::coef(estimacion$modelo)
-  parametros <- setdiff(names(coeficientes), "(Intercept)")
+  disponibles <- setdiff(names(coeficientes), "(Intercept)")
+  if (!is.null(variables) &&
+      (!is.character(variables) || !length(variables) || anyNA(variables) ||
+       any(!nzchar(variables)) || anyDuplicated(variables))) {
+    stop("`variables` debe contener nombres únicos de parámetros estimables.",
+         call. = FALSE)
+  }
+  parametros <- if (is.null(variables)) disponibles else variables
+  no_estimables <- setdiff(parametros, disponibles)
+  if (length(no_estimables)) {
+    stop("Parámetros no estimables en la prueba: ",
+         paste(no_estimables, collapse = ", "), call. = FALSE)
+  }
   gl_denominador <- stats::df.residual(estimacion$modelo)
   if (!length(parametros) || gl_denominador <= 0) {
     stop("La prueba global requiere predictores estimables y grados de libertad residuales.",
