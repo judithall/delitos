@@ -18,6 +18,9 @@ modelos_resumen <- list(
   ponderado = estimar_logit_fraccional(d, ponderado = TRUE),
   ponderado_hc0 = estimar_logit_fraccional(d, ponderado = TRUE, tipo_vcov = "HC0")
 )
+contraste_h0_resumen <- prueba_global_logit_fraccional(
+  modelos_resumen$ponderado, variables = c("ln_tam", "sin_visitas")
+)
 fmt_resumen <- function(x) formatC(x, format = "f", digits = 3, decimal.mark = ",")
 fmt_p_resumen <- function(x) {
   if (x < 0.001) "< ,001" else formatC(x, format = "f", digits = 3, decimal.mark = ",")
@@ -26,12 +29,30 @@ resumen_parametro <- function(modelo, variable) {
   fila <- modelo$resultados[modelo$resultados$variable == variable, ]
   paste0("β = ", fmt_resumen(fila$estimacion), "; *p* = ", fmt_p_resumen(fila$p))
 }
+fila_talleres <- modelos_resumen$ponderado$resultados[
+  modelos_resumen$ponderado$resultados$variable == "talleres", ]
+signo_esperado_talleres <- ifelse(esperado[["talleres"]] %in% c("-", "−"), -1, 1)
+talleres_signo <- ifelse(
+  sign(fila_talleres$estimacion) == signo_esperado_talleres,
+  "coincide con el signo esperado",
+  "es contrario al signo esperado"
+)
+talleres_significancia <- ifelse(
+  fila_talleres$p < 0.05,
+  "alcanza el umbral de significancia del 5 %",
+  "no alcanza el umbral de significancia del 5 %"
+)
+decision_h0_resumen <- if (contraste_h0_resumen$p < 0.05) {
+  "se rechaza H₀, con evidencia conjunta a favor de H₁"
+} else {
+  "no se rechaza H₀; los datos no aportan evidencia conjunta suficiente a favor de H₁"
+}
 ```
 
 Este avance describe asociaciones agregadas entre centros a partir del Censo Penitenciario 2022. La gobernanza criminal carcelaria [@skarbek2014] y la economía de la protección privada [@gambetta1993] orientan las hipótesis, pero los datos no miden directamente esos mecanismos. La unidad de análisis es el centro de privación de libertad (*N* = `r n_centros` centros con al menos 50 personas), y la variable dependiente es la proporción de respuestas válidas que reportan inseguridad. Las asociaciones entre centros no permiten inferir características, experiencias ni conductas de personas particulares.
 
-Se calculan correlaciones de Pearson y Spearman entre la inseguridad y ocho variables derivadas de la revisión de literatura, con ajuste de Holm y análisis de sensibilidad. También se estima un logit fraccional con el logaritmo del tamaño del centro, la proporción sin visitas y la discriminación reportada como variables de interés, y la proporción inscrita en talleres y la proporción de procesados como controles. La estimación principal usa errores robustos HC3 y una especificación ponderada por el número de respuestas válidas, junto con una variante que asigna igual peso a cada centro.
+El primer objetivo describe la distribución entre centros y las correlaciones bivariadas de Pearson y Spearman entre la inseguridad y ocho variables de la revisión, con ajuste de Holm y análisis de sensibilidad. El segundo estima un logit fraccional con tamaño, proporción sin visitas y discriminación reportada como variables explicativas, y talleres y proporción de procesados como controles. La estimación principal usa errores robustos HC3 y pondera por el número de respuestas válidas; también se estima una variante que asigna igual peso a cada centro.
 
-Con HC3, el modelo ponderado estima para el tamaño del centro `r resumen_parametro(modelos_resumen$ponderado, "ln_tam")` y para la proporción sin visitas `r resumen_parametro(modelos_resumen$ponderado, "sin_visitas")`; ninguno alcanza el umbral de significancia del 5 %. En el modelo sin ponderar, los resultados son `r resumen_parametro(modelos_resumen$sin_ponderar, "ln_tam")` para tamaño y `r resumen_parametro(modelos_resumen$sin_ponderar, "sin_visitas")` para sin visitas. Como sensibilidad, HC0 en el modelo ponderado da `r resumen_parametro(modelos_resumen$ponderado_hc0, "ln_tam")` y `r resumen_parametro(modelos_resumen$ponderado_hc0, "sin_visitas")`; la diferencia confirma que la evidencia estadística depende de la corrección robusta. La estimación de talleres presenta signo contrario al esperado. Con solo `r n_centros` centros, estos resultados se interpretan como asociaciones exploratorias, no como efectos causales ni individuales.
+En el modelo ponderado HC3, tamaño y proporción sin visitas no alcanzan individualmente el umbral del 5 % (`r resumen_parametro(modelos_resumen$ponderado, "ln_tam")`; `r resumen_parametro(modelos_resumen$ponderado, "sin_visitas")`). Sin embargo, el contraste conjunto Wald/F de $H_0: \beta_1=\beta_2=0$ da F(`r contraste_h0_resumen$gl_numerador`, `r contraste_h0_resumen$gl_denominador`) = `r fmt_resumen(contraste_h0_resumen$estadistico)` y *p* = `r fmt_p_resumen(contraste_h0_resumen$p)`; por tanto, `r decision_h0_resumen`. La prueba conjunta evalúa si ambos coeficientes son cero a la vez; no identifica por sí sola cuál difiere de cero. Como sensibilidad, HC0 en el modelo ponderado da `r resumen_parametro(modelos_resumen$ponderado_hc0, "ln_tam")` para tamaño y `r resumen_parametro(modelos_resumen$ponderado_hc0, "sin_visitas")` para sin visitas; la evidencia depende de la corrección robusta elegida. En el modelo ponderado HC3, la estimación de talleres `r talleres_signo` y `r talleres_significancia`. Con solo `r n_centros` centros, estos resultados se interpretan como asociaciones entre centros, no como efectos causales ni individuales.
 
 *Palabras clave:* gobernanza criminal, cárceles, inseguridad, Censo Penitenciario 2022, Ecuador, logit fraccional
