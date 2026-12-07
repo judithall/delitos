@@ -1143,6 +1143,27 @@ color: #14284B;
 background: #F5EEDC;
 color: #765314;
 }
+.reveal .method-row {
+gap: 0.7em;
+margin: 0.42em 0;
+}
+.reveal .method-card {
+font-size: 0.78em;
+min-height: 7.2em;
+padding: 0.58em 0.7em;
+}
+.reveal .method-card .card-title {
+margin: 0.24em 0 0.18em;
+}
+.reveal .method-card p:last-child {
+margin-bottom: 0;
+}
+.reveal .method-card.method-model {
+border-left-color: #A62639;
+}
+.reveal .method-card.method-robustness {
+border-left-color: #C8963E;
+}
 .reveal table {
 border-collapse: collapse;
 margin: 0.12em auto;
@@ -1451,6 +1472,45 @@ Tabla 1
 </figure>
 </div>
 </div>
+</section>
+<section id="metodología-y-decisiones-analíticas" class="slide level2">
+<h2>Metodología y decisiones analíticas</h2>
+<div class="columns method-row">
+<div class="column" style="width:50%;">
+<div class="card method-card">
+<span class="badge badge-main">DISEÑO</span>
+<p class="card-title">
+Cuantitativo, observacional y transversal
+</p>
+<p>El OE1 describe y compara centros; el OE2 estima asociaciones multivariables agregadas. El diseño no permite atribuir causalidad.</p>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="card method-card">
+<span class="badge badge-control">DATOS · UNIDAD</span>
+<p class="card-title">
+Microdatos INEC, Censo Penitenciario 2022
+</p>
+<p>Agregación por establecimiento: <strong>N = 29 centros</strong>. Se incluyen CPL con al menos 50 personas entrevistadas; es un umbral analítico para estabilizar proporciones, no una regla del INEC.</p>
+</div>
+</div></div>
+<div class="columns method-row">
+<div class="column" style="width:50%;">
+<div class="card method-card method-model">
+<span class="badge badge-main">ESTIMACIÓN</span>
+<p class="card-title">
+Logit fraccional · HC3
+</p>
+<p>La respuesta es la proporción de respuestas válidas que reportan inseguridad, acotada en [0, 1]. El modelo principal se pondera por respuestas válidas y usa errores robustos HC3; se compara con una especificación sin ponderar.</p>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="card method-card method-robustness">
+<span class="badge badge-control">DEPURACIÓN · ROBUSTEZ</span>
+<p class="card-title">
+Sensibilidad e influencia
+</p>
+<p>Se revisaron los indicadores y se excluyeron los centros bajo el umbral de 50. Cook, leverage, HC0 y leave-one-out evalúan sensibilidad; los centros influyentes no se eliminan de la muestra.</p>
+</div>
+</div></div>
 </section>
 <section id="oe1-distribución-de-la-inseguridad" class="slide level2">
 <h2>OE1 · Distribución de la inseguridad</h2>
